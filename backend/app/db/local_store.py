@@ -31,7 +31,8 @@ DEFAULT_ORG_ID = "ORG001"
 
 def _default_db_path() -> Path:
     """Path to ``backend/.data/compliance.db`` (created if missing)."""
-    backend_dir = Path(__file__).resolve().parent.parent
+    # __file__ is backend/app/db/local_store.py → .parent.parent.parent = backend/
+    backend_dir = Path(__file__).resolve().parent.parent.parent
     data_dir = backend_dir / ".data"
     data_dir.mkdir(parents=True, exist_ok=True)
     return data_dir / "compliance.db"
