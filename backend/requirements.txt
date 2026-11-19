@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+pydantic-settings
+sqlalchemy>=2
+httpx
+pyjwt
+python-multipart
+beautifulsoup4
+lxml
+pymupdf
+langgraph
+langchain-core
+numpy
+pyyaml

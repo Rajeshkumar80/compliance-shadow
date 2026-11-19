@@ -1,0 +1,76 @@
+"""Application settings.
+
+Loads every variable from ``.env.example`` with safe defaults so the app runs
+with no external services and no API keys. Heavy/optional packages are not
+required here; their enabling keys default to ``None`` and are import-guarded in
+the subsystems that use them.
+"""
+
+from functools import lru_cache
+from typing import Optional
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Typed configuration loaded from environment / ``.env``.
+
+    All cloud/external credentials default to ``None`` so the app starts with
+    zero cloud keys. ``extra="ignore"`` means missing or extra keys never crash.
+    """
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # --- Data backend -------------------------------------------------------
+    data_backend: str = "local"
+
+    # --- Auth ---------------------------------------------------------------
+    auth_require_token: bool = False
+    secret_key: str = "dev-default-secret-change-me-in-production"
+    debug: bool = False
+    allowed_origins: str = "http://localhost:5173"
+
+    # --- DuckDuckGo ---------------------------------------------------------
+    duckduckgo_max_results: int = 10
+    duckduckgo_region: str = "in-en"
+
+    # --- Pinecone (vector store) --------------------------------------------
+    pinecone_api_key: Optional[str] = None
+    pinecone_index_name: str = "policy-clauses"
+    pinecone_environment: str = "us-east-1-aws"
+
+    # --- SAP HANA (deferred) -------------------------------------------------
+    hana_host: Optional[str] = None
+    hana_port: Optional[str] = None
+    hana_user: Optional[str] = None
+    hana_password: Optional[str] = None
+
+    # --- LangSmith (LLM tracing) --------------------------------------------
+    langsmith_api_key: Optional[str] = None
+    langsmith_project: Optional[str] = None
+    langsmith_tracing_v2: Optional[str] = None
+
+    # --- LLM gateway --------------------------------------------------------
+    llm_api_key: Optional[str] = None
+    litellm_base_url: Optional[str] = None
+
+    # --- GitHub (read-only repo scanning) -----------------------------------
+    github_token: Optional[str] = None
+
+    # --- MLflow / DVC (non-LLM artifact versioning) -------------------------
+    mlflow_tracking_uri: Optional[str] = None
+
+    @property
+    def allowed_origins_list(self) -> list[str]:
+        """CORS origins parsed from the comma-separated ``ALLOWED_ORIGINS``."""
+        return [origin.strip() for origin in self.allowed_origins.split(",") if origin.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return a cached :class:`Settings` instance."""
+    return Settings()
