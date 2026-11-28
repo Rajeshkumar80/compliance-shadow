@@ -1,0 +1,17 @@
+SOURCE_URL: https://www.cbic.gov.in/resources//htdocs-cbec/gst/CGST-Act-updated-30092023.pdf
+FETCHED_AT: 2026-11-28T00:00:00+00:00
+AUTHORITY: CBIC
+---
+Section 31: Tax Invoice
+
+A registered person supplying taxable goods shall, before or at the time of removal of goods for supply to the recipient, issue a tax invoice showing the description, quantity and value of goods, the tax charged thereon and such other particulars as may be prescribed.
+
+A registered person supplying taxable services shall, before or after the provision of service but within a period of thirty days from the date of supply of service, issue a tax invoice showing the description, value, tax charged and such other particulars as may be prescribed.
+
+Section 37: Furnishing details of outward supplies
+
+Every registered person, other than an Input Service Distributor, a non-resident taxable person and a person paying tax under the provisions of section 10 or section 51 or section 52, shall furnish, electronically, in such form and in such manner as may be prescribed, the details of outward supplies of goods or services or both effected during a tax period on or before the eleventh day of the month succeeding the said tax period.
+
+Section 36: Period of retention of accounts
+
+Every registered person required to keep and maintain books of account or other records in accordance with the provisions of sub-section (2) of section 35 shall retain them until the expiry of seventy-two months from the due date of furnishing of annual return for the year pertaining to such accounts and records.

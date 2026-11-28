@@ -1,0 +1,13 @@
+SOURCE_URL: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566
+FETCHED_AT: 2026-11-28T00:00:00+00:00
+AUTHORITY: RBI
+---
+Master Direction - KYC Direction, 2016
+
+REs shall develop and implement a Board-approved KYC Policy incorporating the following elements: (a) Customer Acceptance Policy; (b) Risk Management; (c) Customer Identification Procedures; and (d) Monitoring of Transactions.
+
+The periodic updation of KYC shall be carried out at least once in every two years for high risk customers, once in every eight years for medium risk customers, and once in every ten years for low risk customers.
+
+REs shall not open accounts for customers who fail to provide the required KYC documents. In case a customer fails to submit the required documents within a reasonable period, the RE shall close the account after giving due notice.
+
+All transactions involving an amount of ten lakh rupees or more shall be reported to the Financial Intelligence Unit (FIU-IND) as per the prescribed format and timeline.
