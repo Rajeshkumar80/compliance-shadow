@@ -5,7 +5,7 @@
 | Task | Status | Depends | Notes |
 |------|--------|---------|-------|
 | T01: Repo skeleton | DONE | none | |
-| T02: Backend scaffold | NOT_STARTED | T01 | |
+| T02: Backend scaffold | DONE | T01 | `pytest backend/tests/test_health.py` passes |
 | T03: Frontend scaffold | NOT_STARTED | T01 | |
 | T04: Rule schema | NOT_STARTED | T02 | |
 | T05: Persistence layer | NOT_STARTED | T04 | |
