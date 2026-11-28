@@ -1,40 +1,35 @@
-﻿# Compliance Shadow — .gitignore
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
-# Environment files (never commit these)
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vite/
+dist/
+build/
+
+# Environment
 .env
 .env.local
 .env.*.local
 
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.Python
-venv/
-.venv/
-env/
-*.egg-info/
-dist/
-build/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Node / Frontend
-node_modules/
-dist/
-.next/
-*.local
-
-# MLflow / DVC
-mlruns/
-.dvc/tmp/
-*.dvc
-
 # IDE
-.vscode/
 .idea/
+.vscode/
 *.swp
 *.swo
 
@@ -42,10 +37,23 @@ mlruns/
 .DS_Store
 Thumbs.db
 
-# Docker
+# Data
+data/*.db
+backend/.data/
+*.sqlite
+*.sqlite3
+
+# Rules cache
+rules/sources_cache/*.tmp
+rules/sources_cache/FETCH_LOG.csv
+rules/sources_cache/discovery.json
+rules/sources_candidates.json
+
+# Logs
 *.log
 
-# Secrets
-*.pem
-*.key
-secrets/
+# Chroma
+data/chroma/
+
+# Ollama
+.ollama/

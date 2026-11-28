@@ -1,0 +1,60 @@
+# PROGRESS.md
+
+## Task Status Table
+
+| Task | Status | Depends | Notes |
+|------|--------|---------|-------|
+| T01: Repo skeleton | DONE | none | |
+| T02: Backend scaffold | NOT_STARTED | T01 | |
+| T03: Frontend scaffold | NOT_STARTED | T01 | |
+| T04: Rule schema | NOT_STARTED | T02 | |
+| T05: Persistence layer | NOT_STARTED | T04 | |
+| T06: Vector layer | NOT_STARTED | T04 | |
+| T07: LLM client and tracing | NOT_STARTED | T02 | |
+| T08: Document extraction | NOT_STARTED | T02 | |
+| T09: Source fetcher with cache | NOT_STARTED | T05 | |
+| T10: Discovery via DuckDuckGo JSON | NOT_STARTED | T09 | |
+| T11: Rule extraction pipeline | NOT_STARTED | T04, T07, T09 | |
+| T12: Rule target check | NOT_STARTED | T11 | |
+| T13: Rule loader and filters | NOT_STARTED | T05, T06, T12 | |
+| T14: Rules API | NOT_STARTED | T13 | |
+| T15: Business profile model | NOT_STARTED | T04 | |
+| T16: Applicability filter | NOT_STARTED | T13, T15 | |
+| T17: Document upload and analysis endpoint | NOT_STARTED | T08, T16 | |
+| T18: Clause analyst agent (LangGraph) | NOT_STARTED | T06, T07, T16, T17 | |
+| T19: Deterministic threshold checker | NOT_STARTED | T04 | |
+| T20: Remediation generator | NOT_STARTED | T18 | |
+| T21: Review workflow | NOT_STARTED | T17 | |
+| T22: Code rule set | NOT_STARTED | T01 | |
+| T23: Repo clone and scan | NOT_STARTED | T22 | |
+| T24: Scanner runner | NOT_STARTED | T22, T23 | |
+| T25: Code analyst agent | NOT_STARTED | T18, T24 | |
+| T26: Scan API | NOT_STARTED | T25 | |
+| T27: Cross-check (policy vs code) | NOT_STARTED | T18, T25 | |
+| T28: Frontend screens | NOT_STARTED | T14, T17, T21, T26 | |
+| T29: Gold evaluation set and metrics | NOT_STARTED | T18, T25 | |
+| T30: End-to-end demo script and docs | NOT_STARTED | T28, T29 | |
+
+---
+
+## T01: Repo skeleton - Plan
+
+1. Create directory layout per 00_MASTER_PROMPT
+2. Add .gitignore with venv, node_modules, .env, __pycache__, rules/sources_cache/*.tmp, data/*.db
+3. Create README.md stub
+4. Create PROGRESS.md with task table (this file)
+5. Verify branch is overnight/build
+
+## Test disputes
+
+None
+
+## Ideas (not built)
+
+None
+
+---
+
+## Morning report
+
+Not yet generated.
