@@ -12,9 +12,14 @@ class FindingEvidenceItem(BaseModel):
     """A single piece of evidence cited by a finding (API_DESIGN.md §4)."""
 
     source_url: Optional[str] = None
+    source_reference: Optional[str] = None
     document_version: Optional[str] = None
     page: Optional[int] = None
     clause_reference: Optional[str] = None
+    # Extra optional context (never secret values; excerpts are redacted).
+    excerpt: Optional[str] = None
+    explanation: Optional[str] = None
+    rule_version: Optional[str] = None
 
 
 class FindingApplicability(BaseModel):

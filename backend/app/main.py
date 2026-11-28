@@ -42,9 +42,9 @@ def create_app() -> FastAPI:
     async def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    # API router placeholder
-    # from app.api import router as api_router
-    # app.include_router(api_router, prefix="/api/v1")
+    # API router (already has /api/v1 prefix)
+    from app.api.router import api_router
+    app.include_router(api_router)
 
     return app
 

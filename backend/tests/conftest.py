@@ -13,6 +13,7 @@ from sqlalchemy.orm import sessionmaker
 import app.db.local_store as store_module
 from app.db.local_store import DEFAULT_ORG_ID
 from app.db.models import Base
+from app.hana import factory as factory_module
 from app.hana.local_repository import LocalRepository
 
 
@@ -71,5 +72,10 @@ def client(tmp_path, monkeypatch):
     _init_db()
 
     from app.main import app as fastapi_app
+
+    # The DI dependency graph captured factory_module.get_db at import time;
+    # override that exact callable so every route uses the temp database.
+    fastapi_app.dependency_overrides[factory_module.get_db] = patched_get_db
     with TestClient(fastapi_app) as c:
         yield c
+    fastapi_app.dependency_overrides.clear()

@@ -110,6 +110,11 @@ class RegulatoryRule(Base):
     obligation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     effective_date: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     jurisdiction: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    authority: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    category: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    applies_to: Mapped[Optional[Any]] = mapped_column(JSON, nullable=True)
+    sector_tags: Mapped[Optional[Any]] = mapped_column(JSON, nullable=True)
+    threshold: Mapped[Optional[Any]] = mapped_column(JSON, nullable=True)
     status: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     updated_at: Mapped[datetime] = mapped_column(
@@ -129,6 +134,7 @@ class RuleEvidence(Base):
     page: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     clause_reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     supporting_excerpt: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    source_url: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     pinecone_vector_id: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     updated_at: Mapped[datetime] = mapped_column(

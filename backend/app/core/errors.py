@@ -13,11 +13,24 @@ import uuid
 from typing import Any
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.schemas.common import ErrorResponse
+
+_ERROR_CODES = {
+    400: "BAD_REQUEST",
+    401: "UNAUTHORIZED",
+    403: "FORBIDDEN",
+    404: "NOT_FOUND",
+    409: "CONFLICT",
+    422: "VALIDATION_ERROR",
+    429: "RATE_LIMITED",
+    500: "INTERNAL_ERROR",
+}
 
 
 class RequestIdMiddleware(BaseHTTPMiddleware):
@@ -49,15 +62,39 @@ def add_exception_handlers(app: FastAPI) -> None:
         )
         return JSONResponse(status_code=500, content=body.model_dump())
 
-    @app.exception_handler(404)
-    async def not_found_handler(request: Request, exc: Any) -> JSONResponse:
+    @app.exception_handler(StarletteHTTPException)
+    async def http_exception_handler(
+        request: Request, exc: StarletteHTTPException
+    ) -> JSONResponse:
         request_id = _get_request_id(request)
         body = ErrorResponse(
-            error_code="NOT_FOUND",
-            message="The requested resource was not found.",
+            error_code=_ERROR_CODES.get(exc.status_code, "HTTP_ERROR"),
+            message=str(exc.detail),
             request_id=request_id,
         )
-        return JSONResponse(status_code=404, content=body.model_dump())
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=body.model_dump(),
+            headers=getattr(exc, "headers", None),
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_exception_handler(
+        request: Request, exc: RequestValidationError
+    ) -> JSONResponse:
+        request_id = _get_request_id(request)
+        # Keep field/type/message only; never echo raw request input.
+        details = [
+            {"loc": error.get("loc"), "type": error.get("type"), "msg": error.get("msg")}
+            for error in exc.errors()
+        ]
+        body = ErrorResponse(
+            error_code="VALIDATION_ERROR",
+            message="Request validation failed.",
+            request_id=request_id,
+            details=details,
+        )
+        return JSONResponse(status_code=422, content=body.model_dump())
 
 
 def add_cors_middleware(app: FastAPI, allowed_origins: list[str]) -> None:

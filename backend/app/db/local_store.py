@@ -583,6 +583,7 @@ def _ensure_columns() -> None:
     """
     # shortcut: sqlite-only ALTERs; use Alembic when another backend matters.
     with engine.begin() as connection:
+        # rule_evidence.source_url
         columns = {
             row[1]
             for row in connection.exec_driver_sql("PRAGMA table_info(rule_evidence)")
@@ -590,6 +591,35 @@ def _ensure_columns() -> None:
         if columns and "source_url" not in columns:
             connection.exec_driver_sql(
                 "ALTER TABLE rule_evidence ADD COLUMN source_url VARCHAR"
+            )
+        # regulatory_rules.authority
+        columns = {
+            row[1]
+            for row in connection.exec_driver_sql("PRAGMA table_info(regulatory_rules)")
+        }
+        if columns and "authority" not in columns:
+            connection.exec_driver_sql(
+                "ALTER TABLE regulatory_rules ADD COLUMN authority VARCHAR"
+            )
+        # regulatory_rules.category
+        if columns and "category" not in columns:
+            connection.exec_driver_sql(
+                "ALTER TABLE regulatory_rules ADD COLUMN category VARCHAR"
+            )
+        # regulatory_rules.applies_to
+        if columns and "applies_to" not in columns:
+            connection.exec_driver_sql(
+                "ALTER TABLE regulatory_rules ADD COLUMN applies_to JSON"
+            )
+        # regulatory_rules.sector_tags
+        if columns and "sector_tags" not in columns:
+            connection.exec_driver_sql(
+                "ALTER TABLE regulatory_rules ADD COLUMN sector_tags JSON"
+            )
+        # regulatory_rules.threshold
+        if columns and "threshold" not in columns:
+            connection.exec_driver_sql(
+                "ALTER TABLE regulatory_rules ADD COLUMN threshold JSON"
             )
 
 

@@ -43,6 +43,18 @@ def test_rule_matches_record_meeting_all_checks():
     assert "PASS" in match.reason
 
 
+def test_product_record_uses_product_id_as_display_reference():
+    record = {
+        "record_id": "b250a1fb-967c-496d-ab37-103b20d7e361",
+        "record_type": "product",
+        "product_id": "PROD001",
+        "record_metadata": {"shipment_value": 150000},
+    }
+    match = evaluate_rule(RULE, record, PROFILE, as_of=AS_OF)
+    assert match.matched is True
+    assert match.record_id == "PROD001"
+
+
 def test_rule_not_yet_effective():
     match = evaluate_rule(RULE, RECORD, PROFILE, as_of=date(2024, 1, 1))
     assert match.matched is False

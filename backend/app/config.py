@@ -54,6 +54,13 @@ class Settings(BaseSettings):
     max_repo_mb: int = Field(default=200, alias="MAX_REPO_MB")
     scan_timeout: int = Field(default=120, alias="SCAN_TIMEOUT")
 
+    # Data backend
+    data_backend: str = Field(default="local", alias="DATA_BACKEND")
+
+    # Auth
+    auth_require_token: bool = Field(default=False, alias="AUTH_REQUIRE_TOKEN")
+    secret_key: str = Field(default="dev-secret-change-in-production", alias="SECRET_KEY")
+
 
 @lru_cache
 def get_settings() -> Settings:

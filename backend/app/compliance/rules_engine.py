@@ -153,6 +153,7 @@ def evaluate_rule(
     as_of = as_of or date.today()
     record_id = (
         _field(record, "shipment_id")
+        or _field(record, "product_id")
         or _field(record, "record_id")
         or ""
     )

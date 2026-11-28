@@ -25,6 +25,19 @@ class RegulatoryDocument(BaseModel):
     versions: list[DocumentVersion] = Field(default_factory=list)
 
 
+class RuleEvidence(BaseModel):
+    """Clause-level source evidence with a Pinecone cross-reference."""
+
+    evidence_id: str
+    rule_id: str
+    document_version: Optional[str] = None
+    page: Optional[int] = None
+    clause_reference: Optional[str] = None
+    supporting_excerpt: Optional[str] = None
+    source_url: Optional[str] = None
+    pinecone_vector_id: Optional[str] = None
+
+
 class RegulatoryRule(BaseModel):
     """A versioned regulatory obligation. New versions are inserted, never
     overwritten."""
@@ -35,20 +48,11 @@ class RegulatoryRule(BaseModel):
     obligation: Optional[str] = None
     effective_date: Optional[str] = None
     jurisdiction: Optional[str] = None
+    authority: Optional[str] = None
+    category: Optional[str] = None
     status: Optional[str] = None
     created_at: Optional[datetime] = None
-
-
-class RuleEvidence(BaseModel):
-    """Clause-level source evidence with a Pinecone cross-reference."""
-
-    evidence_id: str
-    rule_id: str
-    document_version: Optional[str] = None
-    page: Optional[int] = None
-    clause_reference: Optional[str] = None
-    supporting_excerpt: Optional[str] = None
-    pinecone_vector_id: Optional[str] = None
+    evidence: list[RuleEvidence] = Field(default_factory=list)
 
 
 class RegulatoryChange(BaseModel):
