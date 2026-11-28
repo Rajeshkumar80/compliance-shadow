@@ -8,7 +8,7 @@
 | T02: Backend scaffold | DONE | T01 | `pytest backend/tests/test_health.py` passes |
 | T03: Frontend scaffold | DONE | T01 | `npm ci && npm test -- --run && npm run build` exits 0 |
 | T04: Rule schema | DONE | T02 | `pytest backend/tests/test_rule_schema.py` 8 passed |
-| T05: Persistence layer | NOT_STARTED | T04 | |
+| T05: Persistence layer | DONE | T04 | `pytest backend/tests/test_store.py` 22 passed (mongomock + SQLite) |
 | T06: Vector layer | NOT_STARTED | T04 | |
 | T07: LLM client and tracing | NOT_STARTED | T02 | |
 | T08: Document extraction | NOT_STARTED | T02 | |
