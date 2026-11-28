@@ -6,7 +6,7 @@
 |------|--------|---------|-------|
 | T01: Repo skeleton | DONE | none | |
 | T02: Backend scaffold | DONE | T01 | `pytest backend/tests/test_health.py` passes |
-| T03: Frontend scaffold | NOT_STARTED | T01 | |
+| T03: Frontend scaffold | DONE | T01 | `npm ci && npm test -- --run && npm run build` exits 0 |
 | T04: Rule schema | NOT_STARTED | T02 | |
 | T05: Persistence layer | NOT_STARTED | T04 | |
 | T06: Vector layer | NOT_STARTED | T04 | |
