@@ -13,7 +13,7 @@
 | T07: LLM client and tracing | DONE | T02 | `pytest backend/tests/test_llm.py` 7 passed |
 | T08: Document extraction | DONE | T02 | `pytest backend/tests/test_extract.py` 8 passed |
 | T09: Source fetcher with cache | DONE | T05 | `python scripts/fetch_sources.py --dry-run` → 45 URLs; live fetch: 11 succeeded (DGFT, RBI, CERT-In), 34 failed (SSL/403/404) |
-| T10: Discovery via DuckDuckGo JSON | NOT_STARTED | T09 | |
+| T10: Discovery via DuckDuckGo JSON | DONE | T09 | `python scripts/discover.py --dry-run` → 18 queries; live run: 0 results (DDG instant answer API limitation for site: queries) |
 | T11: Rule extraction pipeline | NOT_STARTED | T04, T07, T09 | |
 | T12: Rule target check | NOT_STARTED | T11 | |
 | T13: Rule loader and filters | NOT_STARTED | T05, T06, T12 | |
