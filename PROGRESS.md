@@ -10,7 +10,7 @@
 | T04: Rule schema | DONE | T02 | `pytest backend/tests/test_rule_schema.py` 8 passed |
 | T05: Persistence layer | DONE | T04 | `pytest backend/tests/test_store.py` 22 passed (mongomock + SQLite) |
 | T06: Vector layer | DONE | T04 | `pytest backend/tests/test_vector.py` 7 passed, 1 skipped (Chroma path; Pinecone skipped) |
-| T07: LLM client and tracing | NOT_STARTED | T02 | |
+| T07: LLM client and tracing | DONE | T02 | `pytest backend/tests/test_llm.py` 7 passed |
 | T08: Document extraction | NOT_STARTED | T02 | |
 | T09: Source fetcher with cache | NOT_STARTED | T05 | |
 | T10: Discovery via DuckDuckGo JSON | NOT_STARTED | T09 | |
