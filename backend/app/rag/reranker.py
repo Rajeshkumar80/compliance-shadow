@@ -36,7 +36,12 @@ class BgeReranker:
             raise RuntimeError(
                 "sentence-transformers is not installed; use LexicalReranker"
             ) from exc
-        self._model = CrossEncoder("BAAI/bge-reranker-base")
+        try:
+            self._model = CrossEncoder(
+                "BAAI/bge-reranker-base", local_files_only=True
+            )
+        except Exception:
+            self._model = CrossEncoder("BAAI/bge-reranker-base")
 
     def rerank(self, query: str, candidates: list[dict[str, Any]], top_k: int) -> list[dict[str, Any]]:
         if not candidates:
@@ -72,15 +77,23 @@ def _cross_encoder_available() -> bool:
         return False
 
 
+_cached_reranker: Reranker | None = None
+
+
 def get_reranker() -> Reranker:
-    """Return the best available reranker.
+    """Return the best available reranker (singleton-cached).
 
     Prefers BgeReranker (real, BAAI/bge-reranker-base). Falls back to
     LexicalReranker when sentence-transformers is not installed.
     """
+    global _cached_reranker
+    if _cached_reranker is not None:
+        return _cached_reranker
     if _cross_encoder_available():
         try:
-            return BgeReranker()
+            _cached_reranker = BgeReranker()
+            return _cached_reranker
         except Exception as exc:
             logger.warning("BgeReranker failed (%s); using LexicalReranker", exc)
-    return LexicalReranker()
+    _cached_reranker = LexicalReranker()
+    return _cached_reranker

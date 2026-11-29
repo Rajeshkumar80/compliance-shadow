@@ -18,6 +18,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.robotparser import RobotFileParser
 
 import httpx
 import yaml
@@ -57,6 +58,27 @@ def _extract_text_from_pdf(content: bytes) -> str:
         return "\n".join(texts)
     except Exception:
         return ""
+
+
+def _is_allowed_by_robots(
+    client: httpx.Client, url: str, robots_cache: dict[str, RobotFileParser]
+) -> bool:
+    """Fetch and respect robots.txt per host with our User-Agent."""
+    parsed = urlparse(url)
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+    if origin not in robots_cache:
+        rp = RobotFileParser()
+        robots_url = f"{origin}/robots.txt"
+        try:
+            resp = client.get(robots_url, follow_redirects=True)
+            if resp.status_code == 200:
+                rp.parse(resp.text.splitlines())
+            else:
+                rp.parse([])
+        except Exception:
+            rp.parse([])
+        robots_cache[origin] = rp
+    return robots_cache[origin].can_fetch(USER_AGENT, url)
 
 
 def _fetch_one(client: httpx.Client, url: str, authority: str) -> tuple[bool, str, str]:
@@ -173,10 +195,19 @@ def main() -> int:
 
         success_count = 0
         fail_count = 0
+        robots_cache: dict[str, RobotFileParser] = {}
 
         for authority, url in all_urls:
             slug = _slugify(url)
             print(f"Fetching [{authority}] {url} ... ", end="", flush=True)
+
+            if not _is_allowed_by_robots(client, url, robots_cache):
+                err = "Disallowed by robots.txt"
+                print(f"SKIPPED: {err}")
+                fail_count += 1
+                _log_fetch(writer, url, authority, False, err, "", 0)
+                lf.flush()
+                continue
 
             success, text, content_type = _fetch_one(client, url, authority)
 

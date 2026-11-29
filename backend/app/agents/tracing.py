@@ -24,7 +24,10 @@ class Tracer:
 
     def __init__(self, settings: Optional[Settings] = None) -> None:
         self._settings = settings or get_settings()
-        self.active = bool(self._settings.langsmith_api_key)
+        self.active = bool(
+            getattr(self._settings, "langchain_api_key", None)
+            or self._settings.langsmith_api_key
+        )
 
     # ------------------------------------------------------------------
     # Run recording

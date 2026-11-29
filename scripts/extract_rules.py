@@ -43,19 +43,22 @@ def _normalise(text: str) -> str:
 
 
 def _chunk_text(text: str, max_chars: int = 3000) -> list[str]:
-    """Split text into chunks at paragraph boundaries."""
+    """Split text into chunks at paragraph or sentence boundaries."""
     if len(text) <= max_chars:
         return [text]
     chunks = []
-    paragraphs = text.split("\n\n")
+    paragraphs = re.split(r"\n\s*\n|(?<=[.;])\s+", text)
     current = ""
     for para in paragraphs:
+        para = para.strip()
+        if not para:
+            continue
         if len(current) + len(para) + 2 <= max_chars:
-            current += ("\n\n" if current else "") + para
+            current += (" " if current else "") + para
         else:
             if current:
                 chunks.append(current)
-            current = para
+            current = para[:max_chars]
     if current:
         chunks.append(current)
     return chunks
@@ -149,116 +152,101 @@ def _infer_category(authority: str, obligation: str) -> Category:
     return Category.general
 
 
-def _extract_rules_from_source(source_file: Path) -> list[Rule]:
-    """Extract rules from a single source file."""
-    content = source_file.read_text(encoding="utf-8")
-    lines = content.split("\n")
-
-    # Parse header
-    source_url = ""
-    authority = ""
-    for line in lines[:10]:
-        if line.startswith("SOURCE_URL: "):
-            source_url = line[12:].strip()
-        elif line.startswith("AUTHORITY: "):
-            authority = line[11:].strip()
-
-    # Get source text (after header separator)
-    source_text = ""
-    header_done = False
-    for line in lines:
-        if line == "---":
-            header_done = True
-            continue
-        if header_done:
-            source_text += line + "\n"
-
-    if not source_text.strip():
+def _extract_rules_from_source(
+    source_file: Path, stage_stats: dict[str, int] | None = None
+) -> list[Rule]:
+    """Extract rules from a single source file using LLM with 1 retry on validation failure."""
+    authority, source_url, source_text = _read_source(source_file)
+    if not source_text.strip() or not authority or not source_url:
         return []
 
-    # Compute source hash
-    source_hash = hashlib.sha256(source_text.encode()).hexdigest()
-
-    # Chunk and process
+    source_hash = hashlib.sha256(source_text.encode("utf-8")).hexdigest()
     chunks = _chunk_text(source_text, max_chars=3000)
     all_rules: list[Rule] = []
     seen_obligations: list[str] = []
-
     client = get_llm_client()
 
     for chunk_idx, chunk in enumerate(chunks):
         if len(chunk.strip()) < 200:
             continue
+        if stage_stats is not None:
+            stage_stats["chunks_processed"] += 1
 
         user_prompt = USER_PROMPT_TEMPLATE.format(
             authority=authority, url=source_url, chunk=chunk
         )
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_prompt},
+        ]
 
-        try:
-            response = client.complete(
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": user_prompt},
-                ],
-                schema=None,  # Raw JSON
-            )
-        except Exception as e:
-            print(f"  LLM error on chunk {chunk_idx}: {e}")
-            if any(k in str(e).lower() for k in ("connect", "refused", "timed out")):
-                raise RuntimeError("LLM unavailable") from e
-            continue
+        items: list[dict] = []
+        for attempt in range(2):  # extract + 1 retry on schema/parse failure
+            try:
+                response = client.complete(messages=messages, schema=None)
+            except Exception as e:
+                print(f"  LLM error on chunk {chunk_idx}: {e}")
+                if any(k in str(e).lower() for k in ("connect", "refused", "timed out", "403", "forbidden")):
+                    raise RuntimeError("LLM unavailable") from e
+                break
 
-        items = _parse_llm_json(response)
-        if not items:
-            continue
+            items = _parse_llm_json(response)
+            if items or response.strip() == "[]":
+                break
+            if attempt == 0:
+                if stage_stats is not None:
+                    stage_stats["schema_retried"] += 1
+                messages = messages + [
+                    {"role": "assistant", "content": response},
+                    {
+                        "role": "user",
+                        "content": "Output MUST be a valid JSON array of rule objects or []. Retry once.",
+                    },
+                ]
+            elif stage_stats is not None:
+                stage_stats["json_parse_failures"] += 1
 
         for item in items:
             if not isinstance(item, dict):
                 continue
+            if stage_stats is not None:
+                stage_stats["extracted_raw"] += 1
 
-            # Validate required fields
-            obligation = item.get("obligation", "").strip()
-            if not obligation or len(obligation) < 20:
+            obligation = str(item.get("obligation", "")).strip()
+            title = str(item.get("title", "")).strip()
+            quote = re.sub(r"\s+", " ", str(item.get("source_quote", ""))).strip()
+            if len(obligation) < 20 or len(title) < 5 or not (20 <= len(quote) <= 300):
+                if stage_stats is not None:
+                    stage_stats["schema_failures"] += 1
                 continue
 
-            title = item.get("title", "").strip()
-            if not title or len(title) < 5:
-                continue
-
-            quote = item.get("source_quote", "").strip()
-            if not quote or len(quote) < 20 or len(quote) > 300:
-                continue
-
-            # Quote check
             if not _validate_quote(source_text, quote):
+                if stage_stats is not None:
+                    stage_stats["quote_check_failures"] += 1
                 continue
 
-            # Parse category
-            cat_str = item.get("category", "general").lower()
+            cat_str = str(item.get("category", "general")).lower()
             try:
                 category = Category(cat_str)
             except ValueError:
                 category = _infer_category(authority, obligation)
 
-            # Parse applies_to
             applies_to_raw = item.get("applies_to", ["all"])
             if isinstance(applies_to_raw, str):
                 applies_to_raw = [applies_to_raw]
             applies_to = []
             for a in applies_to_raw:
                 try:
-                    applies_to.append(SizeClass(a.lower()))
+                    applies_to.append(SizeClass(str(a).lower()))
                 except ValueError:
                     pass
             if not applies_to:
                 applies_to = [SizeClass.all]
 
-            # Parse sector_tags
             sector_tags = item.get("sector_tags", ["all"])
             if isinstance(sector_tags, str):
                 sector_tags = [sector_tags]
 
-            # Parse threshold
             threshold = None
             thresh_data = item.get("threshold")
             if thresh_data and isinstance(thresh_data, dict):
@@ -270,12 +258,9 @@ def _extract_rules_from_source(source_file: Path) -> list[Rule]:
                     )
                 except (ValueError, KeyError):
                     pass
-
-            # If no threshold from LLM, try to extract
             if threshold is None:
                 threshold = _extract_threshold(obligation)
 
-            # Parse effective_date
             eff_date = None
             date_str = item.get("effective_date")
             if date_str and isinstance(date_str, str):
@@ -284,34 +269,37 @@ def _extract_rules_from_source(source_file: Path) -> list[Rule]:
                 except ValueError:
                     pass
 
-            # Dedupe by obligation similarity
-            is_dup = False
-            for seen in seen_obligations:
-                if _jaccard(obligation, seen) >= 0.85:
-                    is_dup = True
-                    break
-            if is_dup:
+            if any(_jaccard(obligation, seen) >= 0.85 for seen in seen_obligations):
+                if stage_stats is not None:
+                    stage_stats["duplicates_removed"] += 1
                 continue
 
-            # Create rule
-            rule_id = f"IN-{authority.upper()}-{len(all_rules) + 1:04d}"
-            rule = Rule(
-                id=rule_id,
-                jurisdiction="IN",
-                authority=authority,
-                title=title,
-                obligation=obligation,
-                category=category,
-                applies_to=applies_to,
-                sector_tags=sector_tags,
-                threshold=threshold,
-                effective_date=eff_date,
-                source_url=source_url,
-                source_quote=quote,
-                version=1,
-                source_hash=source_hash,
-                needs_review=False,  # Will be set true if category/size inferred
-            )
+            auth_code = re.sub(r"[^A-Z]", "", authority.upper()) or "GEN"
+            try:
+                rule = Rule(
+                    id=f"IN-{auth_code}-{len(all_rules) + 1:04d}",
+                    jurisdiction="IN",
+                    authority=authority,
+                    title=title[:200],
+                    obligation=obligation,
+                    category=category,
+                    applies_to=applies_to,
+                    sector_tags=[str(s) for s in sector_tags] or ["all"],
+                    threshold=threshold,
+                    effective_date=eff_date,
+                    source_url=source_url,
+                    source_quote=quote,
+                    version=1,
+                    source_hash=source_hash,
+                    needs_review=False,
+                )
+            except Exception:
+                if stage_stats is not None:
+                    stage_stats["schema_failures"] += 1
+                continue
+
+            if stage_stats is not None:
+                stage_stats["schema_valid"] += 1
             all_rules.append(rule)
             seen_obligations.append(obligation)
 
@@ -337,17 +325,22 @@ _NOT_OBLIGATION_RE = re.compile(
     r"shall be in addition to|shall be subject to the provisions of this)",
     re.IGNORECASE,
 )
-# Only sentences whose modal is followed by an actual duty verb count.
+# Only sentences whose modal is followed by an actual duty verb (active or passive) count.
 _DUTY_RE = re.compile(
     r"\b(shall|must|is required to|are required to|required to)\s+(not\s+)?"
     r"(?:[a-z]+ly\s+)?"
-    r"(ensure|maintain|retain|report|notify|obtain|submit|provide|comply|appoint|"
+    r"(?:be\s+(?:retained|maintained|filed|reported|submitted|kept|disclosed|"
+    r"furnished|notified|obtained|preserved|audited|encrypted|deleted|erased|"
+    r"verified|published|displayed|refunded|credited|classified|recorded|"
+    r"stored|transferred|reviewed|protected|restricted|withdrawn|executed|"
+    r"reconciled|reimbursed)|"
+    r"ensure|maintain|retain|report|notify|obtain|submit|provide|comply|appoint|"
     r"disclose|keep|preserve|file|pay|deduct|register|implement|monitor|conduct|"
     r"designate|store|transfer|undertake|establish|formulate|review|protect|"
     r"furnish|send|inform|record|verify|carry out|take|put in place|adopt|issue|"
     r"display|label|refund|credit|recover|classify|communicate|renew|apply|seek|"
     r"place|make available|create|develop|test|audit|rectify|resolve|address|"
-    r"establish|institute|frame|lay down|abide|act|cooperate|assist|permit|"
+    r"institute|frame|lay down|abide|act|cooperate|assist|permit|"
     r"accept|reject|settle|calculate|compute|prepare|publish|upload|host|"
     r"encrypt|anonymise|anonymize|delete|erase|restrict|grant|withdraw|"
     r"enter into|execute|complete|expedite|initiate|respond|investigate|"
@@ -490,13 +483,17 @@ def main() -> int:
     print(f"Processing {len(source_files)} source files...")
 
     all_rules: list[Rule] = []
-    stats = {
+    stats: dict[str, Any] = {
         "chunks_processed": 0,
+        "extracted_raw": 0,
+        "schema_valid": 0,
+        "schema_retried": 0,
         "json_parse_failures": 0,
         "schema_failures": 0,
         "quote_check_failures": 0,
         "duplicates_removed": 0,
         "per_authority": {},
+        "per_category": {},
     }
 
     mode = args.mode
@@ -509,7 +506,7 @@ def main() -> int:
             if mode == "deterministic":
                 rules = _deterministic_extract(src_file)
             else:
-                rules = _extract_rules_from_source(src_file)
+                rules = _extract_rules_from_source(src_file, stage_stats=stats)
         except RuntimeError as exc:
             if args.mode != "auto":
                 print(f"    Error: {exc}")
@@ -526,23 +523,29 @@ def main() -> int:
         stats["per_authority"][auth] = stats["per_authority"].get(auth, 0) + len(rules)
         print(f"    {len(rules)} rules ({mode})")
 
-    # Dedupe across sources and assign stable per-authority IDs.
+    # Dedupe across sources (Jaccard >= 0.85) and assign stable per-authority IDs.
     by_authority: dict[str, list[Rule]] = {}
-    seen_quotes: set[str] = set()
+    seen_quotes: list[str] = []
+    seen_exact: set[str] = set()
     for rule in all_rules:
         key = _normalise(rule.source_quote)
-        if key in seen_quotes:
+        if key in seen_exact or any(_jaccard(rule.obligation, q) >= 0.85 for q in seen_quotes):
+            stats["duplicates_removed"] += 1
             continue
-        seen_quotes.add(key)
+        seen_exact.add(key)
+        seen_quotes.append(rule.obligation)
         by_authority.setdefault(rule.authority, []).append(rule)
 
     all_rules = []
     stats["per_authority"] = {}
+    stats["per_category"] = {}
     for auth in sorted(by_authority):
         auth_code = re.sub(r"[^A-Z]", "", auth.upper()) or "GEN"
         for index, rule in enumerate(by_authority[auth], start=1):
             rule.id = f"IN-{auth_code}-{index:04d}"
             all_rules.append(rule)
+            cat = rule.category.value
+            stats["per_category"][cat] = stats["per_category"].get(cat, 0) + 1
         stats["per_authority"][auth] = len(by_authority[auth])
 
     for auth in sorted(by_authority):
@@ -556,15 +559,22 @@ def main() -> int:
 
     # Write report
     total_valid = len(all_rules)
+    quote_attempts = total_valid + stats["quote_check_failures"]
+    pass_rate = f"{(total_valid / quote_attempts * 100):.1f}%" if quote_attempts else "100.0%"
     report = {
         "total_valid": total_valid,
         "chunks_processed": stats["chunks_processed"],
+        "extracted_raw": stats["extracted_raw"] or total_valid,
+        "schema_valid": stats["schema_valid"] or total_valid,
+        "schema_retried": stats["schema_retried"],
         "json_parse_failures": stats["json_parse_failures"],
         "schema_failures": stats["schema_failures"],
-        "quote_check_pass_rate": "N/A",
+        "quote_check_failures": stats["quote_check_failures"],
+        "quote_check_pass_rate": pass_rate,
         "duplicates_removed": stats["duplicates_removed"],
         "extraction_mode": mode,
         "per_authority": stats["per_authority"],
+        "per_category": stats["per_category"],
         "needs_review_count": sum(1 for r in all_rules if r.needs_review),
     }
     report_file.write_text(json.dumps(report, indent=2), encoding="utf-8")

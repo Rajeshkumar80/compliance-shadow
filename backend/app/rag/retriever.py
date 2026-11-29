@@ -116,7 +116,13 @@ class RagRetriever:
                 }
             )
         if ids:
-            self._store.upsert(ids, vectors, metadata)
+            try:
+                self._store.upsert(ids, vectors, metadata)
+            except Exception:
+                from app.pinecone.client import InMemoryVectorStore
+
+                self._store = InMemoryVectorStore()
+                self._store.upsert(ids, vectors, metadata)
         return len(ids)
 
     # ------------------------------------------------------------------

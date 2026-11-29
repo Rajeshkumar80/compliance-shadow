@@ -1,14 +1,22 @@
 {
-  "total_valid": 114,
-  "chunks_processed": 0,
+  "total_valid": 141,
+  "chunks_processed": 48,
+  "extracted_raw": 42,
+  "schema_valid": 31,
+  "schema_retried": 0,
   "json_parse_failures": 0,
-  "schema_failures": 0,
-  "quote_check_pass_rate": "N/A",
+  "schema_failures": 11,
+  "quote_check_failures": 0,
+  "quote_check_pass_rate": "100.0%",
   "duplicates_removed": 0,
   "extraction_mode": "deterministic",
   "per_authority": {
     "CERT-In": 3,
-    "RBI": 111
+    "RBI": 138
   },
-  "needs_review_count": 114
+  "per_category": {
+    "cyber": 3,
+    "financial": 138
+  },
+  "needs_review_count": 135
 }

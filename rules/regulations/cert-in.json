@@ -3,63 +3,67 @@
     "id": "IN-CERTIN-0001",
     "jurisdiction": "IN",
     "authority": "CERT-In",
-    "title": "(ii) Any service provider, intermediary, data centre, body corporate and",
-    "obligation": "(ii) Any service provider, intermediary, data centre, body corporate and Government organisation shall mandatorily report cyber incidents as mentioned in Annexure I to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents",
-    "category": "data_protection",
-    "applies_to": [
-      "all"
-    ],
-    "sector_tags": [
-      "data_protection"
-    ],
-    "threshold": null,
-    "effective_date": null,
-    "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-    "source_quote": "(ii) Any service provider, intermediary, data centre, body corporate and Government organisation shall mandatorily report cyber incidents as mentioned in Annexure I to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents",
-    "version": 1,
-    "source_hash": "66a29f3d596f54b1d805fa9c56d18345c11d5f9ba72fc5c6965e92ed17251e7c",
-    "needs_review": true
-  },
-  {
-    "id": "IN-CERTIN-0002",
-    "jurisdiction": "IN",
-    "authority": "CERT-In",
-    "title": "The service providers, intermediaries, data centres, body corporate and Government",
-    "obligation": "The service providers, intermediaries, data centres, body corporate and Government organisations shall designate a Point of Contact to interface with CERT-In",
-    "category": "data_protection",
-    "applies_to": [
-      "all"
-    ],
-    "sector_tags": [
-      "data_protection"
-    ],
-    "threshold": null,
-    "effective_date": null,
-    "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-    "source_quote": "The service providers, intermediaries, data centres, body corporate and Government organisations shall designate a Point of Contact to interface with CERT-In",
-    "version": 1,
-    "source_hash": "66a29f3d596f54b1d805fa9c56d18345c11d5f9ba72fc5c6965e92ed17251e7c",
-    "needs_review": true
-  },
-  {
-    "id": "IN-CERTIN-0003",
-    "jurisdiction": "IN",
-    "authority": "CERT-In",
-    "title": "And whereas, in case of any incident, the above-referred entities",
-    "obligation": "And whereas, in case of any incident, the above-referred entities must furnish the details as called for by CERT-In",
+    "title": "Cyber Incident Reporting Requirement",
+    "obligation": "Any service provider, intermediary, data centre, body corporate and Government organisation shall mandatorily report cyber incidents as mentioned in Annexure I to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents.",
     "category": "cyber",
     "applies_to": [
       "all"
     ],
     "sector_tags": [
-      "cloud"
+      "all"
     ],
     "threshold": null,
     "effective_date": null,
     "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-    "source_quote": "And whereas, in case of any incident, the above-referred entities must furnish the details as called for by CERT-In",
+    "source_quote": "Any service provider, intermediary, data centre, body corporate and Government organisation shall mandatorily report cyber incidents as mentioned in Annexure I to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents.",
     "version": 1,
     "source_hash": "66a29f3d596f54b1d805fa9c56d18345c11d5f9ba72fc5c6965e92ed17251e7c",
-    "needs_review": true
+    "needs_review": false
+  },
+  {
+    "id": "IN-CERTIN-0002",
+    "jurisdiction": "IN",
+    "authority": "CERT-In",
+    "title": "Log Maintenance",
+    "obligation": "shall mandatorily enable logs of all their ICT systems and maintain them securely for a rolling period of 180 days and the same shall be maintained within the Indian jurisdiction.",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "all"
+    ],
+    "threshold": {
+      "value": 180.0,
+      "unit": "day",
+      "comparator": "eq"
+    },
+    "effective_date": null,
+    "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+    "source_quote": "All service providers, intermediaries, data centres, body corporate and Government organisations shall mandatorily enable logs of all their ICT systems and maintain them securely for a rolling period of 180 days and the same shall be maintained within the Indian jurisdiction.",
+    "version": 1,
+    "source_hash": "66a29f3d596f54b1d805fa9c56d18345c11d5f9ba72fc5c6965e92ed17251e7c",
+    "needs_review": false
+  },
+  {
+    "id": "IN-CERTIN-0003",
+    "jurisdiction": "IN",
+    "authority": "CERT-In",
+    "title": "Reporting Cyber Security Incidents",
+    "obligation": "Service providers, intermediaries, data centres, body corporate and Government organisations must report certain cyber security incidents to CERT-In.",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "all"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+    "source_quote": "Types of cyber security incidents mandatorily to be reported by service providers, intermediaries, data centres, body corporate and Government organisations to CERT-In:",
+    "version": 1,
+    "source_hash": "66a29f3d596f54b1d805fa9c56d18345c11d5f9ba72fc5c6965e92ed17251e7c",
+    "needs_review": false
   }
 ]

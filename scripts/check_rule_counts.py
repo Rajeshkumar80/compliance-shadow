@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check rule counts per authority and total. Exit 1 if total < 300."""
+"""Check rule counts per authority and total. Exit 1 if total < 350."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 
 REG_DIR = Path("rules/regulations")
 SHORTFALL_FILE = REG_DIR / "SHORTFALL.md"
+TARGET_RULES = 350
 
 
 def main() -> int:
@@ -41,15 +42,15 @@ def main() -> int:
     for auth, count in sorted(per_auth.items()):
         print(f"  {auth}: {count}")
 
-    if total >= 300:
-        print("TARGET MET: >= 300 rules")
+    if total >= TARGET_RULES:
+        print(f"TARGET MET: >= {TARGET_RULES} rules")
         return 0
 
-    print(f"SHORTFALL: {300 - total} rules needed")
+    print(f"SHORTFALL: {TARGET_RULES - total} rules needed")
     with SHORTFALL_FILE.open("w", encoding="utf-8") as f:
         f.write("# Shortfall Analysis\n\n")
-        f.write(f"Total rules: {total} (target: 300)\n")
-        f.write(f"Shortfall: {300 - total}\n\n")
+        f.write(f"Total rules: {total} (target: {TARGET_RULES})\n")
+        f.write(f"Shortfall: {TARGET_RULES - total}\n\n")
         f.write("## Why the target was not met\n\n")
         f.write(
             "- The local LLM (Ollama at http://localhost:11434) was unreachable, so "

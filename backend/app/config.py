@@ -49,11 +49,12 @@ class Settings(BaseSettings):
     pinecone_index: str = "policy-clauses"
     pinecone_environment: str = "us-east-1-aws"
     chroma_path: str = "backend/.data/chroma"
-    embed_model: str = "all-MiniLM-L6-v2"
+    embed_model: str = "BAAI/bge-small-en-v1.5"
     embed_device: str = "cpu"
 
 
     # --- LangSmith (LLM tracing) --------------------------------------------
+    langchain_api_key: Optional[str] = None
     langsmith_api_key: Optional[str] = None
     langsmith_project: Optional[str] = None
     langsmith_tracing_v2: Optional[str] = None

@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.dgft.gov.in/CP/?q=ftp-2023
-FETCHED_AT: 2026-11-28T18:18:49.904810+00:00
+FETCHED_AT: 2026-11-29T13:23:38.490098+00:00
 AUTHORITY: DGFT
 ---
 
@@ -29,7 +29,7 @@ AUTHORITY: DGFT
 	Commerce and Industry | Government of India</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="_csrf" content="743d4a91-4bce-490c-ae9f-4f3599cc923e" />
+<meta name="_csrf" content="cf424181-2551-4e24-906b-d92fe4c7526f" />
 <meta name="_csrf_header" content="X-CSRF-TOKEN" />
 <meta name="robots" content="index">
 <meta name="google-site-verification" content="MKFR7W6IAM0TYHLV8ASwYVi4ox5CFGVCThS_nUU3VWM" />
@@ -4577,9 +4577,9 @@ var attemptCount="0";
 
 											})();
 
-										$('#visitor-count').html("3311983");
-										$('#visitor-en-count').html("3311983");
-										$('#visitor-hi-count').html("438");
+										$('#visitor-count').html("3329893");
+										$('#visitor-en-count').html("3329893");
+										$('#visitor-hi-count').html("448");
 										$('#LastUpdatedDate').html("27-11-2026");
 										</script>
 										<input type="hidden" id="plnNewsDtl" value="&quot;{\&quot;catId\&quot;:0.0,\&quot;totalRecords\&quot;:0.0,\&quot;langId\&quot;:1.0,\&quot;allNewsList\&quot;:[{\&quot;assetId\&quot;:1113833.0,\&quot;title\&quot;:\&quot;Notification\&quot;,\&quot;attachPath\&quot;:\&quot;Upload?flag\\u003diframeAttachView\\u0026locId\\u003d1\\u0026mpgId\\u003dMTExMzgzMw\\u003d\\u003d\&quot;,\&quot;attachId\&quot;:0.0,\&quot;metadata1\&quot;:\&quot;51/2026-27\&quot;,\&quot;metadata2\&quot;:\&quot;2026\&quot;,\&quot;metadata3\&quot;:\&quot;Amendment in import policy of raw sugar classified under Exim Code 170114 of Chapter 17 of Schedule&ndash;1 (Import Policy) of ITC (HS), 2022- reg.\&quot;,\&quot;metadata4\&quot;:\&quot;25/11/2026\&quot;,\&quot;attachmentType\&quot;:\&quot;PDF\&quot;,\&quot;path\&quot;:\&quot;https://content.dgft.gov.in/Website/dgftprod/fa1ec280-9b46-4147-8346-278db70085c1/Notification No. 51_0001.pdf\&quot;},{\&quot;assetId\&quot;:1113832.0,\&quot;title\&quot;:\&quot;Public Notice\&quot;,\&quot;attachPath\&quot;:\&quot;Upload?flag\\u003diframeAttachView\\u0026locId\\u003d1\\u0026mpgId\\u003dMTExMzgzMg\\u003d\\u003d\&quot;,\&quot;attachId\&quot;:0.0,\&quot;metadata1\&quot;:\&quot;43/2026-27\&quot;,\&quot;metadata2\&quot;:\&quot;2026\&quot;,\&quot;metadata3\&quot;:\&quot;Extension of timeline for surrender of unutilised TRQ quantity allocated for import of 10 LMT of Raw Sugar &ndash; reg.\&quot;,\&quot;metadata4\&quot;:\&quot;25/11/2026\&quot;,\&quot;attachmentType\&quot;:\&quot;PDF\&quot;,\&quot;path\&quot;:\&quot;https://content.dgft.gov.in/Website/dgftprod/2cadc777-2b3a-4430-9519-f991e4a01b1e/Public Notice No. 43_0001.pdf\&quot;},{\&quot;assetId\&quot;:1113831.0,\&quot;title\&quot;:\&quot;Public Notice 42/2026-27\&quot;,\&quot;attachPath\&quot;:\&quot;Upload?flag\\u003diframeAttachView\\u0026locId\\u003d1\\u0026mpgId\\u003dMTExMzgzMQ\\u003d\\u003d\&quot;,\&quot;attachId\&quot;:0.0,\&quot;metadata1\&quot;:\&quot;42/2026-27\&quot;,\&quot;metadata2\&quot;:\&quot;2026-27\&quot;,\&quot;metadata3\&quot;:\&quot; Allocation of 8606 MTRV of raw cane sugar to USA under TRQ scheme for US fiscal year 2027\&quot;,\&quot;metadata4\&quot;:\&quot;23/11/2026\&quot;,\&quot;attachmentType\&quot;:\&quot;PDF\&quot;,\&quot;path\&quot;:\&quot;https://content.dgft.gov.in/Website/dgftprod/d4721628-51ce-4811-a6d2-27754ca6d236/Public Notice-42 dt 23-11-2026 En.pdf\&quot;},{\&quot;assetId\&quot;:1113826.0,\&quot;title\&quot;:\&quot;Notification\&quot;,\&quot;attachPath\&quot;:\&quot;Upload?flag\\u003diframeAttachView\\u0026locId\\u003d1\\u0026mpgId\\u003dMTExMzgyNg\\u003d\\u003d\&quot;,\&quot;attachId\&quot;:0.0,\&quot;metadata1\&quot;:\&quot;50/2026-27\&quot;,\&quot;metadata2\&quot;:\&quot;2026-27\&quot;,\&quot;metadata3\&quot;:\&quot;Amendment in Import Policy Condition of Cut Flowers under HS Code 0603 of Chapter 06 of ITC (HS), 2022, Schedule-I (Import Policy). -reg.\&quot;,\&quot;metadata4\&quot;:\&quot;19/11/2026\&quot;,\&quot;attachmentType\&quot;:\&quot;PDF\&quot;,\&quot;path\&quot;:\&quot;https://content.dgft.gov.in/Website/dgftprod/fcccc4d1-a017-4b8a-80f4-9a026844f59e/Notification 50_0001.pdf\&quot;},{\&quot;assetId\&quot;:1113822.0,\&quot;title\&quot;:\&quot;Public Notice\&quot;,\&quot;attachPath\&quot;:\&quot;Upload?flag\\u003diframeAttachView\\u0026locId\\u003d1\\u0026mpgId\\u003dMTExMzgyMg\\u003d\\u003d\&quot;,\&quot;attachId\&quot;:0.0,\&quot;metadata1\&quot;:\&quot;41/2026-27\&quot;,\&quot;metadata2\&quot;:\&quot;2026-27\&quot;,\&quot;metadata3\&quot;:\&quot;Opening of one-time window for submission of applications for allocation of available quantity under TRQ Scheme for import of raw sugar - reg.\&quot;,\&quot;metadata4\&quot;:\&quot;18/11/2026\&quot;,\&quot;attachmentType\&quot;:\&quot;PDF\&quot;,\&quot;path\&quot;:\&quot;https://content.dgft.gov.in/Website/dgftprod/c8ccf867-ae1e-41ab-8f93-3d671115a128/PN-41_0001.pdf\&quot;}]}&quot;" />

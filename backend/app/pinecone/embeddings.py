@@ -50,8 +50,16 @@ class BgeSmallEmbedder:
             raise RuntimeError(
                 "sentence-transformers is not installed; use LocalHashEmbedder (test double)"
             ) from exc
-        self._model = SentenceTransformer("BAAI/bge-small-en-v1.5")
-        self.dimension = int(self._model.get_sentence_embedding_dimension())
+        try:
+            self._model = SentenceTransformer(
+                "BAAI/bge-small-en-v1.5", local_files_only=True
+            )
+        except Exception:
+            self._model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+        get_dim = getattr(
+            self._model, "get_embedding_dimension", None
+        ) or getattr(self._model, "get_sentence_embedding_dimension")
+        self.dimension = int(get_dim())
 
     def embed(self, text: str) -> list[float]:
         return [float(c) for c in self._model.encode(text, normalize_embeddings=True)]
@@ -95,17 +103,25 @@ def _sentence_transformers_available() -> bool:
         return False
 
 
+_cached_embedder: Embedder | None = None
+
+
 def get_embedder() -> Embedder:
-    """Return the best available embedder.
+    """Return the best available embedder (singleton-cached).
 
     Prefers BgeSmallEmbedder (real, BAAI/bge-small-en-v1.5). Falls back to
     LocalHashEmbedder (test double) if sentence-transformers is not installed
     or the model cannot be loaded.
     """
+    global _cached_embedder
+    if _cached_embedder is not None:
+        return _cached_embedder
     if _sentence_transformers_available():
         try:
-            return BgeSmallEmbedder()
+            _cached_embedder = BgeSmallEmbedder()
+            return _cached_embedder
         except Exception as exc:  # model load can fail offline; fall back
             logger.warning("BgeSmallEmbedder failed (%s); using test double", exc)
     logger.warning("Using LocalHashEmbedder (test double) - not for production")
-    return LocalHashEmbedder()
+    _cached_embedder = LocalHashEmbedder()
+    return _cached_embedder

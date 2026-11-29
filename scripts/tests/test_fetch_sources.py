@@ -11,7 +11,13 @@ from unittest.mock import MagicMock
 import httpx
 import pytest
 
-from scripts.fetch_sources import _fetch_one, _slugify, _write_cache, _log_fetch
+from scripts.fetch_sources import (
+    _fetch_one,
+    _is_allowed_by_robots,
+    _log_fetch,
+    _slugify,
+    _write_cache,
+)
 
 
 def test_slugify():
@@ -87,3 +93,16 @@ def test_log_fetch():
     assert rows[0][3] == "success"
     assert rows[1][3] == "failed"
     assert rows[1][4] == "Timeout"
+
+
+def test_robots_txt_respected():
+    """_is_allowed_by_robots blocks Disallow paths and allows permitted paths."""
+    mock_client = MagicMock()
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.text = "User-agent: *\nDisallow: /private/\nAllow: /public/\n"
+    mock_client.get.return_value = mock_resp
+
+    cache: dict = {}
+    assert _is_allowed_by_robots(mock_client, "https://example.com/public/doc.pdf", cache) is True
+    assert _is_allowed_by_robots(mock_client, "https://example.com/private/secret.pdf", cache) is False

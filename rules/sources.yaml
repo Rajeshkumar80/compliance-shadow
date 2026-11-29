@@ -32,6 +32,7 @@ sources:
       - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11952"  # NBFC Master Direction
       - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165"  # Payment Systems
       - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12276"  # Digital Lending
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12714"  # Cyber Resilience & Digital Payment Security Controls
       - "https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx"  # FEMA
 
   # SEBI - Securities and Exchange Board of India
@@ -43,18 +44,19 @@ sources:
       - "https://www.sebi.gov.in/legal/regulations/sep-2015/securities-and-exchange-board-of-india-prohibition-of-insider-trading-regulations-2015_30385.html"
       - "https://www.sebi.gov.in/legal/regulations/mar-2023/securities-and-exchange-board-of-india-alternative-investment-funds-regulations-2012_29346.html"
 
-  # MCA - Ministry of Corporate Affairs
+  # MCA / IndiaCode - Companies Act, 2013
   - authority: "MCA"
-    base_url: "https://www.mca.gov.in"
+    base_url: "https://www.indiacode.nic.in"
     urls:
+      - "https://www.indiacode.nic.in/handle/123456789/2111"
       - "https://www.mca.gov.in/Ministry/pdf/CompaniesAct2013.pdf"
-      - "https://www.mca.gov.in/Ministry/pdf/Companies_Act_2013_Amendment.pdf"
 
-  # MeitY - Ministry of Electronics and IT
+  # MeitY / IndiaCode - IT Act 2000 & Rules
   - authority: "MeitY"
-    base_url: "https://www.meity.gov.in"
+    base_url: "https://www.indiacode.nic.in"
     urls:
-      - "https://www.indiacode.nic.in/bitstream/123456789/13421/1/it_act_2000_updated.pdf"
+      - "https://www.indiacode.nic.in/handle/123456789/1999"
+      - "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf"
       - "https://www.meity.gov.in/writereaddata/files/IT_Reasonable_Security_Practices_Rules_2011.pdf"
 
   # CERT-In - Indian Computer Emergency Response Team
@@ -75,6 +77,7 @@ sources:
   - authority: "DPB"
     base_url: "https://www.indiacode.nic.in"
     urls:
+      - "https://www.indiacode.nic.in/handle/123456789/13673"
       - "https://www.indiacode.nic.in/bitstream/123456789/19420/1/2023_Act22_DPDP.pdf"
 
   # Udyam - MSME Classification
