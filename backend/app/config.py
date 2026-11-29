@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     # --- Data backend -------------------------------------------------------
     data_backend: str = "local"
     mongo_uri: Optional[str] = None
+    mongo_db: str = "compliance_shadow"
     sqlite_path: str = "backend/.data/compliance.db"
 
     # --- Auth ---------------------------------------------------------------

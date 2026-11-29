@@ -4,11 +4,16 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from pymongo import MongoClient
 from pymongo.collection import Collection
 from pymongo.database import Database
 
 from app.config import get_settings
+from app.repository.mongo_client import (
+    close_client,
+    ensure_mongo_indexes,
+    get_client,
+    get_db,
+)
 from app.store.interfaces import Store
 
 
@@ -17,48 +22,25 @@ class MongoStore(Store):
 
     def __init__(self) -> None:
         self._settings = get_settings()
-        self._client: Optional[MongoClient] = None
+        self._client: Optional[Any] = None
         self._db: Optional[Database] = None
 
     def connect(self) -> None:
         if self._client is None:
-            self._client = MongoClient(self._settings.mongo_uri)
-            self._db = self._client.get_default_database()
-            self._ensure_indexes()
+            self._client = get_client()
+            self._db = get_db()
+            if self._db is not None:
+                ensure_mongo_indexes(self._db)
 
     def _ensure_indexes(self) -> None:
         if self._db is None:
             return
-        # Rules indexes
-        rules: Collection = self._db["rules"]
-        rules.create_index("id", unique=True)
-        rules.create_index("authority")
-        rules.create_index("category")
-        rules.create_index("applies_to")
-        rules.create_index("sector_tags")
-        # Documents indexes
-        docs: Collection = self._db["documents"]
-        docs.create_index("id", unique=True)
-        docs.create_index("profile_id")
-        # Findings indexes
-        findings: Collection = self._db["findings"]
-        findings.create_index("id", unique=True)
-        findings.create_index("document_id")
-        findings.create_index("scan_id")
-        findings.create_index("rule_id")
-        # Reviews indexes
-        reviews: Collection = self._db["reviews"]
-        reviews.create_index("finding_id", unique=True)
-        # Scans indexes
-        scans: Collection = self._db["scans"]
-        scans.create_index("id", unique=True)
-        scans.create_index("profile_id")
+        ensure_mongo_indexes(self._db)
 
     def close(self) -> None:
-        if self._client is not None:
-            self._client.close()
-            self._client = None
-            self._db = None
+        close_client()
+        self._client = None
+        self._db = None
 
     def health_check(self) -> bool:
         try:
@@ -75,7 +57,9 @@ class MongoStore(Store):
 
     # Rules
     def upsert_rule(self, rule: dict[str, Any]) -> None:
-        self._col("rules").update_one({"id": rule["id"]}, {"$set": rule}, upsert=True)
+        doc = dict(rule)
+        doc.setdefault("rule_id", doc["id"])
+        self._col("rules").update_one({"id": doc["id"]}, {"$set": doc}, upsert=True)
 
     def get_rule(self, rule_id: str) -> Optional[dict[str, Any]]:
         doc = self._col("rules").find_one({"id": rule_id}, {"_id": 0})

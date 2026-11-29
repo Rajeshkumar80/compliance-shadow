@@ -120,3 +120,39 @@ python -m pytest backend/tests/test_quote_verification.py -v
 # End-to-end demo
 python scripts/demo.py --scan
 ```
+
+---
+
+## Gate M1: MongoDB Layer Fix
+
+### 1. Diagnosis
+- `pymongo`: installed (`True`)
+- `dnspython`: installed (`True`)
+- `mongomock`: installed (`True`)
+- `MONGO_URI`: unset in env and `.env`; `ping_mongo()` returned `(False, 'MONGO_URI is unset (dev-only SQLite fallback)')`.
+- `get_store_mode()` returns `"sqlite (dev-only)"`.
+
+### 2. Implementation Decisions
+- Created `backend/app/repository/mongo_client.py` as the single `MongoClient` factory (`serverSelectionTimeoutMS=5000`, `tz_aware=True`, `retryWrites=True`), exporting `get_db()`, `get_client()`, `mask_mongo_uri()`, `ping_mongo()`, `ensure_mongo_indexes()`, and `seed_rules_to_mongo()`.
+- Added `mongo_db: str = "compliance_shadow"` to `Settings` in `backend/app/config.py`.
+- Updated `backend/app/store/mongo_store.py` to delegate client/DB/index management to `mongo_client.py` (no other module instantiates `pymongo.MongoClient`), and updated `backend/app/store/factory.py` to fall back to `SQLiteStore` labeled `"sqlite (dev-only)"` whenever `MONGO_URI` is unset or `ping_mongo()` fails.
+
+### 3. Verification Output (Real Run)
+
+```text
+ping: (False, 'MONGO_URI is unset (dev-only SQLite fallback)')
+store_mode: sqlite (dev-only)
+rules.index_information: {'_id_': {'key': [('_id', 1)], 'v': 2}, 'rule_id_1': {'key': [('rule_id', 1)], 'unique': True, 'v': 2}, 'authority_1_category_1': {'key': [('authority', 1), ('category', 1)], 'v': 2}, 'applies_to_1': {'key': [('applies_to', 1)], 'v': 2}}
+seed_run_1: {'inserted': 141, 'updated': 0, 'skipped': 0, 'total_in_collection': 141}
+seed_run_2: {'inserted': 0, 'updated': 0, 'skipped': 0, 'total_in_collection': 141}
+counts: {'rules': 141, 'documents': 0, 'findings': 0, 'reviews': 0, 'runs': 0}
+sample_rule: {'rule_id': 'IN-CERTIN-0001', 'authority': 'CERT-In', 'category': 'cyber'}
+```
+
+### 4. Tests (`python -m pytest backend/tests/test_mongo_repository.py backend/tests/test_store.py -v`)
+```text
+backend\tests\test_mongo_repository.py .....s                            [ 21%]
+backend\tests\test_store.py ......................                       [100%]
+27 passed, 1 skipped
+```
+*(Live test `test_live_mongo_round_trip` SKIPPED: `MONGO_URI is unset`.)*
