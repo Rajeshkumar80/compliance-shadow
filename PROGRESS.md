@@ -78,4 +78,58 @@ None
 
 ## Morning report
 
-Not yet generated.
+**Overnight Build Pack (T01–T30) — complete**
+
+Branch: `overnight/build` → pushed to `origin/overnight/build` (commit `43ff074`)
+
+### What shipped
+
+| Phase | Tasks | Key artifacts |
+|-------|-------|---------------|
+| Foundation (T01–T10) | Repo skeleton, backend/frontend scaffold, rule schema, persistence (Mongo+SQLite fallback), vector layer (Chroma fallback), LLM/tracing, document extraction, source fetcher, DuckDuckGo discovery | `backend/app/db/local_store.py` (SQLite default), `backend/app/config.py` (all env-driven), `backend/app/compliance/document_check.py` |
+| Rules pipeline (T11–T14) | Deterministic extraction from 11 cached official sources (RBI 111, CERT-In 3) → 114 quotable rules; rule loader with profile filters; `/api/v1/rules` API | `rules/regulations/{rbi,cert-in}.json`, `rules/regulations/SHORTFALL.md` (186 short, real reasons), `backend/app/rules/loader.py`, `backend/tests/test_rules_loader.py` |
+| Business profile & applicability (T15–T16) | `OrganizationProfile` with legal_name/size_class/sector/flags; `/applicable-rules` filters 114 JSON rules | `backend/app/schemas/business_profile.py`, `backend/tests/test_business_profile.py` |
+| Document screening (T17–T18) | Upload TXT/PDF/DOCX → deterministic clause matching → persisted findings with rule_id, excerpt, `requires_human_review=true` | `backend/app/api/document_checks.py`, `backend/app/agents/clause_analyst.py`, `backend/tests/test_document_analysis_api.py`, `backend/tests/test_clause_analyst.py` |
+| Deterministic guards (T19–T21) | Threshold checker (21 boundary tests); remediation agent forced to `requires_human_approval=true`; review workflow with `ReviewDecision` audit | `backend/app/compliance/rules_engine.py`, `backend/app/agents/remediation.py`, `backend/app/api/findings.py`, `backend/tests/test_threshold_checker.py`, `backend/tests/test_remediation.py`, `backend/tests/test_review_workflow.py` |
+| Code scanning (T22–T27) | 11 check IDs mapped to remediation titles; local + remote read-only scanner; code analyst prioritises by severity; `/repo-scans/{id}/analysis` endpoint; policy-vs-code cross-check | `rules/code/{mapping.json,semgrep.yaml}`, `backend/app/repo_scanner/{local_scan.py,scanner.py,rule_set.py}`, `backend/app/agents/code_analyst.py`, `backend/app/compliance/cross_check.py`, `backend/tests/test_code_rule_set.py`, `backend/tests/test_local_scan.py`, `backend/tests/test_scan_api.py`, `backend/tests/test_code_analyst.py`, `backend/tests/test_cross_check.py` |
+| Frontend (T28) | Bright palette, left sidebar (Rules / Analyse / Scan / Review), 3-step upload wizard, severity badge with text label, fixed footer "Machine-generated. Not legal advice." | `frontend/src/{App.tsx,App.test.tsx,api.ts,types.ts,components/,pages/}`, `npm test` (3 passed), `npm run build` (159 kB JS) |
+| Evaluation & demo (T29–T30) | Gold set (6 cases, 114 rules) → precision=1.0 recall=1.0 F1=1.0 top1=1.0; end-to-end demo runs fully offline with temp SQLite, writes `docs/overnight/DEMO_RESULTS.json` | `rules/gold/{gold_set.json,metrics.json}`, `scripts/{evaluate_gold.py,demo.py}`, `scripts/tests/{test_evaluate_gold.py,test_demo.py}`, `docs/overnight/DEMO.md` |
+
+### Test totals
+
+- Backend: **210 passed, 1 skipped** (no external services required; all fallbacks exercised)
+- Frontend: **3 passed**, build exits 0
+- Scripts: **10 passed**
+
+### Fallbacks verified
+
+| Service | Fallback | Evidence |
+|---------|----------|----------|
+| Pinecone | ChromaStore | `backend/tests/test_vector.py` 1 skipped (Pinecone), 7 passed (Chroma) |
+| MongoDB | SQLite | `backend/tests/test_store.py` uses mongomock + local SQLite |
+| LangSmith | no-op tracing | `backend/tests/test_llm.py` 7 passed with mock tracer |
+| LLM (Ollama) | deterministic path + `needs_human_review=true` | `scripts/extract_rules.py` reports `extraction_mode: deterministic`; clause analyst uses keyword overlap |
+| GitHub | seeded offline inventory | `test_scan_api.py`, `test_local_scan.py` use `seeded_inventory()` |
+
+### Safety boundaries upheld
+
+- No rule padded to reach 300 (real count 114, shortfall documented)
+- No finding ever lacks `requires_human_review=true`
+- Remediation agent drafts only; gateway output is forced back to `requires_human_approval=true`
+- Review endpoint records immutable `ReviewDecision` audit row
+- Scanner never executes repository code (`executes_repository_code: false`)
+- Frontend footer and every finding response carry the disclaimer
+
+### Known limits
+
+- Rules: 114 quotable rules (target 300 not met — LLM unavailable, 34/45 official sources failed to fetch, DGFT requires JS). See `rules/regulations/SHORTFALL.md`.
+- Clause matching is deterministic keyword overlap, not legal analysis.
+- Repo scan uses seeded inventory unless `GITHUB_TOKEN` + network are available.
+- No dark-only theme (bright palette per spec).
+
+### Next work (not in overnight scope)
+
+1. Expand rule library via scheduled re-fetch + LLM extraction when credentials are available.
+2. Add PDF/DOCX text extraction tests with larger real-world documents.
+3. Harden cross-check topic terms against false negatives.
+4. CI pipeline (GitHub Actions) for the full test matrix.
