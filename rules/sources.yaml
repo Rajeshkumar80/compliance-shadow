@@ -33,6 +33,10 @@ sources:
       - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165"  # Payment Systems
       - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12276"  # Digital Lending
       - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12714"  # Cyber Resilience & Digital Payment Security Controls
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12051"  # Master Direction - IT Governance / Outsourcing
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12691"  # Master Direction - Fraud Risk Management
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12382"  # Master Direction - Outsourcing of IT Services
+      - "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11244&Mode=0"  # Storage of Payment System Data
       - "https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx"  # FEMA
 
   # SEBI - Securities and Exchange Board of India
@@ -82,8 +86,9 @@ sources:
 
   # Udyam - MSME Classification
   - authority: "Udyam"
-    base_url: "https://udyamregistration.gov.in"
+    base_url: "https://msme.gov.in"
     urls:
+      - "https://msme.gov.in/know-about-msme"
       - "https://www.indiacode.nic.in/bitstream/123456789/19420/1/MSME_Classification_Notification.pdf"
 
   # Income Tax
@@ -125,4 +130,22 @@ sources:
       - "https://www.pfrda.org.in/myauth/admin/writereaddata/1756626929NPS_Trust_Regulations_2015.pdf"
       - "https://www.pfrda.org.in/myauth/admin/writereaddata/1756626929Atal_Pension_Yojana_Guidelines.pdf"
 
-# Total: ~50+ URLs across 16 authorities
+  # ESIC - Employees' State Insurance Corporation
+  - authority: "ESIC"
+    base_url: "https://www.esic.gov.in"
+    urls:
+      - "https://www.esic.gov.in/contribution"
+
+  # NPCI - National Payments Corporation of India
+  - authority: "NPCI"
+    base_url: "https://www.npci.org.in"
+    urls:
+      - "https://www.npci.org.in/what-we-do/upi/product-overview"
+
+  # IRDAI - Insurance Regulatory and Development Authority of India
+  - authority: "IRDAI"
+    base_url: "https://irdai.gov.in"
+    urls:
+      - "https://irdai.gov.in/"
+
+# Total: ~55+ URLs across 19 authorities

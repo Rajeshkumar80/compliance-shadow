@@ -97,6 +97,16 @@ def _fetch_one(client: httpx.Client, url: str, authority: str) -> tuple[bool, st
             else:
                 # HTML or plain text
                 text = resp.text
+                if "html" in content_type or "<html" in text[:500].lower():
+                    try:
+                        from bs4 import BeautifulSoup
+
+                        soup = BeautifulSoup(text, "html.parser")
+                        for tag in soup(["script", "style", "noscript"]):
+                            tag.decompose()
+                        text = soup.get_text("\n", strip=True)
+                    except Exception:  # noqa: BLE001
+                        pass
                 return True, text, content_type
 
         except httpx.HTTPStatusError as e:

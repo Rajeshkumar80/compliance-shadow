@@ -1,0 +1,680 @@
+SOURCE_URL: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11244&Mode=0
+FETCHED_AT: 2026-11-29T17:11:01.199761+00:00
+AUTHORITY: RBI
+---
+Notifications | Official Website of Reserve Bank of India
+Skip to main content
+Not Pressed
+Change Language
+हिंदी
+Search the Website
+Search
+Home
+About Us ▼
+About Us
+Organisation & Functions
+▶
+Organisation Structure
+Departments
+Offices
+Training Establishment
+▶
+College of Agricultural Banking
+Reserve Bank Staff College
+College of Supervisors
+RBI's Functions and Working
+Governors
+Deputy Governors
+Executive Directors
+Media Kit
+Communication Policy of RBI
+Sources of Information
+▶
+Annual Publications
+Half-yearly Publications
+Quarterly Publications
+Monthly Publications
+Weekly Publications
+Occasional Publications
+SDDS
+NSDP
+Data Releases
+Publications available on Subscription
+General Information
+RBI History
+Museum
+▶
+The RBI Museum
+RBI Monetary Museum
+Notifications ▼
+Notifications
+Master Directions
+Master Circulars
+Amendment Directions
+Draft Notifications/Guidelines
+▶
+Draft Notifications/Guidelines
+Draft Directions (RE-wise)
+Index To RBI Circulars
+Standalone Circulars
+Circulars Withdrawn
+Press Releases
+Speeches & Media Interactions ▼
+Speeches
+Media Interactions
+Memorial Lectures
+Podcasts
+Publications ▼
+Biennial
+Annual
+Half-Yearly
+Quarterly
+Bi-monthly
+Monthly
+Weekly
+Occasional
+Reports
+Working Papers
+Legal Framework ▼
+Act
+Rules
+Regulations
+Schemes
+Research ▼
+External Research Schemes
+RBI Occasional Papers
+Working Papers
+RBI Bulletin
+History
+DRG Studies
+KLEMS
+State Statistics and Finances
+Statistics ▼
+Data Releases
+Database on Indian Economy
+Public Debt Statistics
+Regulatory Reporting ▼
+List of Returns
+Data Definition
+Validation rules/ Taxonomy
+List of RBI Reporting Portals
+FAQs of RBI Reporting Portals
+Home
+Notifications
+Notifications
+(
+202 kb
+)
+Storage of Payment System Data
+RBI/2017-18/153
+DPSS.CO.OD No.2785/06.08.005/2017-2018
+6 April 2018
+The Chairman and Managing Director / Chief Executive Officers,
+Authorised Payment Systems /
+All Scheduled Commercial Banks including RRBs /
+Urban Co-operative Banks / State Co-operative Banks /
+District Central Co-operative Banks /Payment Banks / Small Finance Banks and Local Area Banks
+Madam / Sir,
+Storage of Payment System Data
+Please refer to paragraph 4 of the
+Statement on Development and Regulatory Policies
+of the First Bi-monthly Monetary Policy Statement for 2018-19 dated April 5, 2018. In recent times, there has been considerable growth in the payment ecosystem in the country. Such systems are also highly technology dependent, which necessitate adoption of safety and security measures, which are best in class, on a continuous basis.
+2. It is observed that not all system providers store the payments data in India. In order to ensure better monitoring, it is important to have unfettered supervisory access to data stored with these system providers as also with their service providers / intermediaries/ third party vendors and other entities in the payment ecosystem. It has, therefore, been decided that:
+All system providers shall ensure that the entire data relating to payment systems operated by them are stored in a system only in India. This data should include the full end-to-end transaction details / information collected / carried / processed as part of the message / payment instruction. For the foreign leg of the transaction, if any, the data can also be stored in the foreign country, if required.
+System providers shall ensure compliance of (i) above within a period of six months and report compliance of the same to the Reserve Bank latest by October 15, 2018.
+System providers shall submit the System Audit Report (SAR) on completion of the requirement at (i) above. The audit should be conducted by CERT-IN empaneled auditors certifying completion of activity at (i) above. The SAR duly approved by the Board of the system providers should be submitted to the Reserve Bank not later than December 31, 2018.
+3. The directive is issued under Section 10(2) read with Section 18 of Payment and Settlement Systems Act 2007, (Act 51 of 2007).
+Yours faithfully
+(Nanda S. Dave)
+Chief General Manager-in-charge
+2026
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2025
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2024
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2023
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2022
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2021
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2020
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2019
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2018
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2017
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+Archives
+2016
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2015
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2014
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2013
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2012
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2011
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2010
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2009
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2008
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2007
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2006
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2005
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2004
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2003
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2002
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2001
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+2000
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1999
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1998
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1997
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1996
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1995
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1994
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1993
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1992
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+1991
+All Months
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+Top
+Back to previous page
+More
+Links
+Bank Holidays
+Banking Glossary
+Citizen's Charter
+Complaints
+Contact Us
+COVID-19 Measures
+E-LMS
+Events
+FAQs
+Financial Education
+Forms
+IFSC/MICR Codes
+Important Websites
+Opportunities
+@
+RBI
+RBI Clarifications
+RBI Kehta Hai
+RBI’s Vision and Values
+(652 kb)
+Right to Information Act
+Tenders
+Follow
+RBI
+RSS
+Twitter
+YouTube
+Instagram
+Facebook
+LinkedIn
+© Reserve Bank of India. All Rights Reserved.
+Sitemap
+|
+Disclaimer and Website Policies
+Website owned and managed by Reserve Bank of India. Contact us on helpdoc[at]rbi[dot]org[dot]in
+Website last updated date: Nov 28, 2026
+Web Information Manager
+Accessibility Statement
+(133 KB)
+|
+Screen Reader and Accessibility Help
+Supports: Google Chrome 147+ | Firefox 150+ | Microsoft Edge Version 147+ | Safari 17+

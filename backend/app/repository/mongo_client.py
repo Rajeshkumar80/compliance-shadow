@@ -107,6 +107,10 @@ def ensure_mongo_indexes(db: Database) -> dict[str, list[str]]:
     created["runs"] = [
         db["runs"].create_index([("run_id", ASCENDING)], unique=True),
     ]
+    created["regulatory_limits"] = [
+        db["regulatory_limits"].create_index([("limit_id", ASCENDING)], unique=True),
+        db["regulatory_limits"].create_index([("authority", ASCENDING), ("metric", ASCENDING)]),
+    ]
     return created
 
 
