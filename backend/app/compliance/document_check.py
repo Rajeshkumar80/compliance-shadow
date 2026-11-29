@@ -20,7 +20,7 @@ import re
 import uuid
 from typing import Any, Optional
 
-from app.db.local_store import SessionLocal
+from app.db import local_store
 from app.db.models import RuleEvidence
 from app.hana.repository import Repository
 from app.rag.retriever import RagRetriever
@@ -289,7 +289,7 @@ def _related_by_rag(
 
 def _get_evidence_map(organisation_id: str) -> dict[str, dict[str, Any]]:
     """Return a map of rule_id -> {source_url, clause_reference} from RuleEvidence."""
-    db = SessionLocal()
+    db = local_store.SessionLocal()
     try:
         rows = db.query(RuleEvidence).filter_by(organisation_id=organisation_id).all()
         result: dict[str, dict[str, Any]] = {}
