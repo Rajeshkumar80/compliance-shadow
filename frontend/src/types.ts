@@ -48,6 +48,8 @@ export interface DocumentFinding {
   document_excerpt?: string;
   rule_excerpt?: string;
   source_url?: string;
+  clause_reference?: string;
+  authority?: string;
   requires_human_review: boolean;
 }
 
@@ -59,6 +61,20 @@ export interface DocumentCheckResult {
   findings: DocumentFinding[];
   requires_human_review: boolean;
   disclaimer: string;
+  analysis_mode?: string;
+  fallback_banner?: string;
+}
+
+export interface OrgProfile {
+  legal_name: string;
+  sector: string;
+  turnover_band: string;
+  size_class: 'micro' | 'small' | 'medium' | 'large';
+  product_type: string;
+  handles_personal_data: boolean;
+  handles_payments: boolean;
+  uses_cloud: boolean;
+  exports: boolean;
 }
 
 export interface ScanAnalysis {
@@ -73,4 +89,4 @@ export interface ScanAnalysis {
   requires_human_review: boolean;
 }
 
-export type View = 'rules' | 'analyse' | 'scan' | 'review';
+export type View = 'login' | 'rules' | 'analyse' | 'scan' | 'review';

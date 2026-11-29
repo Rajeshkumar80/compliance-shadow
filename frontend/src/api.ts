@@ -1,6 +1,7 @@
 import type {
   DocumentCheckResult,
   Finding,
+  OrgProfile,
   Paginated,
   Rule,
   ScanAnalysis,
@@ -17,8 +18,30 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
-export function listRules(): Promise<Paginated<Rule>> {
-  return request<Paginated<Rule>>('/rules?limit=100');
+export function listRules(filters?: {
+  size_class?: string;
+  sector?: string;
+}): Promise<Paginated<Rule>> {
+  const params = new URLSearchParams({ limit: '100', jurisdiction: 'IN' });
+  if (filters?.size_class) params.set('size_class', filters.size_class);
+  if (filters?.sector) params.set('sector', filters.sector);
+  return request<Paginated<Rule>>(`/rules?${params.toString()}`);
+}
+
+export function saveBusinessProfile(profile: OrgProfile): Promise<unknown> {
+  return request('/business-profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      legal_name: profile.legal_name,
+      size_class: profile.size_class,
+      sector: profile.sector,
+      handles_personal_data: profile.handles_personal_data,
+      handles_payments: profile.handles_payments,
+      uses_cloud: profile.uses_cloud,
+      exports: profile.exports,
+    }),
+  });
 }
 
 export function listFindings(): Promise<Paginated<Finding>> {
