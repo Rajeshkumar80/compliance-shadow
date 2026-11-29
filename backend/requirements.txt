@@ -13,3 +13,9 @@ langgraph
 langchain-core
 numpy
 pyyaml
+# Optional: MongoDB
+pymongo>=4
+motor>=3
+# Optional: Vector stores
+pinecone>=6
+chromadb>=0.4

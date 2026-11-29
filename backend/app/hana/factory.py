@@ -4,6 +4,8 @@ Returns the correct ``Repository`` implementation based on ``DATA_BACKEND``:
 
 - ``"local"`` (default) → :class:`~app.hana.local_repository.LocalRepository`
   backed by SQLAlchemy / SQLite. No external services required.
+- ``"mongo"`` → :class:`~app.db.mongo_repository.SyncMongoRepository`
+  backed by MongoDB via Motor. Requires MONGO_URI.
 - ``"hana"`` → raises ``NotImplementedError``. SAP HANA Cloud integration is
   deferred behind this interface and will be unlocked in a future phase.
 
@@ -33,7 +35,10 @@ def get_repository(
         from app.hana.local_repository import LocalRepository
 
         return LocalRepository(session=db)
+    if backend == "mongo":
+        from app.db.mongo_repository import SyncMongoRepository
+
+        return SyncMongoRepository(settings.mongo_uri)
     raise NotImplementedError(
-        f"HANA backend deferred — DATA_BACKEND={backend!r} is not supported yet. "
-        "Set DATA_BACKEND=local or implement HanaRepository."
+        f"Backend {backend!r} not supported. Use 'local' or 'mongo'."
     )
