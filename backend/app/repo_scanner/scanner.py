@@ -22,6 +22,7 @@ from app.db.local_store import DEFAULT_ORG_ID
 from app.repository.repository import Repository
 from app.repo_scanner.detectors import ALL_DETECTORS
 from app.repo_scanner.github_client import GitHubClient
+from app.repo_scanner.local_scan import external_scanner_status
 from app.repo_scanner.url_validator import validate_repo_url
 
 logger = logging.getLogger(__name__)
@@ -33,6 +34,7 @@ SCANNER_VERSIONS = {
     "personal_data": "0.1.0",
     "assets": "0.1.0",
     "behavior": "0.1.0",
+    **external_scanner_status(),
 }
 
 

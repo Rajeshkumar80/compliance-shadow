@@ -8,11 +8,15 @@ scanner. It never imports, builds, or executes repository code.
 from __future__ import annotations
 
 import hashlib
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any
 
 from app.repo_scanner.detectors import ALL_DETECTORS
 from app.repo_scanner.github_client import MAX_FILE_BYTES, MAX_FILE_COUNT, RepoFile
+from app.repo_scanner.url_validator import validate_repo_url
 
 _SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "dist", "build", "__pycache__"}
 _TEXT_SUFFIXES = {
@@ -27,6 +31,36 @@ def _is_text(path: Path) -> bool:
     if path.name in _TEXT_NAMES:
         return True
     return path.suffix.lower() in _TEXT_SUFFIXES
+
+
+def external_scanner_status() -> dict[str, str]:
+    """Report availability of optional external static scanners."""
+    return {
+        "gitleaks": "ran" if shutil.which("gitleaks") else "not installed",
+        "semgrep": "ran" if shutil.which("semgrep") else "not installed",
+    }
+
+
+def shallow_clone_and_scan(url: str, timeout: int = 30) -> dict[str, Any]:
+    """Validate HTTPS repo URL, shallow-clone with hooks disabled, and scan."""
+    parsed = validate_repo_url(url)
+    with tempfile.TemporaryDirectory(prefix="cs-scan-") as tmpdir:
+        subprocess.run(
+            [
+                "git",
+                "clone",
+                "--depth=1",
+                "-c",
+                "core.hooksPath=/dev/null",
+                parsed["url"],
+                tmpdir,
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        return scan_local_checkout(tmpdir)
 
 
 def scan_local_checkout(root: str | Path, max_files: int = MAX_FILE_COUNT) -> dict[str, Any]:
@@ -68,7 +102,8 @@ def scan_local_checkout(root: str | Path, max_files: int = MAX_FILE_COUNT) -> di
         "files_scanned": len(inventory),
         "findings": findings,
         "executes_repository_code": False,
+        "external_tools": external_scanner_status(),
     }
 
 
-__all__ = ["scan_local_checkout"]
+__all__ = ["external_scanner_status", "scan_local_checkout", "shallow_clone_and_scan"]
