@@ -127,7 +127,7 @@ export function AnalysePage() {
             type="button"
             disabled={!file}
             onClick={() => setStep(1)}
-            className="mt-5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-black hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Continue
           </button>
@@ -177,7 +177,7 @@ export function AnalysePage() {
               type="button"
               onClick={runAnalysis}
               disabled={busy}
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-40"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-black hover:opacity-90 disabled:opacity-40"
             >
               {busy ? 'Analysing…' : 'Analyse document'}
             </button>

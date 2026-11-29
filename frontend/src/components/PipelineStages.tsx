@@ -36,7 +36,7 @@ export function PipelineStages({ completedStages, activeStage }: PipelineStagesP
               isDone
                 ? 'border-sev-low/50 bg-sev-low/10 text-emerald-200'
                 : isActive
-                  ? 'border-primary/60 bg-primary/15 text-red-200'
+                  ? 'border-primary/60 bg-primary/15 text-orange-200'
                   : 'border-border bg-surface text-muted'
             }`}
           >

@@ -2,7 +2,7 @@ import type { Severity } from '../types';
 
 const STYLES: Record<Severity, string> = {
   critical: 'bg-sev-critical/20 text-red-200 ring-sev-critical/50',
-  high: 'bg-sev-high/20 text-red-200 ring-sev-high/50',
+  high: 'bg-sev-high/20 text-orange-200 ring-sev-high/50',
   medium: 'bg-sev-medium/20 text-amber-200 ring-sev-medium/50',
   low: 'bg-sev-low/20 text-emerald-200 ring-sev-low/50',
 };
