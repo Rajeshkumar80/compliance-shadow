@@ -57,3 +57,6 @@ data/chroma/
 
 # Ollama
 .ollama/
+
+# Model weights (never commit)
+models/

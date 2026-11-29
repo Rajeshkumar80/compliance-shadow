@@ -168,3 +168,15 @@ backend\tests\test_store.py ......................                       [100%]
 - **Combined spot-check:** `22/22 confirmed` (100%)
 - **MongoDB storage:** `mongomock (MONGO_URI unset; dev-only)` — `39` upserted into `regulatory_limits`; `rules/limits/batch_1.json` and `rules/limits/batch_2.json` written.
 - **Reports:** `rules/limits/REPORT.md` and `rules/limits/SHORTFALL.md` updated.
+
+---
+
+## Gate C3a: Clause Classifier Phase 3a
+
+- **Status:** PARTIAL (0/300 human-reviewed labels; keeping `fallback: zero-shot` as default)
+- **Hardware:** PyTorch `2.12.0+cpu` (`cuda: False`, `fp16: false`)
+- **Dataset:** `rules/classifier/labels_phase3a.jsonl` — `300` stratified clauses sampled from `rules/sources_cache/` (`obligation: 67`, `threshold: 74`, `definition: 8`, `procedure: 15`, `other: 136`), all marked `reviewed: false`.
+- **Evaluation (reviewed test set):** `test_sample_size: 0`, `test_macro_f1: 0.0`, `majority_baseline_macro_f1: 0.0`, `beats_majority_baseline: false` (human review pending; did not fabricate human review or train on unreviewed labels).
+- **Integration:** `backend/app/ml/clause_classifier.py` exposes `classify(text) -> {label, score, mode}` using `BAAI/bge-small-en-v1.5` zero-shot fallback (`mode: "fallback: zero-shot"`), wired into `clause_analyst.py` for routing metadata only (`clause_type`).
+- **Tests (`test_clause_classifier.py`, `test_clause_analyst.py`, `test_re_retrieval.py`):** `9 passed`.
+- **Metrics file:** `rules/classifier/metrics_phase3a.json`

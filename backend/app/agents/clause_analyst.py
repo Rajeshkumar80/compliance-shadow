@@ -17,6 +17,7 @@ from typing import Any, Optional, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from app.ml.clause_classifier import classify
 from app.rules.schema import Rule
 
 _STOPWORDS = {
@@ -83,6 +84,7 @@ def _match_node(state: ClauseState) -> dict[str, Any]:
         clause_tokens = _tokens(clause)
         if len(clause_tokens) < 3:
             continue
+        clause_route = classify(clause)
         for index, rule in enumerate(rules):
             tokens = rule_tokens[index]
             shared = clause_tokens & tokens
@@ -103,6 +105,8 @@ def _match_node(state: ClauseState) -> dict[str, Any]:
                     "rule_title": rule.get("title"),
                     "rule_version": f"v{rule.get('version', 1)}",
                     "clause_text": clause[:500],
+                    "clause_type": clause_route["label"],
+                    "clause_type_mode": clause_route["mode"],
                     "rule_quote": (rule.get("source_quote") or rule.get("obligation") or "")[:300],
                     "source_url": rule.get("source_url"),
                     "shared_terms": sorted(shared)[:8],

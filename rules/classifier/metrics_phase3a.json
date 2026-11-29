@@ -1,0 +1,33 @@
+{
+  "base_model": "BAAI/bge-small-en-v1.5",
+  "classes": [
+    "obligation",
+    "threshold",
+    "definition",
+    "procedure",
+    "other"
+  ],
+  "seed": 42,
+  "device": "cpu",
+  "fp16": false,
+  "batch_size": 16,
+  "max_length": 256,
+  "total_draft_clauses": 300,
+  "reviewed_clauses": 0,
+  "label_review_status": "0/300 reviewed",
+  "test_sample_size": 0,
+  "test_accuracy": 0.0,
+  "test_macro_f1": 0.0,
+  "majority_baseline_macro_f1": 0.0,
+  "zero_shot_macro_f1": 0.0,
+  "beats_majority_baseline": false,
+  "default_mode": "fallback: zero-shot",
+  "reason": "Human review not complete (0 reviewed labels); keeping zero-shot fallback as default.",
+  "draft_distribution": {
+    "other": 136,
+    "obligation": 67,
+    "procedure": 15,
+    "threshold": 74,
+    "definition": 8
+  }
+}
