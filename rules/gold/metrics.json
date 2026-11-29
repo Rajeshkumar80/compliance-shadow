@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-29T13:18:15.207287+00:00",
-  "rules_evaluated": 114,
+  "generated_at": "2026-11-29T13:50:53.153283+00:00",
+  "rules_evaluated": 141,
   "cases": 6,
-  "true_positive_pairs": 6,
+  "true_positive_pairs": 1,
   "predicted_pairs": 6,
   "expected_pairs": 6,
-  "precision": 1.0,
-  "recall": 1.0,
-  "f1": 1.0,
-  "top1_accuracy": 1.0,
+  "precision": 0.167,
+  "recall": 0.167,
+  "f1": 0.167,
+  "top1_accuracy": 0.167,
   "case_results": [
     {
       "case_id": "GOLD-001",
@@ -16,7 +16,8 @@
         "IN-CERTIN-0001"
       ],
       "predicted": [
-        "IN-CERTIN-0001"
+        "IN-CERTIN-0001",
+        "IN-CERTIN-0003"
       ],
       "top1_correct": true
     },
@@ -26,19 +27,17 @@
         "IN-CERTIN-0002"
       ],
       "predicted": [
-        "IN-CERTIN-0002"
+        "IN-CERTIN-0003"
       ],
-      "top1_correct": true
+      "top1_correct": false
     },
     {
       "case_id": "GOLD-003",
       "expected": [
         "IN-CERTIN-0003"
       ],
-      "predicted": [
-        "IN-CERTIN-0003"
-      ],
-      "top1_correct": true
+      "predicted": [],
+      "top1_correct": false
     },
     {
       "case_id": "GOLD-004",
@@ -46,9 +45,9 @@
         "IN-RBI-0001"
       ],
       "predicted": [
-        "IN-RBI-0001"
+        "IN-RBI-0004"
       ],
-      "top1_correct": true
+      "top1_correct": false
     },
     {
       "case_id": "GOLD-005",
@@ -56,9 +55,9 @@
         "IN-RBI-0002"
       ],
       "predicted": [
-        "IN-RBI-0002"
+        "IN-RBI-0006"
       ],
-      "top1_correct": true
+      "top1_correct": false
     },
     {
       "case_id": "GOLD-006",
@@ -66,9 +65,9 @@
         "IN-RBI-0005"
       ],
       "predicted": [
-        "IN-RBI-0005"
+        "IN-RBI-0009"
       ],
-      "top1_correct": true
+      "top1_correct": false
     }
   ],
   "mode": "deterministic"

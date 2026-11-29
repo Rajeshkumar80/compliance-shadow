@@ -1,20 +1,20 @@
 {
-  "profile_id": "a5189c78-f024-4a27-bcb2-f26d3833333d",
+  "profile_id": "bfdbdcb7-0df3-435d-9b69-61c6721339c7",
   "document": {
     "filename": "data-protection-policy.txt",
     "rules_considered": 18,
-    "finding_count": 11,
+    "finding_count": 12,
     "requires_human_review": true
   },
-  "persisted_findings": 11,
+  "persisted_findings": 12,
   "review": {
-    "finding_id": "32d8208c-be58-4ef8-8340-629a853a0231",
+    "finding_id": "dd392337-b16a-478d-84de-49171314d35b",
     "status": "approved",
     "decision": "approve",
     "reviewer_note": "Demo reviewer confirmed evidence"
   },
   "scan": {
-    "job_id": "70ca86c1-cd0c-4433-8dcd-b0d58d17c0cd",
+    "job_id": "10b16a34-dfde-4155-8a65-70f13bf82649",
     "status": "completed",
     "finding_count": 22,
     "analysis_count": 10

@@ -89,7 +89,8 @@ def _match_node(state: ClauseState) -> dict[str, Any]:
             distinctive = shared - common
             # Two shared obligation terms including one discriminating term,
             # and at least overlap_threshold of the rule's terms, keeps precision usable.
-            if len(shared) < 2 or not distinctive:
+            min_distinctive = 1 if overlap_threshold >= 0.35 else 3
+            if len(shared) < 2 or len(distinctive) < min_distinctive:
                 continue
             overlap = len(shared) / max(1, len(tokens))
             if overlap < overlap_threshold:
