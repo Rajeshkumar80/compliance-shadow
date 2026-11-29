@@ -191,3 +191,90 @@ backend\tests\test_store.py ......................                       [100%]
 - **3-Seed Variance (seeds `42, 43, 44`):** `macro_f1_mean: 0.0`, `macro_f1_range: [0.0, 0.0]`.
 - **Default Model Decision:** `fallback: zero-shot` (`BAAI/bge-small-en-v1.5` zero-shot cosine classifier) remains the default; Phase 3a configuration/metrics preserved for comparison.
 - **Metrics file:** `rules/classifier/metrics_phase3b.json`
+
+---
+
+## Status audit (2026-11-29)
+
+### M1 MongoDB (PARTIAL)
+```text
+ping: MONGO_URI is unset (dev-only SQLite fallback)
+rules.index_information: {'_id_': {'key': [('_id', 1)], 'v': 2}, 'rule_id_1': {'key': [('rule_id', 1)], 'unique': True, 'v': 2}, 'authority_1_category_1': {'key': [('authority', 1), ('category', 1)], 'v': 2}, 'applies_to_1': {'key': [('applies_to', 1)], 'v': 2}}
+documents.index_information: {'_id_': {'key': [('_id', 1)], 'v': 2}, 'document_id_1': {'key': [('document_id', 1)], 'unique': True, 'v': 2}}
+findings.index_information: {'_id_': {'key': [('_id', 1)], 'v': 2}, 'document_id_1_status_1': {'key': [('document_id', 1), ('status', 1)], 'v': 2}}
+reviews.index_information: {'_id_': {'key': [('_id', 1)], 'v': 2}, 'finding_id_1': {'key': [('finding_id', 1)], 'v': 2}}
+runs.index_information: {'_id_': {'key': [('_id', 1)], 'v': 2}, 'run_id_1': {'key': [('run_id', 1)], 'unique': True, 'v': 2}}
+seed1: {'inserted': 141, 'updated': 0, 'skipped': 0, 'total_in_collection': 141}
+seed2: {'inserted': 0, 'updated': 0, 'skipped': 0, 'total_in_collection': 141}
+counts: {'rules': 141, 'documents': 0, 'findings': 0, 'reviews': 0, 'runs': 0}
+```
+
+### L2 Regulatory limits (PARTIAL)
+```text
+json_count: 39 collection_count: 39
+quote_check_pass: 39 quote_check_fail: 0
+REPORT_EXISTS: True SHORTFALL_EXISTS: True
+```
+- `rules/limits/REPORT.md` exists (`Total valid limits: 39`, `CERT-In: 4`, `DGFT: 1`, `ESIC: 1`, `RBI: 33`, `Failed Sources: 41`).
+- `rules/limits/SHORTFALL.md` explains the shortfall vs 500 target (39 of 56 URLs failed SSL/403/404/`robots.txt`, no padding).
+
+### C3a and C3b Classifier (PARTIAL)
+```text
+phase3a_model_exists: False phase3b_model_exists: False
+rules/classifier/labels_phase3a.jsonl total: 300 reviewed_true: 0
+rules/classifier/labels_phase3b.jsonl total: 400 reviewed_true: 0
+```
+- `rules/classifier/metrics_phase3a.json`: `reviewed_clauses: 0`, `test_sample_size: 0`, `test_macro_f1: 0.0`, `beats_majority_baseline: false`, `default_mode: "fallback: zero-shot"`.
+- `rules/classifier/metrics_phase3b.json`: `reviewed_counts.total: 0`, `test_sample_sizes: {"phase3a_test": 0, "phase3b_test": 0}`, `macro_f1_range: [0.0, 0.0]`, `default_model: "fallback: zero-shot"`.
+
+### Git (PASSED)
+```text
+overnight/build
+c43b399 G-C3b: classifier phase 3b
+1b56b61 G-C3a: classifier phase 3a
+4c56f2d G-L2: limits batch 2
+2d88406 G-L1: limits batch 1
+25c7284 G-M1: mongo fixed
+38588cb feat(ui): categorize rules by regulatory category with filter pills
+8a30f9d style(ui): pure #000000 black background and cards with orange accents
+773a6e7 style(ui): pure black (#000000) and orange (#FF7A1A) dark theme
+4c616fc fix(ui,api): pure red accent, remove Org Profile menu, fix rule_to_schema for Pydantic Rule
+513d9b5 docs(G7): PROGRESS.md morning report, demo results, and final verification
+ M .gitignore
+?? backend/backend/
+---env-check---
+---remote-head---
+c43b399 G-C3b: classifier phase 3b
+```
+
+| Gate | Status | Evidence (file or command) | Blocker |
+| --- | --- | --- | --- |
+| M1 | PARTIAL | `ping_mongo()`, `ensure_mongo_indexes()`, `seed_rules_to_mongo()` (`seed1=141`, `seed2=141`) | `MONGO_URI` is unset; dev-only SQLite/`mongomock` fallback active |
+| L2 | PARTIAL | `rules/limits/batch_1.json` + `batch_2.json` (`39/39` quote-check pass), `rules/limits/REPORT.md`, `rules/limits/SHORTFALL.md` | 41 official source fetches failed (SSL/403/404/`robots.txt`), yielding 39/500 limits |
+| C3a | PARTIAL | `rules/classifier/labels_phase3a.jsonl` (`300` drafts), `rules/classifier/metrics_phase3a.json` | `0/300` human-reviewed labels; no trained weights in `models/clause_classifier/phase3a/` |
+| C3b | PARTIAL | `rules/classifier/labels_phase3b.jsonl` (`400` drafts), `rules/classifier/metrics_phase3b.json` | `0/700` human-reviewed labels; no trained weights in `models/clause_classifier/phase3b/` |
+| Git | PASSED | `git branch --show-current` (`overnight/build`), `origin/overnight/build` at `c43b399`, `git ls-files \| grep -E '\.env$'` empty | None |
+
+---
+
+## Gap fix
+
+### Task 1: Quarantine unverified metrics
+- Moved `rules/classifier/metrics_phase3a.json` and `rules/classifier/metrics_phase3b.json` to `rules/classifier/_untrained/` with `README.md` marking them as draft placeholders.
+
+### Task 2: Source repair for L2
+- Grouped 41 failed URLs from `FETCH_LOG.csv`:
+  - `SSL`: 8 (CBIC) — retried with `certifi` bundle (`verify=certifi.where()`), still failed `CERTIFICATE_VERIFY_FAILED`; left out of `sources.yaml` (never disabled verification).
+  - `403`: 18 — checked `robots.txt` and retried once with standard browser User-Agent; recovered `https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf` (`127,864` chars) and `https://msme.gov.in/know-about-msme`.
+  - `404`: 12 — probed authority index pages; recovered 4 current 2026 SEBI regulation URLs from `https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=3&smid=0`.
+  - `robots`: 3 (PFRDA x2, IRDAI x1) — skipped per `robots.txt`.
+- Updated `rules/sources.yaml` with working URLs only (`23` URLs) and re-ran `python scripts/fetch_sources.py`: **23 succeeded, 0 failed**.
+
+### Task 3: Mongo check
+- Checked `.env` and environment: `MONGO_URI not set`. Stopped without hard-coding a URI.
+
+| Task | Result | Count before | Count after | Blocker |
+| --- | --- | --- | --- | --- |
+| Task 1: Quarantine unverified metrics | DONE | 2 active metric files | 0 active (2 in `_untrained/`) | None (0 human-reviewed labels) |
+| Task 2: Source repair for L2 | DONE | 17 working sources | 23 working sources (23/23 fetched) | CBIC SSL, MCA/NPCI 403, Labour/GST/TRAI/FSSAI 404, PFRDA/IRDAI `robots.txt` |
+| Task 3: Mongo check | BLOCKED | 0 live pings | 0 live pings | `MONGO_URI not set` |
