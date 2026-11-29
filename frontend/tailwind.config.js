@@ -8,13 +8,13 @@ export default {
     extend: {
       colors: {
         bg: '#000000',
-        surface: '#0A0A0D',
-        surfaceHover: '#14141A',
-        border: '#24242E',
+        surface: '#000000',
+        surfaceHover: '#0F0F12',
+        border: '#1E1E24',
         primary: '#FF7A1A',
         accent: '#E63C2F',
-        text: '#F4F4F8',
-        muted: '#A1A1B5',
+        text: '#FFFFFF',
+        muted: '#A1A1AA',
         sev: {
           critical: '#E63C2F',
           high: '#FF7A1A',

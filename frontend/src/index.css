@@ -6,11 +6,14 @@
   box-sizing: border-box;
 }
 
+html,
 body {
-  @apply bg-bg text-text antialiased;
+  background-color: #000000;
+  color: #ffffff;
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 @media (prefers-reduced-motion: reduce) {
