@@ -1,41 +1,39 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react';
+import { Sidebar } from './components/Sidebar';
+import { AnalysePage } from './pages/AnalysePage';
+import { ReviewPage } from './pages/ReviewPage';
+import { RulesPage } from './pages/RulesPage';
+import { ScanPage } from './pages/ScanPage';
+import type { View } from './types';
 
-function App() {
-  const [status, setStatus] = useState<'loading' | 'ok' | 'error'>('loading')
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.status === 'ok') setStatus('ok')
-        else setStatus('error')
-      })
-      .catch(() => setStatus('error'))
-  }, [])
+export default function App() {
+  const [view, setView] = useState<View>('rules');
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-md p-8 max-w-md w-full text-center">
-        <h1 className="text-2xl font-bold text-gray-900 mb-4">Compliance Shadow</h1>
-        <p className="text-gray-600 mb-6">India-only regulatory compliance platform</p>
-        <div className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium ${
-          status === 'ok' ? 'bg-green-100 text-green-800' :
-          status === 'error' ? 'bg-red-100 text-red-800' :
-          'bg-yellow-100 text-yellow-800'
-        }`}>
-          {status === 'ok' && <span className="mr-2">●</span>}
-          {status === 'loading' && <span className="mr-2 animate-pulse">●</span>}
-          {status === 'error' && <span className="mr-2">●</span>}
-          {status === 'ok' && 'Backend: Connected'}
-          {status === 'loading' && 'Backend: Connecting...'}
-          {status === 'error' && 'Backend: Disconnected'}
-        </div>
-        <p className="mt-4 text-xs text-gray-400">
-          Build agent running on branch: overnight/build
-        </p>
+    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+      <Sidebar active={view} onSelect={setView} />
+      <div className="flex min-h-screen flex-1 flex-col">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-8 py-8 pb-24">
+          <div className="mb-6 flex items-center justify-between rounded-xl bg-gradient-to-r from-indigo-50 via-white to-emerald-50 px-5 py-3 ring-1 ring-slate-200">
+            <p className="text-sm text-slate-600">
+              Evidence-backed screening for Indian regulatory obligations.
+            </p>
+            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200">
+              Human review required
+            </span>
+          </div>
+          {view === 'rules' && <RulesPage />}
+          {view === 'analyse' && <AnalysePage />}
+          {view === 'scan' && <ScanPage />}
+          {view === 'review' && <ReviewPage />}
+        </main>
       </div>
+      <footer
+        role="contentinfo"
+        className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-200 bg-white/95 px-6 py-3 text-center text-xs font-medium text-slate-600 backdrop-blur"
+      >
+        Machine-generated. Not legal advice.
+      </footer>
     </div>
-  )
+  );
 }
-
-export default App
