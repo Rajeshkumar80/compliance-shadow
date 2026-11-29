@@ -52,6 +52,10 @@ def client(tmp_path, monkeypatch):
         bind=test_engine, autoflush=False, expire_on_commit=False, future=True
     )
 
+    # Create all tables on the test engine BEFORE importing app modules
+    from app.db.models import Base
+    Base.metadata.create_all(bind=test_engine)
+
     # Patch module-level engine + SessionLocal in local_store.
     monkeypatch.setattr(store_module, "engine", test_engine)
     monkeypatch.setattr(store_module, "SessionLocal", TestSession)
