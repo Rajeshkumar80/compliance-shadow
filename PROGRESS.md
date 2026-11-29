@@ -180,3 +180,14 @@ backend\tests\test_store.py ......................                       [100%]
 - **Integration:** `backend/app/ml/clause_classifier.py` exposes `classify(text) -> {label, score, mode}` using `BAAI/bge-small-en-v1.5` zero-shot fallback (`mode: "fallback: zero-shot"`), wired into `clause_analyst.py` for routing metadata only (`clause_type`).
 - **Tests (`test_clause_classifier.py`, `test_clause_analyst.py`, `test_re_retrieval.py`):** `9 passed`.
 - **Metrics file:** `rules/classifier/metrics_phase3a.json`
+
+---
+
+## Gate C3b: Clause Classifier Phase 3b
+
+- **Status:** PARTIAL (`0/700` human-reviewed labels; `0/300` in 3a, `0/400` in 3b)
+- **Dataset:** Added `400` new disjoint clauses in `rules/classifier/labels_phase3b.jsonl` (`threshold: 155`, `obligation: 123`, `other: 96`, `procedure: 17`, `definition: 9`), all marked `reviewed: false`. Phase 3a file (`labels_phase3a.jsonl`) untouched.
+- **Learning Curve (300 vs 700 reviewed clauses):** `at_300_clauses_macro_f1_mean: 0.0` (`n=0`), `at_700_clauses_macro_f1_mean: 0.0` (`n=0`), `gain: 0.0` — cannot measure real gain above noise until human review is completed.
+- **3-Seed Variance (seeds `42, 43, 44`):** `macro_f1_mean: 0.0`, `macro_f1_range: [0.0, 0.0]`.
+- **Default Model Decision:** `fallback: zero-shot` (`BAAI/bge-small-en-v1.5` zero-shot cosine classifier) remains the default; Phase 3a configuration/metrics preserved for comparison.
+- **Metrics file:** `rules/classifier/metrics_phase3b.json`

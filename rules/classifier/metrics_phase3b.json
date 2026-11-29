@@ -1,0 +1,103 @@
+{
+  "base_model": "BAAI/bge-small-en-v1.5",
+  "classes": [
+    "obligation",
+    "threshold",
+    "definition",
+    "procedure",
+    "other"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "draft_counts": {
+    "phase3a": 300,
+    "phase3b": 400,
+    "total": 700
+  },
+  "reviewed_counts": {
+    "phase3a": 0,
+    "phase3b": 0,
+    "total": 0
+  },
+  "test_sample_sizes": {
+    "phase3a_test": 0,
+    "phase3b_test": 0
+  },
+  "learning_curve": {
+    "at_300_clauses_macro_f1_mean": 0.0,
+    "at_700_clauses_macro_f1_mean": 0.0,
+    "gain": 0.0,
+    "gain_assessment": "No reviewed labels yet (0/700 reviewed); cannot measure real gain above noise."
+  },
+  "seed_variance": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "macro_f1_300": 0.0,
+        "macro_f1_700": 0.0,
+        "test_3a_macro_f1": 0.0,
+        "test_3b_macro_f1": 0.0
+      },
+      {
+        "seed": 43,
+        "macro_f1_300": 0.0,
+        "macro_f1_700": 0.0,
+        "test_3a_macro_f1": 0.0,
+        "test_3b_macro_f1": 0.0
+      },
+      {
+        "seed": 44,
+        "macro_f1_300": 0.0,
+        "macro_f1_700": 0.0,
+        "test_3a_macro_f1": 0.0,
+        "test_3b_macro_f1": 0.0
+      }
+    ],
+    "macro_f1_mean": 0.0,
+    "macro_f1_min": 0.0,
+    "macro_f1_max": 0.0,
+    "macro_f1_range": [
+      0.0,
+      0.0
+    ]
+  },
+  "per_class_results": {
+    "obligation": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 0
+    },
+    "threshold": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 0
+    },
+    "definition": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 0
+    },
+    "procedure": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 0
+    },
+    "other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 0
+    }
+  },
+  "default_model": "fallback: zero-shot",
+  "phase3a_model_kept": true,
+  "draft_distribution_3b": {
+    "threshold": 155,
+    "obligation": 123,
+    "procedure": 17,
+    "definition": 9,
+    "other": 96
+  }
+}
