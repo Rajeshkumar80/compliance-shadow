@@ -29,8 +29,8 @@
 | T23: Repo clone and scan | DONE | T22 | `pytest tests/test_local_scan.py` 2 passed (read-only local checkout; seeded remote inventory offline) |
 | T24: Scanner runner | DONE | T22, T23 | `pytest tests/test_scan_api.py` 2 passed (scan job + analysis endpoint with seeded offline inventory) |
 | T25: Code analyst agent | DONE | T18, T24 | `pytest tests/test_code_analyst.py` 2 passed (prioritised, evidence-backed, human-review-flagged) |
-| T26: Scan API | NOT_STARTED | T25 | |
-| T27: Cross-check (policy vs code) | NOT_STARTED | T18, T25 | |
+| T26: Scan API | DONE | T25 | `pytest tests/test_scan_api.py` (shared with T24); `/repo-scans/{job_id}/analysis` returns code-analyst view |
+| T27: Cross-check (policy vs code) | DONE | T18, T25 | `pytest tests/test_cross_check.py` 3 passed (code_without_policy / covered_by_policy / policy_without_code rows; all require human review) |
 | T28: Frontend screens | NOT_STARTED | T14, T17, T21, T26 | |
 | T29: Gold evaluation set and metrics | NOT_STARTED | T18, T25 | |
 | T30: End-to-end demo script and docs | NOT_STARTED | T28, T29 | |
@@ -59,6 +59,8 @@
 - T23: `cd backend; python -m pytest tests/test_local_scan.py -q -p no:warnings` -> `..` 2 passed (local checkout scanned read-only with SEC-001/PD-002/BHV-003; seeded offline inventory works).
 - T24: `cd backend; python -m pytest tests/test_scan_api.py -q -p no:warnings` -> `..` 2 passed (scan job starts and completes; /analysis returns prioritised code-analyst view).
 - T25: `cd backend; python -m pytest tests/test_code_analyst.py -q -p no:warnings` -> `..` 2 passed (analysis sorted by severity; SEC-001 has evidence + remediation + human review flag; empty input handled).
+- T26: `/repo-scans/{job_id}/analysis` endpoint wired in `backend/app/api/repo_scans.py`; tested by `test_scan_api.py` 2 passed.
+- T27: `cd backend; python -m pytest tests/test_cross_check.py -q -p no:warnings` -> `...` 3 passed (code_without_policy / covered_by_policy / policy_without_code rows; every row requires human review).
 - Full backend suite after T17: `python -m pytest tests -q` -> 163 passed, 1 skipped.
 
 ## Test disputes

@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 
 from app.api.serializers import repo_finding_to_schema
+from app.agents.code_analyst import analyse_scan
 from app.core.auth import get_current_org
 from app.core.jobs import COMPLETED, FAILED, RUNNING, job_registry
 from app.hana.factory import get_repository
@@ -127,6 +128,42 @@ def get_repo_scan(
         findings.append(repo_finding_to_schema(row, evidence))
     response["findings"] = [f.model_dump(mode="json") for f in findings]
     return response
+
+
+@router.get("/{job_id}/analysis")
+def get_repo_scan_analysis(
+    job_id: str,
+    organisation_id: str = Depends(get_current_org),
+    repository: Repository = Depends(get_repository),
+) -> dict:
+    """Prioritised code-analyst view of a completed scan."""
+    job = job_registry.get_job(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="scan job not found")
+    if job["status"] != RepoScanStatus.completed.value:
+        return {"job_id": job_id, "status": job["status"], "analysis": []}
+
+    result = job.get("result") or {}
+    scan_id = result.get("scan_id")
+    if not scan_id:
+        return {"job_id": job_id, "status": job["status"], "analysis": []}
+
+    rows, _ = repository.list_repository_findings(
+        organisation_id, limit=1000, offset=0
+    )
+    raw = []
+    for row in rows:
+        if row.scan_id != scan_id:
+            continue
+        evidence, _ = repository.list_finding_evidence(
+            row.finding_id, organisation_id, limit=50, offset=0
+        )
+        raw.append(repo_finding_to_schema(row, evidence).model_dump(mode="json"))
+    return {
+        "job_id": job_id,
+        "status": job["status"],
+        "analysis": analyse_scan(raw),
+    }
 
 
 @router.get("", response_model=PaginatedResponse[dict])
