@@ -1,0 +1,46 @@
+rules:
+  - id: compliance-shadow.hardcoded-secret
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Possible hard-coded credential. Rotate it, remove it from history, and
+      load it from a secret manager. Human review required.
+    metadata:
+      check_id: SEC-001
+      category: cyber
+    pattern-either:
+      - pattern-regex: '(?i)(api[_-]?key|secret[_-]?key|access[_-]?token)\s*[:=]\s*["''][A-Za-z0-9_\-]{16,}["'']'
+      - pattern-regex: '(?i)-----BEGIN (RSA |EC )?PRIVATE KEY-----'
+
+  - id: compliance-shadow.geolocation
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      Device geolocation access. Confirm runtime permission, purpose, and
+      retention. Human review required.
+    metadata:
+      check_id: PD-002
+      category: data_protection
+    pattern-regex: 'navigator\.geolocation\.(getCurrentPosition|watchPosition)'
+
+  - id: compliance-shadow.third-party-tracker
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      Third-party analytics/tracking script. Confirm it is disclosed and
+      consent-gated. Human review required.
+    metadata:
+      check_id: PD-003
+      category: data_protection
+    pattern-regex: '(googletagmanager|google-analytics|segment\.com|mixpanel|hotjar)'
+
+  - id: compliance-shadow.cookie-storage
+    languages: [javascript, typescript]
+    severity: INFO
+    message: >-
+      Cookie or local storage use. Classify as essential or non-essential and
+      disclose it. Human review required.
+    metadata:
+      check_id: BHV-003
+      category: data_protection
+    pattern-regex: '(document\.cookie|localStorage\.setItem|sessionStorage\.setItem)'

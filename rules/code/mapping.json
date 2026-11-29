@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "description": "Static code checks mapped to compliance topics. Observations only; no legal conclusions.",
+  "rules": [
+    {
+      "check_id": "SEC-001",
+      "title": "Hard-coded secret committed to the repository",
+      "category": "cyber",
+      "severity": "high",
+      "remediation": "Rotate the secret, remove it from the working tree and git history, and load it from a secret manager."
+    },
+    {
+      "check_id": "PD-001",
+      "title": "Email address collection",
+      "category": "data_protection",
+      "severity": "medium",
+      "remediation": "Confirm a lawful basis and publish a notice covering email collection and use."
+    },
+    {
+      "check_id": "PD-002",
+      "title": "Device geolocation access",
+      "category": "data_protection",
+      "severity": "high",
+      "remediation": "Request location permission at runtime, minimise precision, and document purpose and retention."
+    },
+    {
+      "check_id": "PD-003",
+      "title": "Analytics or tracking integration",
+      "category": "data_protection",
+      "severity": "medium",
+      "remediation": "Disclose tracking in the privacy notice and gate non-essential trackers on consent."
+    },
+    {
+      "check_id": "PD-004",
+      "title": "Personal identifier collection",
+      "category": "data_protection",
+      "severity": "medium",
+      "remediation": "Collect only necessary identifiers and document storage, access, and deletion controls."
+    },
+    {
+      "check_id": "DEP-001",
+      "title": "Dependency with no declared licence",
+      "category": "general",
+      "severity": "low",
+      "remediation": "Identify the dependency licence and record it in the licence inventory."
+    },
+    {
+      "check_id": "DEP-002",
+      "title": "Copyleft dependency",
+      "category": "general",
+      "severity": "medium",
+      "remediation": "Review distribution obligations with counsel before shipping the combined work."
+    },
+    {
+      "check_id": "BHV-001",
+      "title": "Route or page handling user input",
+      "category": "cyber",
+      "severity": "low",
+      "remediation": "Verify input validation and output encoding on the route."
+    },
+    {
+      "check_id": "BHV-002",
+      "title": "Form collecting user data",
+      "category": "data_protection",
+      "severity": "medium",
+      "remediation": "Check the form has a purpose notice, consent where required, and secure transport."
+    },
+    {
+      "check_id": "BHV-003",
+      "title": "Cookie or local storage use",
+      "category": "data_protection",
+      "severity": "medium",
+      "remediation": "Classify cookies, disclose them, and obtain consent for non-essential ones."
+    },
+    {
+      "check_id": "BHV-004",
+      "title": "Third-party tracking script",
+      "category": "data_protection",
+      "severity": "medium",
+      "remediation": "Document the third party, its data access, and the consent gate."
+    },
+    {
+      "check_id": "AST-001",
+      "title": "Image or media asset inventory",
+      "category": "general",
+      "severity": "low",
+      "remediation": "Record licence and attribution for each asset; do not assume ownership."
+    }
+  ]
+}
