@@ -15,13 +15,16 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "backend"))
+
 import yaml
 
 from app.llm import get_llm_client
 from app.rules.schema import Category, Comparator, Rule, SizeClass, Threshold
 
-CACHE_DIR = Path("rules/sources_cache")
-OUTPUT_DIR = Path("rules/regulations")
+CACHE_DIR = ROOT / "rules/sources_cache"
+OUTPUT_DIR = ROOT / "rules/regulations"
 REPORT_FILE = OUTPUT_DIR / "_report.json"
 
 # Extraction prompt per spec
@@ -201,6 +204,8 @@ def _extract_rules_from_source(source_file: Path) -> list[Rule]:
             )
         except Exception as e:
             print(f"  LLM error on chunk {chunk_idx}: {e}")
+            if any(k in str(e).lower() for k in ("connect", "refused", "timed out")):
+                raise RuntimeError("LLM unavailable") from e
             continue
 
         items = _parse_llm_json(response)
@@ -313,17 +318,161 @@ def _extract_rules_from_source(source_file: Path) -> list[Rule]:
     return all_rules
 
 
+_OBLIGATION_RE = re.compile(
+    r"\b(shall|must|required to|is required|are required|prohibited|"
+    r"not later than|shall not|may not)\b",
+    re.IGNORECASE,
+)
+_BOILERPLATE_RE = re.compile(
+    r"(skip to|copyright|all rights reserved|privacy policy|terms of use|"
+    r"screen reader|javascript|click here|log in|sign in|follow us|"
+    r"last updated|page \d+ of \d+)",
+    re.IGNORECASE,
+)
+# Definitional / commencement language is not an obligation on a business.
+_NOT_OBLIGATION_RE = re.compile(
+    r"(shall be called|shall come into force|shall apply to|shall be deemed|"
+    r"shall be construed|shall mean|shall have the meaning|shall be referred to as|"
+    r"shall be deemed to|shall be entitled to|may be called|may apply|"
+    r"shall be in addition to|shall be subject to the provisions of this)",
+    re.IGNORECASE,
+)
+# Only sentences whose modal is followed by an actual duty verb count.
+_DUTY_RE = re.compile(
+    r"\b(shall|must|is required to|are required to|required to)\s+(not\s+)?"
+    r"(?:[a-z]+ly\s+)?"
+    r"(ensure|maintain|retain|report|notify|obtain|submit|provide|comply|appoint|"
+    r"disclose|keep|preserve|file|pay|deduct|register|implement|monitor|conduct|"
+    r"designate|store|transfer|undertake|establish|formulate|review|protect|"
+    r"furnish|send|inform|record|verify|carry out|take|put in place|adopt|issue|"
+    r"display|label|refund|credit|recover|classify|communicate|renew|apply|seek|"
+    r"place|make available|create|develop|test|audit|rectify|resolve|address|"
+    r"establish|institute|frame|lay down|abide|act|cooperate|assist|permit|"
+    r"accept|reject|settle|calculate|compute|prepare|publish|upload|host|"
+    r"encrypt|anonymise|anonymize|delete|erase|restrict|grant|withdraw|"
+    r"enter into|execute|complete|expedite|initiate|respond|investigate|"
+    r"remediate|upgrade|install|configure|validate|reconcile|reimburse)\b",
+    re.IGNORECASE,
+)
+
+
+def _read_source(source_file: Path) -> tuple[str, str, str]:
+    """Return (authority, source_url, body_text) from a cached source file."""
+    content = source_file.read_text(encoding="utf-8", errors="ignore")
+    lines = content.split("\n")
+    source_url = ""
+    authority = ""
+    for line in lines[:10]:
+        if line.startswith("SOURCE_URL: "):
+            source_url = line[12:].strip()
+        elif line.startswith("AUTHORITY: "):
+            authority = line[11:].strip()
+
+    body = content.split("\n---\n", 1)[1] if "\n---\n" in content else content
+    if "<html" in body.lower() or "<!doctype" in body.lower():
+        try:
+            from bs4 import BeautifulSoup
+
+            body = BeautifulSoup(body, "lxml").get_text(" ")
+        except Exception:
+            body = re.sub(r"<[^>]+>", " ", body)
+    return authority, source_url, body
+
+
+def _sentences(text: str) -> list[str]:
+    cleaned = re.sub(r"\s+", " ", text or "")
+    parts = re.split(r"(?<=[.;])\s+|\n+", cleaned)
+    return [part.strip(" .;") for part in parts if part.strip(" .;")]
+
+
+def _deterministic_extract(source_file: Path) -> list[Rule]:
+    """Extract quotable obligation sentences without an LLM.
+
+    Only sentences copied verbatim from the cached official source are kept.
+    These are machine-extracted candidates and always require human review.
+    """
+    authority, source_url, body = _read_source(source_file)
+    if not authority or not source_url:
+        return []
+
+    source_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    rules: list[Rule] = []
+    seen: set[str] = set()
+
+    for sentence in _sentences(body):
+        quote = re.sub(r"\s+", " ", sentence).strip()
+        if not (40 <= len(quote) <= 300):
+            continue
+        if not _OBLIGATION_RE.search(quote) or _BOILERPLATE_RE.search(quote):
+            continue
+        if _NOT_OBLIGATION_RE.search(quote) or not _DUTY_RE.search(quote):
+            continue
+        words = quote.split()
+        if len(words) < 6 or len(set(words)) / len(words) < 0.5:
+            continue
+
+        key = _normalise(quote)
+        if key in seen:
+            continue
+        seen.add(key)
+
+        title = " ".join(words[:10])[:120].rstrip(" .,;")
+        if len(title) < 5:
+            continue
+
+        category = _infer_category(authority, quote)
+        sector = {
+            Category.data_protection: ["data_protection"],
+            Category.financial: ["payments"],
+            Category.cyber: ["cloud"],
+            Category.trade: ["export"],
+        }.get(category, ["all"])
+
+        auth_code = re.sub(r"[^A-Z]", "", authority.upper()) or "GEN"
+        rules.append(
+            Rule(
+                id=f"IN-{auth_code}-{len(rules) + 1:04d}",
+                jurisdiction="IN",
+                authority=authority,
+                title=title,
+                obligation=quote,
+                category=category,
+                applies_to=[SizeClass.all],
+                sector_tags=sector,
+                threshold=_extract_threshold(quote),
+                effective_date=None,
+                source_url=source_url,
+                source_quote=quote,
+                version=1,
+                source_hash=source_hash,
+                needs_review=True,
+            )
+        )
+
+    return rules
+
+
 def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--selftest", action="store_true", help="Run on fixture sources")
+    parser.add_argument(
+        "--mode",
+        choices=["auto", "llm", "deterministic"],
+        default="auto",
+        help="auto falls back to deterministic extraction when the LLM is down",
+    )
     args = parser.parse_args()
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    output_dir = OUTPUT_DIR / "_selftest" if args.selftest else OUTPUT_DIR
+    report_file = output_dir / "_report.json"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
     if args.selftest:
-        # Run on fixture sources
+        # Run on fixture sources; never overwrite the real regulation files.
         fixture_dir = Path("backend/tests/fixtures/sources")
         if not fixture_dir.exists():
             print("Fixture directory not found", file=sys.stderr)
@@ -350,27 +499,60 @@ def main() -> int:
         "per_authority": {},
     }
 
+    mode = args.mode
+    if mode == "auto":
+        print("Mode: auto (LLM first, deterministic fallback)")
+
     for src_file in source_files:
         print(f"  Processing {src_file.name}...")
         try:
-            rules = _extract_rules_from_source(src_file)
-            all_rules.extend(rules)
-            auth = rules[0].authority if rules else "UNKNOWN"
-            stats["per_authority"][auth] = stats["per_authority"].get(auth, 0) + len(rules)
+            if mode == "deterministic":
+                rules = _deterministic_extract(src_file)
+            else:
+                rules = _extract_rules_from_source(src_file)
+        except RuntimeError as exc:
+            if args.mode != "auto":
+                print(f"    Error: {exc}")
+                continue
+            print(f"    LLM unavailable ({exc}); switching to deterministic extraction")
+            mode = "deterministic"
+            rules = _deterministic_extract(src_file)
         except Exception as e:
             print(f"    Error: {e}")
+            continue
 
-    # Write per-authority JSON files
+        all_rules.extend(rules)
+        auth = rules[0].authority if rules else "UNKNOWN"
+        stats["per_authority"][auth] = stats["per_authority"].get(auth, 0) + len(rules)
+        print(f"    {len(rules)} rules ({mode})")
+
+    # Dedupe across sources and assign stable per-authority IDs.
     by_authority: dict[str, list[Rule]] = {}
+    seen_quotes: set[str] = set()
     for rule in all_rules:
+        key = _normalise(rule.source_quote)
+        if key in seen_quotes:
+            continue
+        seen_quotes.add(key)
         by_authority.setdefault(rule.authority, []).append(rule)
 
-    for auth, rules in by_authority.items():
-        out_file = OUTPUT_DIR / f"{auth.lower()}.json"
+    all_rules = []
+    stats["per_authority"] = {}
+    for auth in sorted(by_authority):
+        auth_code = re.sub(r"[^A-Z]", "", auth.upper()) or "GEN"
+        for index, rule in enumerate(by_authority[auth], start=1):
+            rule.id = f"IN-{auth_code}-{index:04d}"
+            all_rules.append(rule)
+        stats["per_authority"][auth] = len(by_authority[auth])
+
+    for auth in sorted(by_authority):
+        rules = by_authority[auth]
+        out_file = output_dir / f"{re.sub(r'[^a-z0-9]+', '-', auth.lower()).strip('-')}.json"
         out_file.write_text(
-            json.dumps([r.model_dump(mode="json") for r in rules], indent=2, ensure_ascii=False)
+            json.dumps([r.model_dump(mode="json") for r in rules], indent=2, ensure_ascii=False),
+            encoding="utf-8",
         )
-        print(f"  {auth}: {len(rules)} rules → {out_file}")
+        print(f"  {auth}: {len(rules)} rules -> {out_file}")
 
     # Write report
     total_valid = len(all_rules)
@@ -381,11 +563,12 @@ def main() -> int:
         "schema_failures": stats["schema_failures"],
         "quote_check_pass_rate": "N/A",
         "duplicates_removed": stats["duplicates_removed"],
+        "extraction_mode": mode,
         "per_authority": stats["per_authority"],
         "needs_review_count": sum(1 for r in all_rules if r.needs_review),
     }
-    REPORT_FILE.write_text(json.dumps(report, indent=2))
-    print(f"Report: {REPORT_FILE}")
+    report_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"Report: {report_file}")
 
     return 0
 

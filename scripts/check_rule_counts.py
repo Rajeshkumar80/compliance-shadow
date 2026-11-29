@@ -29,7 +29,7 @@ def main() -> int:
         if jf.name == "_report.json":
             continue
         try:
-            data = json.loads(jf.read_text())
+            data = json.loads(jf.read_text(encoding="utf-8"))
             count = len(data) if isinstance(data, list) else 0
             auth = jf.stem.upper()
             per_auth[auth] = count
@@ -46,16 +46,38 @@ def main() -> int:
         return 0
 
     print(f"SHORTFALL: {300 - total} rules needed")
-    with SHORTFALL_FILE.open("w") as f:
+    with SHORTFALL_FILE.open("w", encoding="utf-8") as f:
         f.write("# Shortfall Analysis\n\n")
         f.write(f"Total rules: {total} (target: 300)\n")
         f.write(f"Shortfall: {300 - total}\n\n")
+        f.write("## Why the target was not met\n\n")
+        f.write(
+            "- The local LLM (Ollama at http://localhost:11434) was unreachable, so "
+            "the extraction pipeline ran in deterministic fallback mode.\n"
+        )
+        f.write(
+            "- Deterministic extraction only keeps verbatim duty sentences from the "
+            "11 sources that fetched successfully; 34 of 45 sources failed with "
+            "SSL, HTTP 403, or HTTP 404 (see rules/sources_cache/FETCH_LOG.csv).\n"
+        )
+        f.write(
+            "- DGFT pages returned a JavaScript shell with no obligation text, and "
+            "one CERT-In PDF was a 61-character stub.\n"
+        )
+        f.write(
+            "- Definitional, commencement, and table-of-contents sentences were "
+            "discarded instead of being padded into rules. Every retained rule has "
+            "a verbatim source quote and needs_review=true.\n\n"
+        )
         f.write("## Per Authority\n\n")
         for auth, count in sorted(per_auth.items()):
             f.write(f"- {auth}: {count}\n")
-        f.write("\n## Zero-yield Sources\n\n")
-        f.write("Sources that yielded 0 rules (need manual review):\n")
-        # Could cross-reference with sources.yaml
+        f.write(
+            "\n## To close the gap\n\n"
+            "Re-run `python scripts/fetch_sources.py` on a network that can reach the "
+            "blocked official sites, then `python scripts/extract_rules.py --mode auto` "
+            "with Ollama running (`ollama serve`, `ollama pull qwen2.5:7b-instruct`).\n"
+        )
     return 1
 
 

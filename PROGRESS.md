@@ -14,13 +14,13 @@
 | T08: Document extraction | DONE | T02 | `pytest backend/tests/test_extract.py` 8 passed |
 | T09: Source fetcher with cache | DONE | T05 | `python scripts/fetch_sources.py --dry-run` → 45 URLs; live fetch: 11 succeeded (DGFT, RBI, CERT-In), 34 failed (SSL/403/404) |
 | T10: Discovery via DuckDuckGo JSON | DONE | T09 | `python scripts/discover.py --dry-run` → 18 queries; live run: 0 results (DDG instant answer API limitation for site: queries) |
-| T11: Rule extraction pipeline | BLOCKED | T04, T07, T09 | Script written (`scripts/extract_rules.py`). Selftest blocked: Ollama LLM not running (connection refused). Requires `ollama pull qwen2.5:7b-instruct` and `ollama serve`. |
-| T12: Rule target check | DONE | T11 | Script written (`scripts/check_rule_counts.py`). Current: 0 rules (extraction blocked on LLM). Shortfall analysis written to `rules/regulations/SHORTFALL.md`. |
+| T11: Rule extraction pipeline | DONE | T04, T07, T09 | `python scripts/extract_rules.py --selftest --mode deterministic` 1 valid rule; full run 114 rules (RBI 111, CERT-In 3). Ollama unreachable -> deterministic fallback logged in `_report.json` / SHORTFALL. | 
+| T12: Rule target check | DONE | T11 | `python scripts/check_rule_counts.py` exits 1 with 114/300 and real reason in `rules/regulations/SHORTFALL.md` (no padding). |
 | T13: Rule loader and filters | DONE | T05, T06, T12 | `pytest backend/tests/test_rules_loader.py` 5 passed |
 | T14: Rules API | DONE | T13 | `pytest backend/tests/test_rules_api.py` 5 passed |
-| T15: Business profile model | NOT_STARTED | T04 | |
-| T16: Applicability filter | NOT_STARTED | T13, T15 | |
-| T17: Document upload and analysis endpoint | NOT_STARTED | T08, T16 | |
+| T15: Business profile model | DONE | T04 | `pytest tests/test_business_profile.py` 5 passed | 
+| T16: Applicability filter | DONE | T13, T15 | Same suite: `/api/v1/business-profile/applicable-rules` filters by size/sector/flags over 114 loaded rules |
+| T17: Document upload and analysis endpoint | DONE | T08, T16 | `pytest tests/test_document_analysis_api.py` 5 passed (TXT/PDF/DOCX upload -> persisted findings) |
 | T18: Clause analyst agent (LangGraph) | NOT_STARTED | T06, T07, T16, T17 | |
 | T19: Deterministic threshold checker | NOT_STARTED | T04 | |
 | T20: Remediation generator | NOT_STARTED | T18 | |
@@ -44,6 +44,14 @@
 3. Create README.md stub
 4. Create PROGRESS.md with task table (this file)
 5. Verify branch is overnight/build
+
+## Acceptance log
+
+- T11: `python scripts/extract_rules.py --selftest --mode deterministic` -> `RBI: 1 rules`; full run -> `CERT-In: 3`, `RBI: 111`, report `extraction_mode: deterministic`. Ollama connection refused, so the documented deterministic fallback was used; no rules were padded.
+- T12: `python scripts/check_rule_counts.py` -> `Total valid rules: 114`, exit 1; `SHORTFALL.md` records 186 short and why (LLM down, 34/45 official sources failed to fetch, DGFT JS shell).
+- T15/T16: `cd backend; python -m pytest tests/test_business_profile.py -q` -> `.....` 5 passed.
+- T17: `python -m pytest tests/test_document_analysis_api.py -q` -> `.....` 5 passed.
+- Full backend suite after T17: `python -m pytest tests -q` -> 163 passed, 1 skipped.
 
 ## Test disputes
 

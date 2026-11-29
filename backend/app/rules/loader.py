@@ -11,7 +11,7 @@ from app.store.factory import get_store
 from app.store.vector import get_vector_store
 
 
-REG_DIR = Path("rules/regulations")
+REG_DIR = Path(__file__).resolve().parents[3] / "rules" / "regulations"
 
 
 def load_rules() -> dict[str, int]:
@@ -30,7 +30,7 @@ def load_rules() -> dict[str, int]:
 
         authority = json_file.stem.upper()
         try:
-            data = json.loads(json_file.read_text())
+            data = json.loads(json_file.read_text(encoding="utf-8"))
             if not isinstance(data, list):
                 continue
 
@@ -65,6 +65,32 @@ def load_rules() -> dict[str, int]:
     return counts
 
 
+def ensure_rules_loaded() -> int:
+    """Load regulation JSON into the store once; skip the vector index.
+
+    Keeps read-only endpoints usable on a cold start without paying Pinecone
+    or embedding costs.
+    """
+    store = get_store()
+    if store.list_rules(filters=None, limit=1):
+        return 0
+
+    loaded = 0
+    for json_file in REG_DIR.glob("*.json"):
+        if json_file.name == "_report.json":
+            continue
+        try:
+            data = json.loads(json_file.read_text(encoding="utf-8"))
+            if not isinstance(data, list):
+                continue
+            for item in data:
+                store.upsert_rule(Rule(**item).model_dump(mode="json"))
+                loaded += 1
+        except Exception as exc:  # noqa: BLE001 - one bad file must not block reads
+            print(f"  Failed to load {json_file}: {exc}")
+    return loaded
+
+
 def get_applicable_rules(
     size_class: Optional[str] = None,
     sector: Optional[str] = None,
@@ -75,6 +101,7 @@ def get_applicable_rules(
     exports: Optional[bool] = None,
 ) -> list[Rule]:
     """Filter rules by business profile criteria."""
+    ensure_rules_loaded()
     store = get_store()
     filters: dict[str, Any] = {}
 
@@ -114,4 +141,4 @@ def get_applicable_rules(
     return filtered
 
 
-__all__ = ["load_rules", "get_applicable_rules", "REG_DIR"]
+__all__ = ["load_rules", "ensure_rules_loaded", "get_applicable_rules", "REG_DIR"]

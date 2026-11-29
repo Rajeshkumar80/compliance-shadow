@@ -1,0 +1,14 @@
+{
+  "total_valid": 114,
+  "chunks_processed": 0,
+  "json_parse_failures": 0,
+  "schema_failures": 0,
+  "quote_check_pass_rate": "N/A",
+  "duplicates_removed": 0,
+  "extraction_mode": "deterministic",
+  "per_authority": {
+    "CERT-In": 3,
+    "RBI": 111
+  },
+  "needs_review_count": 114
+}
