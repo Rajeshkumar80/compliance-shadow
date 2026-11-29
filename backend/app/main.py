@@ -1,55 +1,51 @@
-"""FastAPI application entry point."""
-
-from __future__ import annotations
+"""Compliance Shadow — FastAPI application entry point."""
 
 from contextlib import asynccontextmanager
+from typing import Any, AsyncGenerator
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
+from app.core.errors import RequestIdMiddleware, add_cors_middleware, add_exception_handlers
+from app.db.local_store import init_db
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
-    """Application lifespan handler."""
-    # Startup
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, Any]:
+    init_db()
     yield
-    # Shutdown
 
 
 def create_app() -> FastAPI:
-    """Create and configure the FastAPI application."""
     settings = get_settings()
-
     app = FastAPI(
-        title=settings.app_name,
+        title="Compliance Shadow",
         version="0.1.0",
+        description=(
+            "AI-Powered Regulatory and Source-Code Compliance Intelligence. "
+            "Every finding includes evidence, rule version, and confidence."
+        ),
         lifespan=lifespan,
     )
 
-    # CORS
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
+    app.add_middleware(RequestIdMiddleware)
+    add_cors_middleware(app, settings.allowed_origins_list)
+    add_exception_handlers(app)
 
-    # Health endpoint
-    @app.get("/health", tags=["health"])
-    async def health() -> dict[str, str]:
+    @app.get("/", tags=["health"], summary="Root")
+    def root() -> dict[str, str]:
+        return {"status": "ok", "service": "compliance-shadow"}
+
+    @app.get("/health", tags=["health"], summary="Health check")
+    def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    # API router (already has /api/v1 prefix)
     from app.api.router import api_router
-    app.include_router(api_router)
 
+    app.include_router(api_router)
     return app
 
 
 app = create_app()
-
 
 __all__ = ["app", "create_app"]

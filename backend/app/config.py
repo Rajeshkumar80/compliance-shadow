@@ -1,16 +1,23 @@
-"""Configuration loader with environment variable defaults."""
+"""Application settings.
 
-from __future__ import annotations
+Loads every variable from ``.env.example`` with safe defaults so the app runs
+with no external services and no API keys. Heavy/optional packages are not
+required here; their enabling keys default to ``None`` and are import-guarded in
+the subsystems that use them.
+"""
 
 from functools import lru_cache
 from typing import Optional
 
-from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Application settings loaded from environment variables."""
+    """Typed configuration loaded from environment / ``.env``.
+
+    All cloud/external credentials default to ``None`` so the app starts with
+    zero cloud keys. ``extra="ignore"`` means missing or extra keys never crash.
+    """
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -18,54 +25,62 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # App
+    # --- App ----------------------------------------------------------------
     app_name: str = "Compliance Shadow"
-    app_env: str = "development"
-    log_level: str = "INFO"
 
-    # Database
-    mongo_uri: Optional[str] = Field(default=None, alias="MONGO_URI")
-    sqlite_path: str = Field(default="data/compliance.db", alias="SQLITE_PATH")
+    # --- Data backend -------------------------------------------------------
+    data_backend: str = "local"
+    mongo_uri: Optional[str] = None
+    sqlite_path: str = "backend/.data/compliance.db"
 
-    # Vector store
-    pinecone_api_key: Optional[str] = Field(default=None, alias="PINECONE_API_KEY")
-    pinecone_index: str = Field(default="compliance-shadow", alias="PINECONE_INDEX")
-    chroma_path: str = Field(default="data/chroma", alias="CHROMA_PATH")
+    # --- Auth ---------------------------------------------------------------
+    auth_require_token: bool = False
+    secret_key: str = "dev-default-secret-change-me-in-production"
+    debug: bool = False
+    allowed_origins: str = "http://localhost:5173"
 
-    # Embeddings
-    embed_model: str = Field(default="BAAI/bge-small-en-v1.5", alias="EMBED_MODEL")
-    embed_device: str = Field(default="cpu", alias="EMBED_DEVICE")
+    # --- DuckDuckGo ---------------------------------------------------------
+    duckduckgo_max_results: int = 10
+    duckduckgo_region: str = "in-en"
 
-    # LLM
-    llm_base_url: str = Field(default="http://localhost:11434/v1", alias="LLM_BASE_URL")
-    llm_model: str = Field(default="qwen2.5:7b-instruct", alias="LLM_MODEL")
-    llm_timeout: float = Field(default=60.0, alias="LLM_TIMEOUT")
+    # --- Pinecone / vector store --------------------------------------------
+    pinecone_api_key: Optional[str] = None
+    pinecone_index_name: str = "policy-clauses"
+    pinecone_index: str = "policy-clauses"
+    pinecone_environment: str = "us-east-1-aws"
+    chroma_path: str = "backend/.data/chroma"
 
-    # LangSmith
-    langchain_api_key: Optional[str] = Field(default=None, alias="LANGCHAIN_API_KEY")
-    langchain_project: str = Field(default="compliance-shadow", alias="LANGCHAIN_PROJECT")
+    # --- SAP HANA (deferred) -------------------------------------------------
+    hana_host: Optional[str] = None
+    hana_port: Optional[str] = None
+    hana_user: Optional[str] = None
+    hana_password: Optional[str] = None
 
-    # HTTP
-    http_timeout: float = Field(default=20.0, alias="HTTP_TIMEOUT")
-    http_user_agent: str = Field(default="ComplianceShadow/0.1", alias="HTTP_USER_AGENT")
+    # --- LangSmith (LLM tracing) --------------------------------------------
+    langsmith_api_key: Optional[str] = None
+    langsmith_project: Optional[str] = None
+    langsmith_tracing_v2: Optional[str] = None
 
-    # Limits
-    max_document_mb: int = Field(default=10, alias="MAX_DOCUMENT_MB")
-    max_repo_mb: int = Field(default=200, alias="MAX_REPO_MB")
-    scan_timeout: int = Field(default=120, alias="SCAN_TIMEOUT")
+    # --- LLM gateway --------------------------------------------------------
+    llm_api_key: Optional[str] = None
+    litellm_base_url: Optional[str] = None
+    llm_base_url: str = "http://localhost:11434/v1"
+    llm_model: str = "qwen2.5:7b-instruct"
+    llm_timeout: float = 60.0
 
-    # Data backend
-    data_backend: str = Field(default="local", alias="DATA_BACKEND")
+    # --- GitHub (read-only repo scanning) -----------------------------------
+    github_token: Optional[str] = None
 
-    # Auth
-    auth_require_token: bool = Field(default=False, alias="AUTH_REQUIRE_TOKEN")
-    secret_key: str = Field(default="dev-secret-change-in-production", alias="SECRET_KEY")
+    # --- MLflow / DVC (non-LLM artifact versioning) -------------------------
+    mlflow_tracking_uri: Optional[str] = None
+
+    @property
+    def allowed_origins_list(self) -> list[str]:
+        """CORS origins parsed from the comma-separated ``ALLOWED_ORIGINS``."""
+        return [origin.strip() for origin in self.allowed_origins.split(",") if origin.strip()]
 
 
 @lru_cache
 def get_settings() -> Settings:
-    """Cached settings instance."""
+    """Return a cached :class:`Settings` instance."""
     return Settings()
-
-
-__all__ = ["Settings", "get_settings"]

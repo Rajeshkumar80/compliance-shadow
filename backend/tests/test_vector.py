@@ -14,7 +14,8 @@ from app.store.vector import ChromaStore, PineconeStore, get_test_embedder
 @pytest.fixture
 def chroma_path() -> str:
     """Temporary ChromaDB path."""
-    with tempfile.TemporaryDirectory() as tmpdir:
+    # Chroma keeps Windows file handles open; don't fail teardown on cleanup.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
         yield os.path.join(tmpdir, "chroma")
 
 
