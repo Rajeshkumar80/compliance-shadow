@@ -28,6 +28,9 @@ api_router.include_router(repo_scans.router)
 api_router.include_router(reports.router)
 
 
+from app.store.factory import get_store_mode
+
+
 @api_router.get("/status", tags=["health"])
 def v1_status() -> dict[str, str]:
-    return {"version": "v1", "status": "ok"}
+    return {"version": "v1", "status": "ok", "storage_mode": get_store_mode()}

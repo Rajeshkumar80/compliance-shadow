@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
+import logging
+
 from app.config import get_settings
 from app.store.interfaces import Store
 from app.store.mongo_store import MongoStore
 from app.store.sqlite_store import SQLiteStore
 
+logger = logging.getLogger(__name__)
+
 _store_instance: Store | None = None
+
+
+def get_store_mode() -> str:
+    """Return active storage backend label."""
+    settings = get_settings()
+    return "mongodb" if settings.mongo_uri else "sqlite (dev-only)"
 
 
 def get_store() -> Store:
@@ -20,6 +30,7 @@ def get_store() -> Store:
     if settings.mongo_uri:
         _store_instance = MongoStore()
     else:
+        logger.warning("MONGO_URI is unset; using SQLite store (dev-only fallback).")
         _store_instance = SQLiteStore()
 
     _store_instance.connect()
@@ -34,4 +45,4 @@ def close_store() -> None:
         _store_instance = None
 
 
-__all__ = ["get_store", "close_store"]
+__all__ = ["get_store", "get_store_mode", "close_store"]
