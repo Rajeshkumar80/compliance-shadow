@@ -621,6 +621,29 @@ def _ensure_columns() -> None:
             connection.exec_driver_sql(
                 "ALTER TABLE regulatory_rules ADD COLUMN threshold JSON"
             )
+        # organization_profiles business-profile columns
+        columns = {
+            row[1]
+            for row in connection.exec_driver_sql(
+                "PRAGMA table_info(organization_profiles)"
+            )
+        }
+        if columns:
+            for name, sql_type in (
+                ("legal_name", "VARCHAR"),
+                ("size_class", "VARCHAR"),
+                ("sector", "VARCHAR"),
+                ("handles_personal_data", "BOOLEAN"),
+                ("handles_payments", "BOOLEAN"),
+                ("uses_cloud", "BOOLEAN"),
+                ("exports", "BOOLEAN"),
+                ("employee_count", "INTEGER"),
+                ("annual_turnover_inr", "FLOAT"),
+            ):
+                if name not in columns:
+                    connection.exec_driver_sql(
+                        f"ALTER TABLE organization_profiles ADD COLUMN {name} {sql_type}"
+                    )
 
 
 def init_db() -> None:

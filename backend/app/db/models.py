@@ -169,6 +169,15 @@ class OrganizationProfile(Base):
     industry: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     product_categories: Mapped[Optional[Any]] = mapped_column(JSON, nullable=True)
     policy_profile: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    legal_name: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    size_class: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    sector: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    handles_personal_data: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
+    handles_payments: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
+    uses_cloud: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
+    exports: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
+    employee_count: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    annual_turnover_inr: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, onupdate=datetime.utcnow

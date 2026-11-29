@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from app.api import (
+    business_profile,
     document_checks,
     findings,
     impact,
@@ -19,6 +20,7 @@ api_router.include_router(organisations.router)
 api_router.include_router(sources.router)
 api_router.include_router(regulatory.router)
 api_router.include_router(rules.router)
+api_router.include_router(business_profile.router)
 api_router.include_router(document_checks.router)
 api_router.include_router(impact.router)
 api_router.include_router(findings.router)
