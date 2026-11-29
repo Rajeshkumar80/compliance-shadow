@@ -26,7 +26,7 @@
 | T20: Remediation generator | DONE | T18 | `pytest tests/test_remediation.py` 4 passed (gateway cannot bypass human approval; no patch/PR side effects) |
 | T21: Review workflow | DONE | T17 | `pytest tests/test_review_workflow.py` 5 passed (approve/reject/amend status + ReviewDecision audit, 404/422 paths) |
 | T22: Code rule set | DONE | T01 | `rules/code/mapping.json` covers all 11 check IDs; `pytest tests/test_code_rule_set.py` 4 passed |
-| T23: Repo clone and scan | NOT_STARTED | T22 | |
+| T23: Repo clone and scan | DONE | T22 | `pytest tests/test_local_scan.py` 2 passed (read-only local checkout; seeded remote inventory offline) |
 | T24: Scanner runner | NOT_STARTED | T22, T23 | |
 | T25: Code analyst agent | NOT_STARTED | T18, T24 | |
 | T26: Scan API | NOT_STARTED | T25 | |
@@ -56,6 +56,7 @@
 - T20: `cd backend; python -m pytest tests/test_remediation.py -q -p no:warnings` -> `....` 4 passed (LLM output forced back to `requires_human_approval=True`; no commit/PR/patch action).
 - T21: `cd backend; python -m pytest tests/test_review_workflow.py -q -p no:warnings` -> `.....` 5 passed (approve/reject/amend persist status and a ReviewDecision audit row; unknown finding 404; invalid decision 422).
 - T22: `cd backend; python -m pytest tests/test_code_rule_set.py -q -p no:warnings` -> `....` 4 passed (every detector check ID has a documented title/remediation; Semgrep rules reference known IDs).
+- T23: `cd backend; python -m pytest tests/test_local_scan.py -q -p no:warnings` -> `..` 2 passed (local checkout scanned read-only with SEC-001/PD-002/BHV-003; seeded offline inventory works).
 - Full backend suite after T17: `python -m pytest tests -q` -> 163 passed, 1 skipped.
 
 ## Test disputes
