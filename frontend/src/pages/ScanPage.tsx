@@ -76,7 +76,7 @@ export function ScanPage() {
           <button
             type="submit"
             disabled={status === 'starting' || status === 'running' || status === 'pending'}
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-40"
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-40"
           >
             {status === 'completed' ? 'Scan again' : 'Start scan'}
           </button>

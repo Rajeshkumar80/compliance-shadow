@@ -1,7 +1,6 @@
 import type { View } from '../types';
 
 const ITEMS = [
-  { id: 'login', label: 'Org Profile', hint: 'Session & filters' },
   { id: 'rules', label: 'Rules', hint: 'Regulation library' },
   { id: 'analyse', label: 'Analyse document', hint: 'Policy screening' },
   { id: 'scan', label: 'Scan repo', hint: 'Static code checks' },

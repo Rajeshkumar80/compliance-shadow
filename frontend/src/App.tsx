@@ -2,24 +2,13 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { AnalysePage } from './pages/AnalysePage';
-import { LoginPage, PROFILE_STORAGE_KEY } from './pages/LoginPage';
 import { ReviewPage } from './pages/ReviewPage';
 import { RulesPage } from './pages/RulesPage';
 import { ScanPage } from './pages/ScanPage';
-import type { OrgProfile, View } from './types';
-
-function loadSavedProfile(): OrgProfile | null {
-  try {
-    const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as OrgProfile) : null;
-  } catch {
-    return null;
-  }
-}
+import type { View } from './types';
 
 export default function App() {
-  const [orgProfile, setOrgProfile] = useState<OrgProfile | null>(loadSavedProfile);
-  const [view, setView] = useState<View>(() => (loadSavedProfile() ? 'rules' : 'login'));
+  const [view, setView] = useState<View>('rules');
   const reduced = useReducedMotion();
 
   return (
@@ -30,11 +19,6 @@ export default function App() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-5 py-3">
             <p className="text-sm text-muted">
               Evidence-backed screening for Indian regulatory obligations.
-              {orgProfile && (
-                <span className="ml-2 font-semibold text-primary">
-                  · {orgProfile.legal_name} ({orgProfile.size_class}, {orgProfile.sector})
-                </span>
-              )}
             </p>
             <span className="rounded-full border border-primary/40 bg-primary/15 px-3 py-1 text-xs font-semibold text-primary">
               Human review required
@@ -47,16 +31,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduced ? 0 : 0.18 }}
           >
-            {view === 'login' && (
-              <LoginPage
-                initialProfile={orgProfile}
-                onComplete={(profile) => {
-                  setOrgProfile(profile);
-                  setView('rules');
-                }}
-              />
-            )}
-            {view === 'rules' && <RulesPage orgProfile={orgProfile} />}
+            {view === 'rules' && <RulesPage />}
             {view === 'analyse' && <AnalysePage />}
             {view === 'scan' && <ScanPage />}
             {view === 'review' && <ReviewPage />}

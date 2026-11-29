@@ -63,21 +63,28 @@ def document_to_schema(doc: Any, versions: Iterable[Any]) -> RegulatoryDocument:
 
 
 def rule_to_schema(row: Any, evidence: Iterable[Any]) -> RegulatoryRule:
+    rule_id = getattr(row, "rule_id", None) or getattr(row, "id", "")
+    version_label = getattr(row, "version_label", None) or f"v{getattr(row, 'version', 1)}"
+    raw_cat = getattr(row, "category", None)
+    category = raw_cat.value if hasattr(raw_cat, "value") else raw_cat
+    status = getattr(row, "status", None) or (
+        "needs_review" if getattr(row, "needs_review", False) else "active"
+    )
     return RegulatoryRule(
-        rule_id=row.rule_id,
-        version_label=row.version_label,
+        rule_id=rule_id,
+        version_label=version_label,
         title=row.title,
         obligation=row.obligation,
-        effective_date=row.effective_date,
+        effective_date=getattr(row, "effective_date", None),
         jurisdiction=row.jurisdiction,
         authority=getattr(row, "authority", None),
-        category=getattr(row, "category", None),
-        status=row.status,
-        created_at=row.created_at,
+        category=category,
+        status=status,
+        created_at=getattr(row, "created_at", None),
         evidence=[
             RuleEvidence(
                 evidence_id=e.evidence_id,
-                rule_id=e.rule_id or row.rule_id,
+                rule_id=e.rule_id or rule_id,
                 document_version=e.document_version,
                 page=e.page,
                 clause_reference=e.clause_reference,
