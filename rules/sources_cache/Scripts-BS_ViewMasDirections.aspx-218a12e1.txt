@@ -1,8 +1,7 @@
 SOURCE_URL: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165
-FETCHED_AT: 2026-11-29T17:10:55.126396+00:00
+FETCHED_AT: 2026-11-29T18:28:37.578954+00:00
 AUTHORITY: RBI
 ---
-617
 Master Directions | Official Website of Reserve Bank of India
 Skip to main content
 Not Pressed

@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.dgft.gov.in/CP/?q=handbook-procedures
-FETCHED_AT: 2026-11-29T17:10:50.430001+00:00
+FETCHED_AT: 2026-11-29T18:28:33.049766+00:00
 AUTHORITY: DGFT
 ---
 Directorate General of Foreign Trade | Ministry of

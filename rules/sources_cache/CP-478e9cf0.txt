@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.dgft.gov.in/CP/?q=ftp-2023-appendix
-FETCHED_AT: 2026-11-29T17:10:49.730652+00:00
+FETCHED_AT: 2026-11-29T18:28:32.362966+00:00
 AUTHORITY: DGFT
 ---
 Directorate General of Foreign Trade | Ministry of

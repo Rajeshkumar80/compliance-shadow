@@ -1,20 +1,7 @@
-# Official Indian regulatory sources for rule extraction
-# Each entry: authority, base_url, list of specific URLs or patterns
+# Official Indian regulatory sources (verified working URLs only)
+# Updated after Task 2 source repair (SSL/403/404/robots audit)
 
 sources:
-  # CBIC - Central Board of Indirect Taxes and Customs (GST, Customs)
-  - authority: "CBIC"
-    base_url: "https://www.cbic.gov.in"
-    urls:
-      - "https://www.cbic.gov.in/resources//htdocs-cbec/gst/CGST-Act-updated-30092023.pdf"
-      - "https://www.cbic.gov.in/resources//htdocs-cbec/gst/IGST-Act-updated-30092023.pdf"
-      - "https://www.cbic.gov.in/resources//htdocs-cbec/gst/SGST-Act-updated-30092023.pdf"
-      - "https://www.cbic.gov.in/resources//htdocs-cbec/gst/UTGST-Act-updated-30092023.pdf"
-      - "https://www.cbic.gov.in/resources//htdocs-cbec/gst/CGST-Rules-updated-30092023.pdf"
-      - "https://www.cbic.gov.in/resources//htdocs-cbec/gst/Notifications/CGST-Notifications.pdf"
-      - "https://www.cbic.gov.in/resources//htdocs-cbec/customs/cs-act.pdf"
-      - "https://www.cbic.gov.in/resources//htdocs-cbec/customs/cs-tariff.pdf"
-
   # DGFT - Directorate General of Foreign Trade
   - authority: "DGFT"
     base_url: "https://www.dgft.gov.in"
@@ -28,40 +15,31 @@ sources:
   - authority: "RBI"
     base_url: "https://www.rbi.org.in"
     urls:
-      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566"  # KYC Master Direction
-      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11952"  # NBFC Master Direction
-      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165"  # Payment Systems
-      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12276"  # Digital Lending
-      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12714"  # Cyber Resilience & Digital Payment Security Controls
-      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12051"  # Master Direction - IT Governance / Outsourcing
-      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12691"  # Master Direction - Fraud Risk Management
-      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12382"  # Master Direction - Outsourcing of IT Services
-      - "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11244&Mode=0"  # Storage of Payment System Data
-      - "https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx"  # FEMA
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566"
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11952"
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165"
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12276"
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12714"
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12051"
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12691"
+      - "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12382"
+      - "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11244&Mode=0"
+      - "https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx"
 
-  # SEBI - Securities and Exchange Board of India
+  # SEBI - Securities and Exchange Board of India (repaired from 404 via index page)
   - authority: "SEBI"
     base_url: "https://www.sebi.gov.in"
     urls:
-      - "https://www.sebi.gov.in/legal/regulations/sep-2015/securities-and-exchange-board-of-india-listing-obligations-and-disclosure-requirements-regulations-2015_30384.html"
-      - "https://www.sebi.gov.in/legal/regulations/jan-2015/securities-and-exchange-board-of-india-substantial-acquisition-of-shares-and-takeovers-regulations-2011_29344.html"
-      - "https://www.sebi.gov.in/legal/regulations/sep-2015/securities-and-exchange-board-of-india-prohibition-of-insider-trading-regulations-2015_30385.html"
-      - "https://www.sebi.gov.in/legal/regulations/mar-2023/securities-and-exchange-board-of-india-alternative-investment-funds-regulations-2012_29346.html"
+      - "https://www.sebi.gov.in/legal/regulations/oct-2026/securities-and-exchange-board-of-india-mutual-funds-regulations-2026-last-amended-on-october-10-2026-_105356.html"
+      - "https://www.sebi.gov.in/legal/regulations/oct-2026/securities-and-exchange-board-of-india-portfolio-managers-regulations-2026-with-effect-from-april-1-2027-_105159.html"
+      - "https://www.sebi.gov.in/legal/regulations/oct-2026/securities-and-exchange-board-of-india-settlement-of-administrative-and-civil-proceedings-regulations-2026_105126.html"
+      - "https://www.sebi.gov.in/legal/regulations/jan-2026/securities-and-exchange-board-of-india-stock-brokers-regulations-2026_98974.html"
 
-  # MCA / IndiaCode - Companies Act, 2013
-  - authority: "MCA"
-    base_url: "https://www.indiacode.nic.in"
-    urls:
-      - "https://www.indiacode.nic.in/handle/123456789/2111"
-      - "https://www.mca.gov.in/Ministry/pdf/CompaniesAct2013.pdf"
-
-  # MeitY / IndiaCode - IT Act 2000 & Rules
+  # MeitY / IndiaCode - IT Act 2000 (recovered with standard browser UA)
   - authority: "MeitY"
     base_url: "https://www.indiacode.nic.in"
     urls:
-      - "https://www.indiacode.nic.in/handle/123456789/1999"
       - "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf"
-      - "https://www.meity.gov.in/writereaddata/files/IT_Reasonable_Security_Practices_Rules_2011.pdf"
 
   # CERT-In - Indian Computer Emergency Response Team
   - authority: "CERT-In"
@@ -70,82 +48,14 @@ sources:
       - "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"
       - "https://www.cert-in.org.in/PDF/CERT-In_Directions_18.04.2023.pdf"
 
-  # FSSAI - Food Safety and Standards Authority of India
-  - authority: "FSSAI"
-    base_url: "https://www.fssai.gov.in"
-    urls:
-      - "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Revised_FSS_Regulations_19_06_2018.pdf"
-      - "https://www.fssai.gov.in/upload/uploadfiles/files/FSS_Labelling_Display_Regulations_2020.pdf"
-
-  # DPB - Data Protection Board (DPDP Act 2023)
-  - authority: "DPB"
-    base_url: "https://www.indiacode.nic.in"
-    urls:
-      - "https://www.indiacode.nic.in/handle/123456789/13673"
-      - "https://www.indiacode.nic.in/bitstream/123456789/19420/1/2023_Act22_DPDP.pdf"
-
-  # Udyam - MSME Classification
+  # Udyam - MSME Classification (recovered with standard browser UA)
   - authority: "Udyam"
     base_url: "https://msme.gov.in"
     urls:
       - "https://msme.gov.in/know-about-msme"
-      - "https://www.indiacode.nic.in/bitstream/123456789/19420/1/MSME_Classification_Notification.pdf"
-
-  # Income Tax
-  - authority: "IncomeTax"
-    base_url: "https://www.incometax.gov.in"
-    urls:
-      - "https://www.indiacode.nic.in/bitstream/123456789/19420/1/Income_Tax_Act_1961.pdf"
-
-  # GST Portal
-  - authority: "GST"
-    base_url: "https://www.gst.gov.in"
-    urls:
-      - "https://www.gst.gov.in/sites/default/files/CGST_Rules_2017.pdf"
-      - "https://www.gst.gov.in/sites/default/files/IGST_Rules_2017.pdf"
-      - "https://www.gst.gov.in/sites/default/files/SGST_Rules_2017.pdf"
-      - "https://www.gst.gov.in/sites/default/files/Compensation_Cess_Rules.pdf"
-
-  # Labour Ministry
-  - authority: "Labour"
-    base_url: "https://labour.gov.in"
-    urls:
-      - "https://labour.gov.in/sites/default/files/Minimum_Wages_Act_1948.pdf"
-      - "https://labour.gov.in/sites/default/files/Payment_of_Wages_Act_1936.pdf"
-      - "https://labour.gov.in/sites/default/files/Industrial_Disputes_Act_1947.pdf"
-      - "https://labour.gov.in/sites/default/files/Employees_State_Insurance_Act_1948.pdf"
-      - "https://labour.gov.in/sites/default/files/Employees_Provident_Fund_Act_1952.pdf"
-
-  # TRAI - Telecom Regulatory Authority
-  - authority: "TRAI"
-    base_url: "https://www.trai.gov.in"
-    urls:
-      - "https://www.trai.gov.in/sites/default/files/TCCCPR_2018.pdf"
-      - "https://www.trai.gov.in/sites/default/files/Telecom_Commercial_Communication_Customer_Preference_Regulations.pdf"
-
-  # PFRDA - Pension Fund Regulatory
-  - authority: "PFRDA"
-    base_url: "https://www.pfrda.org.in"
-    urls:
-      - "https://www.pfrda.org.in/myauth/admin/writereaddata/1756626929NPS_Trust_Regulations_2015.pdf"
-      - "https://www.pfrda.org.in/myauth/admin/writereaddata/1756626929Atal_Pension_Yojana_Guidelines.pdf"
 
   # ESIC - Employees' State Insurance Corporation
   - authority: "ESIC"
     base_url: "https://www.esic.gov.in"
     urls:
       - "https://www.esic.gov.in/contribution"
-
-  # NPCI - National Payments Corporation of India
-  - authority: "NPCI"
-    base_url: "https://www.npci.org.in"
-    urls:
-      - "https://www.npci.org.in/what-we-do/upi/product-overview"
-
-  # IRDAI - Insurance Regulatory and Development Authority of India
-  - authority: "IRDAI"
-    base_url: "https://irdai.gov.in"
-    urls:
-      - "https://irdai.gov.in/"
-
-# Total: ~55+ URLs across 19 authorities

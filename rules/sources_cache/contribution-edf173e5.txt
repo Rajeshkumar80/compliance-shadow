@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.esic.gov.in/contribution
-FETCHED_AT: 2026-11-29T17:11:30.848300+00:00
+FETCHED_AT: 2026-11-29T18:29:35.248515+00:00
 AUTHORITY: ESIC
 ---
 ESIC Contribution | Employees' State Insurance Corporation
@@ -160,11 +160,11 @@ Download Umang App
 2
 0
 0
-6
 7
+0
+0
 5
-4
-5
+3
 © Copyright 2026, ESIC.
 ×
 निर्देश

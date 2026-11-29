@@ -1,9 +1,8 @@
 SOURCE_URL: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12276
-FETCHED_AT: 2026-11-29T17:10:56.239867+00:00
+FETCHED_AT: 2026-11-29T18:28:38.805308+00:00
 AUTHORITY: RBI
 ---
-617
-Master Directions - Reserve Bank of India
+Master Directions | Official Website of Reserve Bank of India
 Skip to main content
 Not Pressed
 Change Language
@@ -771,7 +770,7 @@ Archives
 Top
 Back to previous page
 More
-Links
+Links :
 Bank Holidays
 Banking Glossary
 Citizen's Charter
@@ -791,7 +790,7 @@ RBI
 RBI Clarifications
 RBI Kehta Hai
 RBI’s Vision and Values
-(652 kb)
+(652 KB)
 Right to Information Act
 Tenders
 Follow

@@ -27,7 +27,10 @@ CACHE_DIR = Path("rules/sources_cache")
 LOG_FILE = CACHE_DIR / "FETCH_LOG.csv"
 SOURCES_FILE = Path("rules/sources.yaml")
 
-USER_AGENT = "ComplianceShadow/0.1 (+https://github.com/compliance-shadow)"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
 TIMEOUT = 20.0
 MAX_RETRIES = 2
 

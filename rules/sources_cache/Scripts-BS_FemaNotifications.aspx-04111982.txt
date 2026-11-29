@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx
-FETCHED_AT: 2026-11-29T17:11:02.056289+00:00
+FETCHED_AT: 2026-11-29T18:28:45.978351+00:00
 AUTHORITY: RBI
 ---
 Foreign Exchange Management Act  | Official Website of Reserve Bank of India
@@ -569,7 +569,7 @@ December
 Top
 Back to previous page
 More
-Links
+Links :
 Bank Holidays
 Banking Glossary
 Citizen's Charter
@@ -589,7 +589,7 @@ RBI
 RBI Clarifications
 RBI Kehta Hai
 RBI’s Vision and Values
-(652 kb)
+(652 KB)
 Right to Information Act
 Tenders
 Follow

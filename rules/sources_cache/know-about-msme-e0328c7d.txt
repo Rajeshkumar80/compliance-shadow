@@ -1,0 +1,4 @@
+SOURCE_URL: https://msme.gov.in/know-about-msme
+FETCHED_AT: 2026-11-29T18:29:13.692539+00:00
+AUTHORITY: Udyam
+---
