@@ -1,0 +1,9 @@
+# DVC pipeline skeleton. Run `dvc repro` after `dvc init` in a Git checkout.
+stages:
+  train:
+    cmd: python training/train_clause_extraction.py
+    deps:
+      - datasets/sample_clauses.csv
+      - training/train_clause_extraction.py
+    outs:
+      - artifacts/metrics.json

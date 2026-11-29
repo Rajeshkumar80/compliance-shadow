@@ -1,0 +1,7 @@
+# Optional, heavy ML dependencies. Kept out of backend/requirements.txt so the
+# API install stays fast.
+torch>=2.2
+transformers>=4.40
+scikit-learn>=1.4
+pandas>=2.2
+pyyaml>=6.0

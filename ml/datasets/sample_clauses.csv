@@ -1,0 +1,12 @@
+document_id,version_id,page_number,clause_reference,text_span,rule_type,authority,publication_date,effective_date,product_or_activity,conditions,reviewer_id
+DOC-001,v1,1,1.1,"Exporters shall maintain valid documentation for each shipment.",documentation,DGFT,2024-01-15,2024-04-01,textile export,"Applies to all export shipments departing after the effective date.",REV-01
+DOC-001,v1,1,1.2,"Export documents shall be retained for not less than three years.",retention,DGFT,2024-01-15,2024-04-01,textile export,"Records retained from date of export.",REV-01
+DOC-002,v1,2,3.2,"A certificate of origin is required where the destination jurisdiction requires preferential treatment.",documentation,DGFT,2024-02-10,2024-03-01,goods export,"Only where a preferential tariff is claimed.",REV-02
+DOC-003,v1,3,4.1,"The social welfare surcharge applies to specified imported goods at the notified rate.",taxation,CBIC,2024-02-10,2024-02-15,imported goods,"Rate depends on the notified tariff line.",REV-02
+DOC-003,v1,3,4.2,"Importers shall retain the bill of entry for audit purposes.",retention,CBIC,2024-02-10,2024-02-15,imported goods,"Retention period defined by customs rules.",REV-03
+DOC-004,v1,1,2.1,"Advance authorisation holders shall submit a redemption request within the stipulated period.",procedural,DGFT,2024-01-22,2024-02-01,advance authorisation,"Redemption period stated in the authorisation.",REV-01
+DOC-005,v1,4,5.3,"Risk-based interception may apply to export cargo selected by the system.",procedural,CBIC,2023-12-05,2023-12-05,export cargo,"Selection is risk-based and shipment-specific.",REV-03
+DOC-006,v1,2,2.4,"A refund of integrated tax may be claimed on zero-rated supplies of services.",taxation,CBIC,2023-10-02,2023-10-02,export of services,"Requires proof of zero-rated supply.",REV-02
+DOC-007,v1,1,1.4,"No person shall export goods notified as restricted without a licence.",licensing,DGFT,2023-11-14,2023-11-14,restricted goods,"Applies to notified tariff lines only.",REV-01
+DOC-008,v1,5,6.1,"Where a rule is amended, the version in force on the shipment date applies.",governance,DGFT,2024-03-01,2024-03-01,all exports,"Version selection depends on shipment date.",REV-03
+DOC-008,v1,5,6.2,"Ambiguous amendments shall be flagged for human review.",governance,DGFT,2024-03-01,2024-03-01,all exports,"Reviewer must confirm the applicable version.",REV-03

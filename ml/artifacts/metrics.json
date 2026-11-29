@@ -1,0 +1,43 @@
+{
+  "keyword": {
+    "documentation": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "governance": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "licensing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "procedural": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "retention": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "taxation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "__overall__": {
+      "accuracy": 0.7273,
+      "rows": 11.0,
+      "loss": 0.2727
+    }
+  },
+  "sklearn": {
+    "accuracy": 1.0,
+    "rows": 11.0
+  }
+}
