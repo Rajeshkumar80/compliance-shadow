@@ -1,0 +1,23 @@
+{
+  "profile_id": "87fddcd8-7b5a-4e7e-bc20-4a795c778422",
+  "document": {
+    "filename": "data-protection-policy.txt",
+    "rules_considered": 18,
+    "finding_count": 11,
+    "requires_human_review": true
+  },
+  "persisted_findings": 11,
+  "review": {
+    "finding_id": "b15de5f6-262d-40ad-b72c-9586f1e6d0fc",
+    "status": "approved",
+    "decision": "approve",
+    "reviewer_note": "Demo reviewer confirmed evidence"
+  },
+  "scan": {
+    "job_id": "1b4f5c59-f4c1-4e87-8c10-21a16a7c7d42",
+    "status": "completed",
+    "finding_count": 22,
+    "analysis_count": 10
+  },
+  "disclaimer": "Machine-generated. Not legal advice."
+}

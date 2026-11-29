@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-11-29T02:39:51.554900+00:00",
+  "rules_evaluated": 114,
+  "cases": 6,
+  "true_positive_pairs": 6,
+  "predicted_pairs": 6,
+  "expected_pairs": 6,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "top1_accuracy": 1.0,
+  "case_results": [
+    {
+      "case_id": "GOLD-001",
+      "expected": [
+        "IN-CERTIN-0001"
+      ],
+      "predicted": [
+        "IN-CERTIN-0001"
+      ],
+      "top1_correct": true
+    },
+    {
+      "case_id": "GOLD-002",
+      "expected": [
+        "IN-CERTIN-0002"
+      ],
+      "predicted": [
+        "IN-CERTIN-0002"
+      ],
+      "top1_correct": true
+    },
+    {
+      "case_id": "GOLD-003",
+      "expected": [
+        "IN-CERTIN-0003"
+      ],
+      "predicted": [
+        "IN-CERTIN-0003"
+      ],
+      "top1_correct": true
+    },
+    {
+      "case_id": "GOLD-004",
+      "expected": [
+        "IN-RBI-0001"
+      ],
+      "predicted": [
+        "IN-RBI-0001"
+      ],
+      "top1_correct": true
+    },
+    {
+      "case_id": "GOLD-005",
+      "expected": [
+        "IN-RBI-0002"
+      ],
+      "predicted": [
+        "IN-RBI-0002"
+      ],
+      "top1_correct": true
+    },
+    {
+      "case_id": "GOLD-006",
+      "expected": [
+        "IN-RBI-0005"
+      ],
+      "predicted": [
+        "IN-RBI-0005"
+      ],
+      "top1_correct": true
+    }
+  ],
+  "mode": "deterministic"
+}

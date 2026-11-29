@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "description": "Hand-checked clauses derived from official source quotes; expected rule ids come from the extracted library.",
+  "cases": [
+    {
+      "case_id": "GOLD-001",
+      "clause": "Any service provider or body corporate shall mandatorily report cyber incidents to CERT-In within 6 hours of noticing the incident.",
+      "expected_rule_ids": ["IN-CERTIN-0001"]
+    },
+    {
+      "case_id": "GOLD-002",
+      "clause": "Service providers and data centres shall designate a Point of Contact to interface with CERT-In.",
+      "expected_rule_ids": ["IN-CERTIN-0002"]
+    },
+    {
+      "case_id": "GOLD-003",
+      "clause": "In case of any incident, the above-referred entities must furnish the details as called for by CERT-In.",
+      "expected_rule_ids": ["IN-CERTIN-0003"]
+    },
+    {
+      "case_id": "GOLD-004",
+      "clause": "Lenders, including overseas branches of Indian banks, shall not undertake the securitisation activities described below.",
+      "expected_rule_ids": ["IN-RBI-0001"]
+    },
+    {
+      "case_id": "GOLD-005",
+      "clause": "The originator shall not exercise control, directly or indirectly, over the SPE and the trustees.",
+      "expected_rule_ids": ["IN-RBI-0002"]
+    },
+    {
+      "case_id": "GOLD-006",
+      "clause": "The originator must disclose to investors all necessary information at the transaction level.",
+      "expected_rule_ids": ["IN-RBI-0005"]
+    }
+  ]
+}

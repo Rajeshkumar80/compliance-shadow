@@ -32,8 +32,8 @@
 | T26: Scan API | DONE | T25 | `pytest tests/test_scan_api.py` (shared with T24); `/repo-scans/{job_id}/analysis` returns code-analyst view |
 | T27: Cross-check (policy vs code) | DONE | T18, T25 | `pytest tests/test_cross_check.py` 3 passed (code_without_policy / covered_by_policy / policy_without_code rows; all require human review) |
 | T28: Frontend screens | DONE | T14, T17, T21, T26 | `npm test` (3 passed) + `npm run build` (exits 0); bright palette, sidebar (Rules/Analyse/Scan/Review), 3-step upload wizard, severity badge with text label, fixed footer disclaimer |
-| T29: Gold evaluation set and metrics | NOT_STARTED | T18, T25 | |
-| T30: End-to-end demo script and docs | NOT_STARTED | T28, T29 | |
+| T29: Gold evaluation set and metrics | DONE | T18, T25 | `python scripts/evaluate_gold.py` -> precision=1.0 recall=1.0 f1=1.0 top1=1.0 (6 cases, 114 rules); `pytest scripts/tests/test_evaluate_gold.py` 1 passed |
+| T30: End-to-end demo script and docs | DONE | T28, T29 | `python scripts/demo.py --scan` runs offline with temp SQLite; persists profile, document findings, approves one finding, runs repo scan; writes `docs/overnight/DEMO_RESULTS.json`; `pytest scripts/tests/test_demo.py` 1 passed |
 
 ---
 
@@ -62,6 +62,8 @@
 - T26: `/repo-scans/{job_id}/analysis` endpoint wired in `backend/app/api/repo_scans.py`; tested by `test_scan_api.py` 2 passed.
 - T27: `cd backend; python -m pytest tests/test_cross_check.py -q -p no:warnings` -> `...` 3 passed (code_without_policy / covered_by_policy / policy_without_code rows; every row requires human review).
 - T28: `cd frontend; npm test 2>&1` -> 3 passed (sidebar nav, 3-step wizard, severity badge shows text + colour); `npm run build 2>&1` -> built in 1.39s (159.71 kB JS, 14.91 kB CSS).
+- T29: `python scripts/evaluate_gold.py` -> `precision=1.0 recall=1.0 f1=1.0 top1=1.0` (6 gold cases, 114 rules); metrics written to `rules/gold/metrics.json`; `pytest scripts/tests/test_evaluate_gold.py` -> 1 passed (baseline >=0.8).
+- T30: `python scripts/demo.py --scan` -> full loop offline (profile, document findings, human approval, repo scan); writes `docs/overnight/DEMO_RESULTS.json`; `pytest scripts/tests/test_demo.py` -> 1 passed.
 - Full backend suite after T17: `python -m pytest tests -q` -> 163 passed, 1 skipped.
 
 ## Test disputes
