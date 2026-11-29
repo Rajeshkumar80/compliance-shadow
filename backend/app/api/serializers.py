@@ -70,6 +70,13 @@ def rule_to_schema(row: Any, evidence: Iterable[Any]) -> RegulatoryRule:
     status = getattr(row, "status", None) or (
         "needs_review" if getattr(row, "needs_review", False) else "active"
     )
+    raw_applies = getattr(row, "applies_to", None) or ["all"]
+    applies_to = [a.value if hasattr(a, "value") else str(a) for a in raw_applies]
+    sector_tags = [str(s) for s in (getattr(row, "sector_tags", None) or ["all"])]
+    ev_list = list(evidence)
+    source_url = getattr(row, "source_url", None) or (
+        getattr(ev_list[0], "source_url", None) if ev_list else None
+    )
     return RegulatoryRule(
         rule_id=rule_id,
         version_label=version_label,
@@ -80,6 +87,12 @@ def rule_to_schema(row: Any, evidence: Iterable[Any]) -> RegulatoryRule:
         authority=getattr(row, "authority", None),
         category=category,
         status=status,
+        applies_to=applies_to,
+        sector_tags=sector_tags,
+        source_url=source_url,
+        source_quote=getattr(row, "source_quote", None),
+        rule_type=getattr(row, "rule_type", None) or "regulation",
+        fetched_at=getattr(row, "fetched_at", None),
         created_at=getattr(row, "created_at", None),
         evidence=[
             RuleEvidence(
@@ -92,7 +105,7 @@ def rule_to_schema(row: Any, evidence: Iterable[Any]) -> RegulatoryRule:
                 source_url=getattr(e, "source_url", None),
                 pinecone_vector_id=e.pinecone_vector_id,
             )
-            for e in evidence
+            for e in ev_list
         ],
     )
 

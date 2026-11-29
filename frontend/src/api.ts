@@ -21,8 +21,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export function listRules(filters?: {
   size_class?: string;
   sector?: string;
+  sort_by?: string;
 }): Promise<Paginated<Rule>> {
-  const params = new URLSearchParams({ limit: '100', jurisdiction: 'IN' });
+  const params = new URLSearchParams({
+    limit: '500',
+    jurisdiction: 'IN',
+    sort_by: filters?.sort_by ?? 'latest',
+  });
   if (filters?.size_class) params.set('size_class', filters.size_class);
   if (filters?.sector) params.set('sector', filters.sector);
   return request<Paginated<Rule>>(`/rules?${params.toString()}`);

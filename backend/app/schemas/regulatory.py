@@ -51,6 +51,12 @@ class RegulatoryRule(BaseModel):
     authority: Optional[str] = None
     category: Optional[str] = None
     status: Optional[str] = None
+    applies_to: list[str] = Field(default_factory=lambda: ["all"])
+    sector_tags: list[str] = Field(default_factory=lambda: ["all"])
+    source_url: Optional[str] = None
+    source_quote: Optional[str] = None
+    rule_type: str = "regulation"
+    fetched_at: Optional[str] = None
     created_at: Optional[datetime] = None
     evidence: list[RuleEvidence] = Field(default_factory=list)
 

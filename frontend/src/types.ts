@@ -10,6 +10,11 @@ export interface Rule {
   source_url?: string;
   source_quote?: string;
   status?: string;
+  applies_to?: string[];
+  sector_tags?: string[];
+  rule_type?: string;
+  effective_date?: string;
+  fetched_at?: string;
 }
 
 export interface Paginated<T> {
