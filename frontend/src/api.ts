@@ -70,6 +70,56 @@ export function analyseDocument(file: File, jurisdiction: string): Promise<Docum
   });
 }
 
+export async function analyseDocumentStream(
+  file: File,
+  jurisdiction: string,
+  onEvent: (evt: { stage: string; status: string; detail?: string; result?: DocumentCheckResult }) => void,
+): Promise<DocumentCheckResult> {
+  const form = new FormData();
+  form.append('file', file);
+  form.append('jurisdiction', jurisdiction);
+  const response = await fetch(`${BASE}/document-checks/stream`, {
+    method: 'POST',
+    body: form,
+  });
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(body || `Request failed (${response.status})`);
+  }
+  if (!response.body) {
+    return (await response.json()) as DocumentCheckResult;
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let finalResult: DocumentCheckResult | null = null;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n\n');
+    buffer = lines.pop() ?? '';
+    for (const chunk of lines) {
+      const line = chunk.trim();
+      if (!line.startsWith('data:')) continue;
+      const parsed = JSON.parse(line.slice(5).trim()) as {
+        stage: string;
+        status: string;
+        detail?: string;
+        result?: DocumentCheckResult;
+      };
+      onEvent(parsed);
+      if (parsed.stage === 'complete' && parsed.result) {
+        finalResult = parsed.result;
+      }
+    }
+  }
+  if (!finalResult) {
+    throw new Error('Stream completed without a result');
+  }
+  return finalResult;
+}
+
 export function startScan(url: string, jurisdiction: string): Promise<{ job_id: string }> {
   return request('/repo-scans', {
     method: 'POST',

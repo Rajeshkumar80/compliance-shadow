@@ -1,10 +1,10 @@
 import type { Severity } from '../types';
 
 const STYLES: Record<Severity, string> = {
-  critical: 'bg-red-100 text-red-800 ring-red-300',
-  high: 'bg-orange-100 text-orange-800 ring-orange-300',
-  medium: 'bg-amber-100 text-amber-800 ring-amber-300',
-  low: 'bg-emerald-100 text-emerald-800 ring-emerald-300',
+  critical: 'bg-sev-critical/20 text-red-200 ring-sev-critical/50',
+  high: 'bg-sev-high/20 text-orange-200 ring-sev-high/50',
+  medium: 'bg-sev-medium/20 text-amber-200 ring-sev-medium/50',
+  low: 'bg-sev-low/20 text-emerald-200 ring-sev-low/50',
 };
 
 const LABELS: Record<Severity, string> = {

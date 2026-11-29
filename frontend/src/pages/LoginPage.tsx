@@ -40,21 +40,21 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
   return (
     <section className="mx-auto max-w-2xl">
       <header className="mb-6">
-        <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+        <span className="inline-block rounded-full border border-primary/40 bg-primary/15 px-3 py-1 text-xs font-semibold text-primary">
           India-only (IN) · Demo session
         </span>
-        <h1 className="mt-2 text-2xl font-bold text-slate-900">Organisation Profile</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="mt-2 text-2xl font-bold text-text">Organisation Profile</h1>
+        <p className="mt-1 text-sm text-muted">
           Enter your organisation details to filter applicable Indian regulatory obligations. No password required for this demo session.
         </p>
       </header>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="space-y-5 rounded-xl border border-border bg-surface p-6"
       >
         <div>
-          <label htmlFor="org-name" className="block text-sm font-semibold text-slate-800">
+          <label htmlFor="org-name" className="block text-sm font-semibold text-text">
             Organisation legal name
           </label>
           <input
@@ -63,20 +63,20 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
             required
             value={profile.legal_name}
             onChange={(e) => setProfile({ ...profile, legal_name: e.target.value })}
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-primary focus:outline-none"
           />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="org-sector" className="block text-sm font-semibold text-slate-800">
+            <label htmlFor="org-sector" className="block text-sm font-semibold text-text">
               Sector
             </label>
             <select
               id="org-sector"
               value={profile.sector}
               onChange={(e) => setProfile({ ...profile, sector: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              className="mt-1.5 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-primary focus:outline-none"
             >
               <option value="fintech">FinTech / Financial Services</option>
               <option value="saas">SaaS / Technology</option>
@@ -87,7 +87,7 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
           </div>
 
           <div>
-            <label htmlFor="org-size" className="block text-sm font-semibold text-slate-800">
+            <label htmlFor="org-size" className="block text-sm font-semibold text-text">
               MSME / Enterprise Size
             </label>
             <select
@@ -99,7 +99,7 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
                   size_class: e.target.value as OrgProfile['size_class'],
                 })
               }
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              className="mt-1.5 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-primary focus:outline-none"
             >
               <option value="micro">Micro</option>
               <option value="small">Small</option>
@@ -111,14 +111,14 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="org-turnover" className="block text-sm font-semibold text-slate-800">
+            <label htmlFor="org-turnover" className="block text-sm font-semibold text-text">
               Annual Turnover Band (INR)
             </label>
             <select
               id="org-turnover"
               value={profile.turnover_band}
               onChange={(e) => setProfile({ ...profile, turnover_band: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              className="mt-1.5 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-primary focus:outline-none"
             >
               <option value="<5Cr">Under ₹5 Cr</option>
               <option value="5-10Cr">₹5 Cr – ₹10 Cr</option>
@@ -129,7 +129,7 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
           </div>
 
           <div>
-            <label htmlFor="org-product" className="block text-sm font-semibold text-slate-800">
+            <label htmlFor="org-product" className="block text-sm font-semibold text-text">
               Primary Product Type
             </label>
             <input
@@ -137,13 +137,13 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
               type="text"
               value={profile.product_type}
               onChange={(e) => setProfile({ ...profile, product_type: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              className="mt-1.5 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-primary focus:outline-none"
             />
           </div>
         </div>
 
-        <fieldset className="space-y-2 rounded-lg border border-slate-200 p-4">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <fieldset className="space-y-2 rounded-lg border border-border bg-bg/50 p-4">
+          <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-muted">
             Applicability Flags
           </legend>
           {(
@@ -154,12 +154,12 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
               ['exports', 'Cross-border exports / trade (DGFT / FEMA)'],
             ] as const
           ).map(([key, label]) => (
-            <label key={key} className="flex items-center gap-2.5 text-sm text-slate-700">
+            <label key={key} className="flex items-center gap-2.5 text-sm text-text">
               <input
                 type="checkbox"
                 checked={profile[key]}
                 onChange={(e) => setProfile({ ...profile, [key]: e.target.checked })}
-                className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+                className="h-4 w-4 rounded border-border bg-bg text-primary accent-primary"
               />
               <span>{label}</span>
             </label>
@@ -169,7 +169,7 @@ export function LoginPage({ initialProfile, onComplete }: LoginPageProps) {
         <button
           type="submit"
           disabled={saving}
-          className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+          className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-bg transition hover:opacity-90 disabled:opacity-60"
         >
           {saving ? 'Starting session…' : 'Continue with Organisation Profile'}
         </button>

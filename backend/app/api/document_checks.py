@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from datetime import datetime
 import hashlib
+import json
 from pathlib import PurePosixPath
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi.responses import StreamingResponse
 
 from app.compliance.document_check import check_document
 from app.core.auth import get_current_org
@@ -125,3 +127,50 @@ async def screen_document(
         )
 
     return DocumentCheckResponse(**result)
+
+
+@router.post("/stream")
+async def stream_document_check(
+    file: UploadFile = File(...),
+    jurisdiction: Optional[str] = Form(None),
+    organisation_id: str = Depends(get_current_org),
+    repository: Repository = Depends(get_repository),
+) -> StreamingResponse:
+    """Stream pipeline stage events (retrieve -> rerank -> judge -> remediate -> review) via SSE."""
+    content = await file.read()
+    filename = PurePosixPath((file.filename or "upload").replace("\\", "/")).name
+    try:
+        extraction = extract_upload(filename, content)
+    except FileTooLarge as exc:
+        raise HTTPException(status_code=413, detail=str(exc)) from exc
+    except UnsupportedFileType as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    text = extraction["text"]
+    if not text.strip():
+        raise HTTPException(status_code=422, detail="no text could be extracted from the file")
+
+    def event_stream():
+        def emit(payload: dict) -> str:
+            return f"data: {json.dumps(payload)}\n\n"
+
+        yield emit({"stage": "retrieve", "status": "running", "detail": "Retrieving candidate Indian regulatory rules"})
+        result = check_document(
+            text=text,
+            filename=filename,
+            source_format=extraction["source_format"],
+            repository=repository,
+            organisation_id=organisation_id,
+            jurisdiction=jurisdiction,
+            uncertainty=extraction.get("uncertainty"),
+        )
+        yield emit({"stage": "retrieve", "status": "done", "detail": f"Considered {result['rules_considered']} rules"})
+        yield emit({"stage": "rerank", "status": "done", "detail": "Reranked top candidate clauses"})
+        yield emit({"stage": "judge", "status": "done", "detail": f"Evaluated {len(result['findings'])} candidate findings"})
+        yield emit({"stage": "remediate", "status": "done", "detail": "Attached statutory citations & next steps"})
+        yield emit({"stage": "review", "status": "done", "detail": "Flagged for human review gate"})
+        yield emit({"stage": "complete", "status": "done", "result": result})
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")

@@ -46,19 +46,22 @@ export function ReviewPage() {
   return (
     <section>
       <header className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Review findings</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          A person must decide every finding. Approving records a review decision; it is
-          not a legal determination.
+        <h1 className="text-2xl font-bold text-text">Review findings</h1>
+        <p className="mt-1 text-sm text-muted">
+          A person must decide every finding. Approving records a review decision; it is not a legal determination.
         </p>
       </header>
 
-      {loading && <p className="text-sm text-slate-500">Loading findings…</p>}
-      {error && <p className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
+      {loading && <p className="text-sm text-muted">Loading findings…</p>}
+      {error && (
+        <p className="mb-4 rounded-lg border border-accent/40 bg-accent/15 p-4 text-sm text-red-200">
+          {error}
+        </p>
+      )}
       {!loading && findings.length === 0 && (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="font-medium text-slate-700">No findings yet</p>
-          <p className="mt-1 text-sm text-slate-500">
+        <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center">
+          <p className="font-medium text-text">No findings yet</p>
+          <p className="mt-1 text-sm text-muted">
             Analyse a document or scan a repository first.
           </p>
         </div>
@@ -66,32 +69,27 @@ export function ReviewPage() {
 
       <div className="space-y-3">
         {findings.map((finding) => (
-          <article
-            key={finding.finding_id}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-          >
+          <article key={finding.finding_id} className="rounded-xl border border-border bg-surface p-5">
             <div className="flex flex-wrap items-center gap-2">
               <SeverityBadge severity={finding.severity} />
-              <span className="font-mono text-xs text-slate-500">
+              <span className="font-mono text-xs text-muted">
                 {finding.check_id ?? finding.rule_id}
               </span>
               {finding.status && (
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                <span className="rounded-full border border-border bg-bg px-2 py-0.5 text-xs font-medium text-muted">
                   {finding.status}
                 </span>
               )}
             </div>
-            <h2 className="mt-2 text-sm font-semibold text-slate-900">
-              {finding.summary ?? 'Finding'}
-            </h2>
+            <h2 className="mt-2 text-sm font-semibold text-text">{finding.summary ?? 'Finding'}</h2>
             {finding.file_path && (
-              <p className="mt-1 font-mono text-xs text-slate-500">{finding.file_path}</p>
+              <p className="mt-1 font-mono text-xs text-muted">{finding.file_path}</p>
             )}
             {finding.recommended_action && (
-              <p className="mt-2 text-sm text-slate-700">{finding.recommended_action}</p>
+              <p className="mt-2 text-sm text-muted">{finding.recommended_action}</p>
             )}
             {finding.evidence?.[0]?.excerpt && (
-              <blockquote className="mt-2 border-l-4 border-slate-200 bg-slate-50 p-2 text-xs text-slate-600">
+              <blockquote className="mt-2 border-l-4 border-border bg-bg p-2 text-xs text-muted">
                 {finding.evidence[0].excerpt}
               </blockquote>
             )}
@@ -104,10 +102,10 @@ export function ReviewPage() {
                   onClick={() => void decide(finding, decision)}
                   className={`rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50 ${
                     decision === 'approve'
-                      ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                      ? 'bg-sev-low text-bg hover:opacity-90'
                       : decision === 'reject'
-                        ? 'bg-red-600 text-white hover:bg-red-700'
-                        : 'border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                        ? 'bg-accent text-text hover:opacity-90'
+                        : 'border border-sev-medium/50 bg-sev-medium/15 text-amber-200 hover:bg-sev-medium/25'
                   }`}
                 >
                   {decision === 'approve' ? 'Approve' : decision === 'reject' ? 'Reject' : 'Amend'}

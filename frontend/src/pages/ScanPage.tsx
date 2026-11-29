@@ -54,16 +54,15 @@ export function ScanPage() {
   return (
     <section>
       <header className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Scan a repository</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Read-only static checks. The scanner never executes repository code and never
-          writes to the repository.
+        <h1 className="text-2xl font-bold text-text">Scan a repository</h1>
+        <p className="mt-1 text-sm text-muted">
+          Read-only static checks. The scanner never executes repository code and never writes to the repository.
         </p>
       </header>
 
-      <form onSubmit={submit} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <label htmlFor="repo-url" className="block text-sm font-semibold text-slate-800">
-          Public GitHub repository URL
+      <form onSubmit={submit} className="rounded-xl border border-border bg-surface p-6">
+        <label htmlFor="repo-url" className="block text-sm font-semibold text-text">
+          Public HTTPS Git repository URL
         </label>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <input
@@ -72,41 +71,45 @@ export function ScanPage() {
             required
             value={url}
             onChange={(event) => setUrl(event.target.value)}
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="flex-1 rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-primary focus:outline-none"
           />
           <button
             type="submit"
             disabled={status === 'starting' || status === 'running' || status === 'pending'}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:bg-slate-300"
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-40"
           >
             {status === 'completed' ? 'Scan again' : 'Start scan'}
           </button>
         </div>
-        {jobId && <p className="mt-2 font-mono text-xs text-slate-500">Job {jobId} · {status}</p>}
+        {jobId && <p className="mt-2 font-mono text-xs text-muted">Job {jobId} · {status}</p>}
       </form>
 
-      {error && <p className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
+      {error && (
+        <p className="mt-4 rounded-lg border border-accent/40 bg-accent/15 p-4 text-sm text-red-200">
+          {error}
+        </p>
+      )}
 
       {status === 'completed' && (
         <div className="mt-6 space-y-4">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-muted">
             {findings.length} observation(s) across {analysis.length} check type(s).
             Findings are automated patterns, not legal conclusions.
           </p>
           {analysis.map((item) => (
-            <article key={item.check_id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <article key={item.check_id} className="rounded-xl border border-border bg-surface p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <SeverityBadge severity={item.severity} />
-                <span className="font-mono text-xs text-slate-500">{item.check_id}</span>
-                <span className="text-xs text-slate-500">{item.category}</span>
+                <span className="font-mono text-xs text-muted">{item.check_id}</span>
+                <span className="text-xs text-muted">{item.category}</span>
               </div>
-              <h2 className="mt-2 font-semibold text-slate-900">{item.title}</h2>
-              <p className="mt-1 text-sm text-slate-700">{item.explanation}</p>
+              <h2 className="mt-2 font-semibold text-text">{item.title}</h2>
+              <p className="mt-1 text-sm text-muted">{item.explanation}</p>
               {item.files.length > 0 && (
-                <p className="mt-2 font-mono text-xs text-slate-500">{item.files.join(', ')}</p>
+                <p className="mt-2 font-mono text-xs text-muted">{item.files.join(', ')}</p>
               )}
               {item.remediation && (
-                <p className="mt-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                <p className="mt-2 rounded-lg border border-border bg-bg p-3 text-sm text-text">
                   Suggested next step: {item.remediation}
                 </p>
               )}
