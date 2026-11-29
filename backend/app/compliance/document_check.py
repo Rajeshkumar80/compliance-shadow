@@ -22,7 +22,7 @@ from typing import Any, Optional
 
 from app.db import local_store
 from app.db.models import RuleEvidence
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 from app.rag.retriever import RagRetriever
 from app.schemas.common import Severity
 

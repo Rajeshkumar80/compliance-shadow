@@ -163,7 +163,7 @@ def test_regulatory_rules_library_lists_all_jurisdictions(client):
 
 def test_report_for_scan(client, monkeypatch):
     from app.repo_scanner.github_client import GitHubClient, seeded_inventory
-    from app.hana.local_repository import LocalRepository
+    from app.repository.local_repository import LocalRepository
     from app.db import local_store
 
     monkeypatch.setattr(

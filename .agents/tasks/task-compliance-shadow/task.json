@@ -1,0 +1,7 @@
+{
+  "task_id": "task-compliance-shadow",
+  "task_description": "Build the full Compliance Shadow platform (React+TS frontend, FastAPI backend with ingestion/extraction/LangGraph agents/repo scanner/RAG, ML workspace, Docker/CI infra) per README/docs, with SAP HANA deferred behind a Repository interface backed by a local SQLite store and all cloud deps (Pinecone, LangSmith, LLM, GitHub) degrading gracefully so it runs locally end-to-end with no paid services.",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005", "FEAT-006"],
+  "blocked_reason": null
+}

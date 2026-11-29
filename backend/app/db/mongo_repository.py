@@ -1,6 +1,6 @@
 """MongoDB implementation of the Repository interface.
 
-Implements all 50+ abstract methods from ``app.hana.repository.Repository``
+Implements all 50+ abstract methods from ``app.repository.repository.Repository``
 using Motor (async MongoDB driver) with Pydantic models for validation.
 
 Usage:
@@ -19,7 +19,7 @@ from pymongo import ASCENDING, DESCENDING
 from pymongo.errors import DuplicateKeyError
 
 from app.db.mongo_models import COLLECTION_MODELS, INDEXES
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 
 
 def _uuid() -> str:
@@ -426,16 +426,39 @@ class MongoRepository(Repository):
 # ==================== Factory for sync compatibility ====================
 
 class SyncMongoRepository:
-    """Synchronous wrapper for MongoRepository (for FastAPI sync routes)."""
+    """Synchronous wrapper for MongoRepository (for FastAPI sync routes).
+
+    Motor binds its client to one event loop. A dedicated background loop
+    keeps every call on the same loop, so this works from sync routes,
+    background jobs and async routes alike (``asyncio.run`` per call does not).
+    """
 
     def __init__(self, mongo_uri: str, database_name: str = "compliance_shadow"):
         self._async_repo = MongoRepository(mongo_uri, database_name)
+        self._loop = None
+        self._thread = None
         self._connected = False
+
+    def _ensure_loop(self) -> None:
+        if self._loop is not None:
+            return
+        import asyncio
+        import threading
+
+        loop = asyncio.new_event_loop()
+        thread = threading.Thread(target=loop.run_forever, daemon=True)
+        thread.start()
+        self._loop, self._thread = loop, thread
+
+    def _run(self, coroutine):
+        import asyncio
+
+        self._ensure_loop()
+        return asyncio.run_coroutine_threadsafe(coroutine, self._loop).result()
 
     def _ensure_connected(self) -> None:
         if not self._connected:
-            import asyncio
-            asyncio.run(self._async_repo.connect())
+            self._run(self._async_repo.connect())
             self._connected = True
 
     def __getattr__(self, name: str):
@@ -443,12 +466,21 @@ class SyncMongoRepository:
         attr = getattr(self._async_repo, name)
         if callable(attr):
             def sync_wrapper(*args, **kwargs):
-                import asyncio
-                return asyncio.run(attr(*args, **kwargs))
+                self._ensure_connected()
+                return self._run(attr(*args, **kwargs))
             return sync_wrapper
         return attr
 
+    def ping(self) -> None:
+        """Connect and ping MongoDB (raises when unreachable)."""
+        self._ensure_connected()
+        self._run(self._async_repo.db.command("ping"))
+
     def close(self) -> None:
-        import asyncio
-        asyncio.run(self._async_repo.close())
-        self._connected = False
+        if self._connected:
+            self._run(self._async_repo.close())
+            self._connected = False
+        if self._loop is not None:
+            self._loop.call_soon_threadsafe(self._loop.stop)
+            self._thread.join(timeout=5)
+            self._loop, self._thread = None, None

@@ -14,7 +14,7 @@ from contextlib import contextmanager
 from typing import Any, Iterator, Optional
 
 from app.config import Settings, get_settings
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 
 logger = logging.getLogger(__name__)
 

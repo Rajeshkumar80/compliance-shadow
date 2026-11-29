@@ -23,7 +23,7 @@ from typing import Any, Callable, Optional
 
 from app.config import Settings, get_settings
 from app.compliance import rules_engine
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 from app.ingestion.document_fetch import fetch_url
 from app.rag.retriever import RagRetriever
 from app.repo_scanner.scanner import run_scan

@@ -49,12 +49,9 @@ class Settings(BaseSettings):
     pinecone_index: str = "policy-clauses"
     pinecone_environment: str = "us-east-1-aws"
     chroma_path: str = "backend/.data/chroma"
+    embed_model: str = "all-MiniLM-L6-v2"
+    embed_device: str = "cpu"
 
-    # --- SAP HANA (deferred) -------------------------------------------------
-    hana_host: Optional[str] = None
-    hana_port: Optional[str] = None
-    hana_user: Optional[str] = None
-    hana_password: Optional[str] = None
 
     # --- LangSmith (LLM tracing) --------------------------------------------
     langsmith_api_key: Optional[str] = None

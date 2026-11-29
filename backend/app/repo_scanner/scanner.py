@@ -19,7 +19,7 @@ from typing import Any, Optional
 
 from app.config import get_settings
 from app.db.local_store import DEFAULT_ORG_ID
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 from app.repo_scanner.detectors import ALL_DETECTORS
 from app.repo_scanner.github_client import GitHubClient
 from app.repo_scanner.url_validator import validate_repo_url

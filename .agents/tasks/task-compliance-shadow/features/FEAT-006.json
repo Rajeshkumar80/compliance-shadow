@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-006",
+  "type": "chore",
+  "description": "ML workspace (datasets + DVC config + runnable training/evaluation stubs + versioned prompt templates) and infra (Docker images for backend and frontend, GitHub Actions CI, root docker-compose running backend + frontend with NO HANA/Pinecone/LLM compose services). ML deps live separately from backend so backend install stays fast. Independent of the backend/frontend application code; may be built in parallel conceptually but executes sequentially after FEAT-005.",
+  "status": "completed",
+  "steps": [
+    "Create ml/datasets/sample_clauses.csv with synthetic annotated clauses following DATASETS.md §5 schema columns (document_id, version_id, page_number, clause_reference, text_span, rule_type, authority, publication_date, effective_date, product_or_activity, conditions, reviewer_id) plus ml/datasets/README.md documenting that values are fictional. Create ml/.dvc/config and ml/.dvcignore (DVC init artifacts) and ml/dvc.yaml with a placeholder pipeline stage. Mark all sample values as fictional, not real customer data.",
+    "Create ml/training/requirements.txt (torch, transformers, scikit-learn, pandas, pyyaml) — separate from backend so backend pip install stays light. Create ml/training/train_clause_extraction.py: import-guard torch/transformers (try/except); load ml/datasets/sample_clauses.csv with pandas; if torch is present run a tiny stub training loop (1-2 epochs on a small model or a logistic baseline) and log loss/precision/recall; if torch is absent run a numpy/sklearn CPU stub that still loads the data and logs precision/recall/loss to stdout. Must be runnable and print metrics with NO GPU and NO cloud keys.",
+    "Create ml/evaluation/evaluate.py and ml/evaluation/langsmith_eval.py: LangSmith evaluation stubs computing precision, recall, and unsupported-claim rate over the sample dataset; runnable WITHOUT a LangSmith key (print metrics to stdout). Keep stubs honest about being placeholders.",
+    "Create ml/prompts/regulation.yaml, ml/prompts/policy.yaml, ml/prompts/remediation.yaml: versioned prompt templates (YAML with a version field and structured prompt sections) for the Regulation, Policy Applicability, and Remediation agents per README §8 (never hard-code prompts in source).",
+    "Create infra/docker/Dockerfile.backend: FROM python:3.11-slim; set workdir /app; copy backend/requirements.txt and pip install; copy backend; EXPOSE 8000; CMD [\"uvicorn\",\"app.main:app\",\"--host\",\"0.0.0.0\",\"--port\",\"8000\"]. Set DATA_BACKEND=local by default in the image env.",
+    "Create infra/docker/Dockerfile.frontend: multi-stage — node:20 build (npm ci && npm run build), then nginx:alpine serving frontend/dist; include infra/docker/nginx.conf with SPA fallback (try_files $uri /index.html).",
+    "Create infra/ci/.github/workflows/ci.yml AND the functional .github/workflows/ci.yml (GitHub Actions requires this path): on push/pull_request; jobs backend (setup-python 3.11, pip install backend/requirements.txt, pytest backend/tests), frontend (setup-node 20, npm ci in frontend, npm run build), docker (build Dockerfile.backend and Dockerfile.frontend). Keep cross-platform.",
+    "Create root docker-compose.yml with services: backend (build infra/docker/Dockerfile.backend, ports 8000:8000, env_file .env.example, environment DATA_BACKEND=local, no HANA/Pinecone/LLM services) and frontend (build infra/docker/Dockerfile.frontend, ports 5173:80 or 8080:80, depends_on backend). Do NOT include HANA, Pinecone, LangSmith, LLM as compose services (they are external/cloud)."
+  ],
+  "acceptance_criteria": [
+    "`cd ml && python training/train_clause_extraction.py` runs and prints loss/precision/recall with NO cloud keys and NO GPU",
+    "`cd ml && python evaluation/evaluate.py` prints precision/recall/unsupported-claim rate",
+    "ml/.dvc/config and ml/dvc.yaml exist (DVC initialized)",
+    "Versioned prompt templates exist in ml/prompts/ (regulation.yaml, policy.yaml, remediation.yaml)",
+    "`docker compose config` (from repo root) parses without error",
+    "Dockerfiles exist at infra/docker/Dockerfile.backend and infra/docker/Dockerfile.frontend; CI workflow exists at .github/workflows/ci.yml"
+  ],
+  "verification": [
+    "cd ml; python training/train_clause_extraction.py",
+    "cd ml; python evaluation/evaluate.py",
+    "docker compose config --quiet (from repo root)",
+    "Confirm .github/workflows/ci.yml and infra/docker/Dockerfile.{backend,frontend} exist"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

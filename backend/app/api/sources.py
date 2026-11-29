@@ -7,8 +7,8 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Query
 from app.api.serializers import source_to_schema
 from app.core.auth import get_current_org
 from app.core.jobs import COMPLETED, FAILED, RUNNING, job_registry
-from app.hana.factory import get_repository
-from app.hana.repository import Repository
+from app.repository.factory import get_repository
+from app.repository.repository import Repository
 from app.ingestion.source_sync import sync_sources
 from app.schemas.sources import SourceDocument, SourceSyncResponse
 from app.schemas.common import PaginatedResponse
@@ -19,7 +19,7 @@ router = APIRouter(prefix="/sources", tags=["sources"])
 def _run_sync(job_id: str, organisation_id: str) -> None:
     """Background job: sync sources with its own DB session."""
     from app.db import local_store
-    from app.hana.local_repository import LocalRepository
+    from app.repository.local_repository import LocalRepository
 
     job_registry.update_job(job_id, RUNNING)
     session = local_store.SessionLocal()

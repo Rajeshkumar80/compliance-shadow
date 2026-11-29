@@ -26,7 +26,7 @@ from app.db.models import (
     RuleEvidence,
     SourceDocument,
 )
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 
 
 def _uuid() -> str:

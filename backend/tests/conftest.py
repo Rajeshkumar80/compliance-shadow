@@ -24,8 +24,8 @@ os.environ["DATABASE_URL"] = f"sqlite:///{_TEST_DB.as_posix()}"
 import app.db.local_store as store_module
 from app.db.local_store import DEFAULT_ORG_ID
 from app.db.models import Base, RegulatoryRule, RuleEvidence
-from app.hana import factory as factory_module
-from app.hana.local_repository import LocalRepository
+from app.repository import factory as factory_module
+from app.repository.local_repository import LocalRepository
 
 
 @pytest.fixture(scope="session", autouse=True)

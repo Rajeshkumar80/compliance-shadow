@@ -9,8 +9,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.api.serializers import organisation_to_schema
 from app.config import Settings, get_settings
 from app.core.auth import create_access_token, get_current_org
-from app.hana.factory import get_repository
-from app.hana.repository import Repository
+from app.repository.factory import get_repository
+from app.repository.repository import Repository
 from app.schemas.organisations import (
     Organisation,
     OrganisationCreate,

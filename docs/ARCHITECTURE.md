@@ -14,9 +14,9 @@ flowchart TB
     PARSE --> MODEL["DL document-understanding model"]
     MODEL --> DELTA["Document version diff + candidate changes"]
     DELTA --> VAL["Schema, evidence and quality validation"]
-    VAL --> DB[("SAP HANA Cloud")]
+    VAL --> DB[("MongoDB")]
     BIZ["Organisation / products / shipments"] --> DB
-    DB --> RET["HANA retrieval layer"]
+    DB --> RET["MongoDB retrieval layer"]
     RET --> RAG["RAG context builder"]
     DB --> RULE["Deterministic applicability rules"]
     RAG --> ORCH["LangGraph orchestration"]
@@ -39,7 +39,7 @@ flowchart TB
 | Extraction service | Extract text, tables, pages and layout | OCR fallback, extraction quality flags |
 | DL service | Extract structured regulatory fields | Versioned model, confidence, evaluation |
 | Change detector | Compare current and prior versions | Clause alignment, diff provenance |
-| HANA repository | Store regulatory and business data | Tenant isolation, access control |
+| MongoDB repository | Store regulatory and business data | Tenant isolation, access control |
 | Retrieval service | Retrieve clauses relevant to a question/check | Source filters, metadata filters |
 | Rules engine | Evaluate explicit applicability conditions | Deterministic tests and rule version |
 | Agent orchestrator | Coordinate bounded analysis tasks | Tool allowlist, schema validation |
@@ -54,7 +54,7 @@ sequenceDiagram
     participant P as Official Portal
     participant I as Ingestion
     participant X as Extraction + DL
-    participant H as SAP HANA Cloud
+    participant H as MongoDB
     participant A as Agent Workflow
     participant R as Rules Engine
     participant U as React UI
@@ -97,9 +97,9 @@ flowchart TD
     HUMAN --> END
 ```
 
-## 6. HANA logical entities
+## 6. MongoDB logical entities
 
-Use relational tables for transactional integrity and relationships. Consider HANA graph or vector capabilities only if available and justified.
+Use relational tables for transactional integrity and relationships. Consider MongoDB graph or vector capabilities only if available and justified.
 
 - `ORGANISATION`
 - `REGULATORY_SOURCE`
@@ -121,7 +121,7 @@ Store a stable identifier for each source and clause. Keep document versions rat
 
 - React/TypeScript is the presentation layer.
 - FastAPI owns application APIs and orchestration entry points.
-- SAP HANA Cloud is the primary data platform.
+- MongoDB is the primary data platform.
 - LangGraph coordinates bounded agent tasks.
 - PyTorch/Hugging Face supports the selected document-understanding task.
 - MLflow/DVC provide experiment and dataset lineage.
@@ -133,11 +133,11 @@ Store a stable identifier for each source and clause. Keep document versions rat
 flowchart LR
     B["Browser"] -->|HTTPS| FE["Frontend hosting"]
     FE -->|HTTPS API| BE["FastAPI container"]
-    BE --> HANA[("SAP HANA Cloud")]
+    BE --> MongoDB[("MongoDB")]
     BE --> LLM["Approved LLM endpoint"]
     BE --> MODEL["DL inference service"]
     JOB["Scheduled ingestion worker"] --> BE
     MLOPS["CI/CD + MLflow + DVC"] --> MODEL
 ```
 
-Deployment topology depends on the available SAP BTP subscription, HANA Cloud tenant, model endpoint and hosting permissions. Confirm these before finalizing infrastructure.
+Deployment topology depends on the available SAP BTP subscription, MongoDB Cloud tenant, model endpoint and hosting permissions. Confirm these before finalizing infrastructure.

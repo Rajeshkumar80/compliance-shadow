@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "FastAPI API layer exposing every endpoint in API_DESIGN.md plus the repo-scanning endpoints, with exact request/response shapes, consistent error handling, pagination, JWT auth + organisation isolation, and an in-memory BackgroundTasks job registry. This is the integration point wiring FEAT-001 (config/auth/repository) + FEAT-002 (ingestion/scanner/compliance) + FEAT-003 (agents) into runnable HTTP endpoints. After this the backend passes the full backend verification block. Depends on FEAT-001, FEAT-002, FEAT-003.",
+  "status": "completed",
+  "steps": [
+    "Create backend/app/api/organisations.py: POST /organisations (validate, create via repository, issue HS256 access token bound to org_id, return OrganisationWithToken), GET /organisations/{organisation_id} (scoped by get_current_org).",
+    "Create backend/app/api/sources.py: POST /sources/sync (dispatch BackgroundTask calling source_sync.sync_sources; create a JobRegistry job; return 202 {job_id}), GET /sources (paginated list of configured sources for the current org).",
+    "Create backend/app/api/regulatory.py: GET /regulatory-documents (paginated), GET /regulatory-documents/{document_id} (detail + versions), GET /regulatory-changes (candidate and reviewed changes).",
+    "Create backend/app/api/impact.py: POST /impact-assessments accepting {organisation_id, regulatory_change_id, record_scope:{shipment_ids[]}} per API_DESIGN.md §3, running compliance.impact_analysis.assess_impact, returning the ImpactAssessment; GET /impact-assessments/{id}.",
+    "Create backend/app/api/findings.py: GET /findings (paginated, optional filters severity/status; returns list per finding shape), GET /findings/{finding_id} (detail + evidence array per API_DESIGN.md §4 shape), POST /findings/{finding_id}/review accepting {decision: approve|reject|amend, reviewer_note} per API_DESIGN.md §5, updating finding status + writing a ReviewDecision audit record via core.audit.",
+    "Create backend/app/api/reports.py: GET /reports/{report_id} returning the assembled report (findings + evidence + audit + model version metadata).",
+    "Create backend/app/api/repo_scans.py: POST /repo-scans accepting {url, jurisdiction, policy_profile}, validating the URL via repo_scanner.url_validator (reject non-github with a 400 ErrorResponse), dispatching a BackgroundTask that runs repo_scanner.scanner + agents.graph (when available) and persists RepositoryScan + RepositoryFinding + FindingEvidence via repository, returning 202 {job_id}; GET /repo-scans/{job_id} returning {job_id, status, repository_url, findings[]} with the finding shape consistent with API_DESIGN.md (finding_id, status, severity, confidence, summary, applicability, evidence[], recommended_action, requires_human_review, file_path, line_range, check_id).",
+    "Create backend/app/api/router.py: aggregate all routers under a single APIRouter with prefix /api/v1; wire get_current_org and get_repository dependencies; ensure every list endpoint accepts limit/offset and returns PaginatedResponse; ensure every error path returns ErrorResponse {error_code, message, request_id, details?} and never leaks secrets/stack traces/raw prompts.",
+    "Wire the /api/v1 router into backend/app/main.py (replace the placeholder from FEAT-001) and confirm /docs documents every endpoint.",
+    "Create backend/tests/test_api.py using the conftest TestClient: POST /organisations then GET it back; GET /sources and /findings return 200 paginated; POST /repo-scans returns 202 with a job_id and GET /repo-scans/{job_id} returns status; POST /findings/{id}/review updates status; a non-github repo URL returns a 400 ErrorResponse with request_id; an error returns a structured ErrorResponse (no stack trace)."
+  ],
+  "acceptance_criteria": [
+    "`cd backend && python -m pytest tests/test_api.py -q` passes",
+    "Starting uvicorn on 8000 with NO cloud keys: GET /api/v1/sources=200, GET /api/v1/findings=200, GET /docs=200 (Swagger lists all endpoints), POST /api/v1/organisations creates an org and GET /api/v1/organisations/{id} returns it, POST /api/v1/repo-scans returns 202 with job_id, GET /api/v1/repo-scans/{job_id} returns status+findings",
+    "Every list endpoint returns {items,total,limit,offset}; every error returns {error_code,message,request_id,details?}",
+    "Non-github repo URLs are rejected before any fetch (SSRF)",
+    "Findings returned match the API_DESIGN.md finding shape exactly"
+  ],
+  "verification": [
+    "cd backend; python -m pytest tests/test_api.py -q",
+    "cd backend; start uvicorn in background (python -m uvicorn app.main:app --port 8000); sleep ~3s; then in order: Invoke-WebRequest http://localhost:8000/docs (200); POST http://localhost:8000/api/v1/organisations (200, returns id+token); GET http://localhost:8000/api/v1/organisations/{id} (200); GET http://localhost:8000/api/v1/sources (200); GET http://localhost:8000/api/v1/findings (200); POST http://localhost:8000/api/v1/repo-scans with {\"url\":\"https://github.com/foo/bar\",\"jurisdiction\":\"IN\",\"policy_profile\":\"default\"} (202, returns job_id); GET http://localhost:8000/api/v1/repo-scans/{job_id} (200); then stop the server",
+    "Confirm none of the above required HANA/Pinecone/LangSmith/LLM/GitHub keys"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

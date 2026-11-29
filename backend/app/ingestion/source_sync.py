@@ -16,7 +16,7 @@ from datetime import datetime
 from typing import Any, Optional
 
 from app.config import Settings, get_settings
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 from app.ingestion.document_fetch import fetch_url
 from app.ingestion.duckduckgo import DuckDuckGoClient
 

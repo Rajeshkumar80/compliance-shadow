@@ -7,8 +7,8 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.core.auth import get_current_org
-from app.hana.factory import get_repository
-from app.hana.repository import Repository
+from app.repository.factory import get_repository
+from app.repository.repository import Repository
 from app.rules.loader import get_applicable_rules
 from app.rules.schema import Rule
 from app.schemas.business_profile import BusinessProfileIn, BusinessProfileOut

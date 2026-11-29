@@ -7,8 +7,8 @@ from app.pinecone.client import (
     get_vector_store,
 )
 from app.pinecone.embeddings import (
+    BgeSmallEmbedder,
     LocalHashEmbedder,
-    SentenceTransformersEmbedder,
     get_embedder,
 )
 
@@ -17,7 +17,7 @@ __all__ = [
     "PineconeVectorStore",
     "VectorStore",
     "get_vector_store",
+    "BgeSmallEmbedder",
     "LocalHashEmbedder",
-    "SentenceTransformersEmbedder",
     "get_embedder",
 ]

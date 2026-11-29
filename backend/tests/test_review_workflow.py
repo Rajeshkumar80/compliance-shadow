@@ -6,7 +6,7 @@ import pytest
 
 import app.db.local_store as store
 from app.db.local_store import DEFAULT_ORG_ID
-from app.hana.local_repository import LocalRepository
+from app.repository.local_repository import LocalRepository
 
 POLICY = (
     "Data Protection Policy. The company does not notify the Data Protection "

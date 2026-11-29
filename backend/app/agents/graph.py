@@ -29,7 +29,7 @@ from app.agents.tools import assert_tool_safety, build_tool_allowlists
 from app.agents.tracing import Tracer
 from app.agents.verifier import verifier_node
 from app.config import Settings, get_settings
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 
 
 def build_agent_graph(

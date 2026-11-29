@@ -8,7 +8,7 @@ recorded.
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 
 
 def record_review_decision(

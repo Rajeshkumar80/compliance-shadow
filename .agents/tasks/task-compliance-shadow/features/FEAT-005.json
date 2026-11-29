@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "React + TypeScript + Vite + Tailwind frontend with a typed services/types layer mirroring the backend Pydantic schemas and all USER_GUIDE.md screens: Compliance Dashboard, Repo Submission + Scan Status, Findings list/detail, Evidence Viewer & Approvals, and Organisation management. Real API calls to /api/v1 with a mock-data fallback when the API is unreachable. Tailwind clean professional UI. Independent of backend code but depends on the API contract from FEAT-004 (uses mock fallback so it builds even if the backend is down).",
+  "status": "completed",
+  "steps": [
+    "Create frontend/package.json with dependencies react, react-dom, react-router-dom, axios and devDeps @types/react, @types/react-dom, @types/node, typescript, vite, @vitejs/plugin-react, tailwindcss, postcss, autoprefixer; scripts dev/build/preview/typecheck. Create frontend/vite.config.ts (react plugin + dev server proxy /api -> http://localhost:8000). Create frontend/tsconfig.json + tsconfig.node.json (strict, jsx react-jsx). Create frontend/tailwind.config.js (content src/**/*, extend theme with a professional palette), frontend/postcss.config.js (tailwind+autoprefixer), frontend/index.html (root div + main.tsx), frontend/src/index.css (@tailwind base/components/utilities), frontend/src/main.tsx (ReactDOM render + BrowserRouter), frontend/src/App.tsx (Routes for every page + Layout).",
+    "Create frontend/src/types/index.ts exporting TypeScript interfaces mirroring backend Pydantic schemas exactly: Organisation, OrganisationCreate, SourceDocument, RegulatoryDocument, RegulatoryDocumentVersion, RegulatoryChange, RegulatoryRule, RuleEvidence, Finding, FindingEvidence (source_url, document_version, page, clause_reference), FindingReviewRequest (decision: 'approve'|'reject'|'amend', reviewer_note), ImpactAssessmentRequest (organisation_id, regulatory_change_id, record_scope:{shipment_ids: string[]}), ImpactAssessment, RepoScanRequest (url, jurisdiction, policy_profile), RepoScanJobResponse (job_id), RepoScanStatus, RepoFinding (extends Finding with file_path, line_range, check_id), Report, Paginated<T> (items, total, limit, offset), ErrorResponse (error_code, message, request_id, details?), Severity, FindingStatus enums.",
+    "Create frontend/src/services/api.ts: an axios instance baseURL '/api/v1' with a response interceptor that maps ErrorResponse (error_code/message/request_id) into a typed Error and surfaces request_id. Create per-resource typed services: organisations.ts (create, get), sources.ts (sync, list), regulatory.ts (listDocuments, getDocument, listChanges), findings.ts (list, get, review), impact.ts (create, get), reports.ts (get), repoScans.ts (createScan, getScan). Each returns typed promises. Create frontend/src/services/mockData.ts with seeded data matching the backend seed so the UI renders when the API is unreachable; each service falls back to mockData on axios failure.",
+    "Create frontend/src/components/: Layout.tsx (sidebar + topbar shell), Sidebar.tsx (nav to Dashboard/Repo/Findings/Approvals/Organisations), SeverityBadge.tsx, StatusBadge.tsx, FindingCard.tsx (compact finding summary), EvidenceViewer.tsx (renders evidence[] with source_url, document_version, page, clause_reference), Pagination.tsx (limit/offset controls), LoadingState.tsx, EmptyState.tsx. Clean Tailwind styling.",
+    "Create frontend/src/pages/: Dashboard.tsx (regulatory changes timeline, business records affected count, repo scan status, findings grouped by severity and confidence, evidence + citations, suggested fixes + approval status, model version metadata), RepoSubmission.tsx (form POST /repo-scans {url,jurisdiction,policy_profile} -> 202 job_id, poll GET /repo-scans/{job_id} for status + findings), Findings.tsx (paginated list with severity/status filters), FindingDetail.tsx (full finding + EvidenceViewer + remediation), EvidenceApprovals.tsx (list findings needing review; approve/reject/amend form POST /findings/{id}/review), Organisations.tsx (create + view organisation). Wire real service calls with mock fallback."
+  ],
+  "acceptance_criteria": [
+    "`cd frontend && npm install` succeeds",
+    "`cd frontend && npm run build` succeeds with NO TypeScript errors",
+    "`cd frontend && npm run dev` starts Vite on port 5173 and the dashboard route renders (curl dev server returns HTML and the bundled JS loads)",
+    "Tailwind classes compile (utility classes present in built CSS)",
+    "All services are typed against src/types and fall back to mock data when the API is unreachable",
+    "Every page from USER_GUIDE.md §4 exists and is routed (Dashboard, RepoSubmission, Findings, FindingDetail, EvidenceApprovals, Organisations)"
+  ],
+  "verification": [
+    "cd frontend; npm install",
+    "cd frontend; npm run build",
+    "cd frontend; start dev server in background (npm run dev); sleep ~5s; Invoke-WebRequest http://localhost:5173/ returns HTML referencing /src/main.tsx and the bundled JS; navigate to the dashboard route and confirm it renders; then stop the dev server"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

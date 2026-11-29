@@ -8,8 +8,8 @@ from app.api.serializers import repo_finding_to_schema
 from app.agents.code_analyst import analyse_scan
 from app.core.auth import get_current_org
 from app.core.jobs import COMPLETED, FAILED, RUNNING, job_registry
-from app.hana.factory import get_repository
-from app.hana.repository import Repository
+from app.repository.factory import get_repository
+from app.repository.repository import Repository
 from app.repo_scanner.url_validator import InvalidRepoUrlError, validate_repo_url
 from app.schemas.common import PaginatedResponse
 from app.schemas.repo_scan import (
@@ -25,7 +25,7 @@ router = APIRouter(prefix="/repo-scans", tags=["repo-scans"])
 def _run_scan_job(job_id: str, organisation_id: str, payload: dict) -> None:
     """Background job: static scan with its own DB session."""
     from app.db import local_store
-    from app.hana.local_repository import LocalRepository
+    from app.repository.local_repository import LocalRepository
     from app.repo_scanner.scanner import run_scan
 
     job_registry.update_job(job_id, RUNNING)

@@ -5,8 +5,9 @@ import os
 import sys
 
 
-def test_settings_load_no_env(monkeypatch):
+def test_settings_load_no_env(monkeypatch, tmp_path):
     """Settings instantiates cleanly with no .env file and no env vars."""
+    monkeypatch.chdir(tmp_path)  # No .env here.
     # Remove any residual module cache so we get a fresh Settings.
     if "app.config" in sys.modules:
         # Clear the lru_cache so get_settings() re-evaluates.
@@ -15,7 +16,6 @@ def test_settings_load_no_env(monkeypatch):
 
     # Ensure none of the cloud keys are present in the environment.
     cloud_keys = [
-        "HANA_HOST", "HANA_PORT", "HANA_USER", "HANA_PASSWORD",
         "PINECONE_API_KEY", "LANGSMITH_API_KEY", "LANGSMITH_PROJECT",
         "LANGSMITH_TRACING_V2", "LLM_API_KEY", "LITELLM_BASE_URL",
         "GITHUB_TOKEN",
@@ -27,7 +27,6 @@ def test_settings_load_no_env(monkeypatch):
     s = Settings()
 
     # Cloud keys default to None.
-    assert s.hana_host is None
     assert s.pinecone_api_key is None
     assert s.langsmith_api_key is None
     assert s.llm_api_key is None

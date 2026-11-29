@@ -14,9 +14,10 @@ from __future__ import annotations
 
 from typing import Any, Optional, Sequence
 
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 from app.pinecone.client import VectorStore, get_vector_store
-from app.pinecone.embeddings import Embedder, LocalHashEmbedder
+from app.pinecone.embeddings import Embedder, get_embedder
+from app.rag.reranker import Reranker, get_reranker
 
 # Deterministic fallback clauses (mirror the DB seed in app.db.local_store).
 SEEDED_CLAUSES: list[dict[str, Any]] = [
@@ -73,10 +74,12 @@ class RagRetriever:
         repository: Optional[Repository] = None,
         embedder: Optional[Embedder] = None,
         vector_store: Optional[VectorStore] = None,
+        reranker: Optional[Reranker] = None,
     ) -> None:
         self._repository = repository
-        self._embedder: Embedder = embedder or LocalHashEmbedder()
+        self._embedder: Embedder = embedder or get_embedder()
         self._store: VectorStore = vector_store or get_vector_store()
+        self._reranker: Reranker = reranker or get_reranker()
 
     # ------------------------------------------------------------------
     # Indexing
@@ -128,7 +131,9 @@ class RagRetriever:
     ) -> list[dict[str, Any]]:
         """Return top-k clauses (``rule_id`` + ``rule_version`` + excerpt)."""
         vector = self._embedder.embed(query)
-        matches = self._query_store(vector, top_k)
+        # Retrieve top-20 for reranking
+        fetch_k = max(top_k, 20)
+        matches = self._query_store(vector, fetch_k)
         if not matches:
             return SEEDED_CLAUSES[:top_k]
 
@@ -146,7 +151,9 @@ class RagRetriever:
                     "seeded": False,
                 }
             )
-        return results
+        # Rerank to top-k
+        results = self._reranker.rerank(query, results, top_k)
+        return results[:top_k]
 
     def _query_store(
         self, vector: Sequence[float], k: int

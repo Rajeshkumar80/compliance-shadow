@@ -11,8 +11,8 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from app.compliance.document_check import check_document
 from app.core.auth import get_current_org
-from app.hana.factory import get_repository
-from app.hana.repository import Repository
+from app.repository.factory import get_repository
+from app.repository.repository import Repository
 from app.ingestion.upload_extract import (
     FileTooLarge,
     UnsupportedFileType,

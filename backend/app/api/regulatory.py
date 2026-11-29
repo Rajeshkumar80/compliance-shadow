@@ -8,8 +8,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.api.serializers import change_to_schema, document_to_schema, rule_to_schema
 from app.core.auth import get_current_org
-from app.hana.factory import get_repository
-from app.hana.repository import Repository
+from app.repository.factory import get_repository
+from app.repository.repository import Repository
 from app.schemas.common import PaginatedResponse
 from app.schemas.regulatory import (
     RegulatoryChange,

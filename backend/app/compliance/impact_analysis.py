@@ -22,7 +22,7 @@ from datetime import date
 from typing import Any, Optional
 
 from app.compliance.rules_engine import matched_rules
-from app.hana.repository import Repository
+from app.repository.repository import Repository
 from app.schemas.findings import (
     Finding,
     FindingApplicability,
