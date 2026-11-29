@@ -23,7 +23,7 @@
 | T17: Document upload and analysis endpoint | DONE | T08, T16 | `pytest tests/test_document_analysis_api.py` 5 passed (TXT/PDF/DOCX upload -> persisted findings) |
 | T18: Clause analyst agent (LangGraph) | DONE | T06, T07, T16, T17 | `pytest tests/test_clause_analyst.py` 4 passed; unrelated cafeteria clause not flagged after precision threshold |
 | T19: Deterministic threshold checker | DONE | T04 | `pytest tests/test_threshold_checker.py` 21 passed (all operators, boundaries, missing/non-numeric fields) |
-| T20: Remediation generator | NOT_STARTED | T18 | |
+| T20: Remediation generator | DONE | T18 | `pytest tests/test_remediation.py` 4 passed (gateway cannot bypass human approval; no patch/PR side effects) |
 | T21: Review workflow | NOT_STARTED | T17 | |
 | T22: Code rule set | NOT_STARTED | T01 | |
 | T23: Repo clone and scan | NOT_STARTED | T22 | |
@@ -53,6 +53,7 @@
 - T17: `python -m pytest tests/test_document_analysis_api.py -q` -> `.....` 5 passed.
 - T18: `cd backend; python -m pytest tests/test_clause_analyst.py -q -p no:warnings` -> `....` 4 passed (unrelated clause not flagged; evidence + human review on every finding).
 - T19: `cd backend; python -m pytest tests/test_threshold_checker.py -q -p no:warnings` -> `.....................` 21 passed (>=, <=, >, <, ==, != boundaries; missing/non-numeric fields fail closed).
+- T20: `cd backend; python -m pytest tests/test_remediation.py -q -p no:warnings` -> `....` 4 passed (LLM output forced back to `requires_human_approval=True`; no commit/PR/patch action).
 - Full backend suite after T17: `python -m pytest tests -q` -> 163 passed, 1 skipped.
 
 ## Test disputes
