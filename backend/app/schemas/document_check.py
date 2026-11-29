@@ -35,6 +35,8 @@ class DocumentCheckResponse(BaseModel):
     uncertainty: Optional[str] = None
     requires_human_review: bool = True
     disclaimer: str
+    analysis_mode: str = "deterministic"
+    fallback_banner: Optional[str] = "Offline: deterministic fallback"
 
 
 __all__ = ["DocumentCheckFinding", "DocumentCheckResponse"]

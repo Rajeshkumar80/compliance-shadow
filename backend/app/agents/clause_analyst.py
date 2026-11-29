@@ -33,6 +33,8 @@ class ClauseState(TypedDict, total=False):
     rules: list[dict[str, Any]]
     clauses: list[str]
     findings: list[dict[str, Any]]
+    retrieval_attempts: int
+    overlap_threshold: float
 
 
 def _stem(word: str) -> str:
@@ -76,6 +78,7 @@ def _match_node(state: ClauseState) -> dict[str, Any]:
     common = {token for token, count in counts.items() if count >= max(2, len(rules) // 2)}
     findings: list[dict[str, Any]] = []
 
+    overlap_threshold = state.get("overlap_threshold", 0.35)
     for clause in state.get("clauses", []):
         clause_tokens = _tokens(clause)
         if len(clause_tokens) < 3:
@@ -85,11 +88,11 @@ def _match_node(state: ClauseState) -> dict[str, Any]:
             shared = clause_tokens & tokens
             distinctive = shared - common
             # Two shared obligation terms including one discriminating term,
-            # and at least 35% of the rule's terms, keeps precision usable.
+            # and at least overlap_threshold of the rule's terms, keeps precision usable.
             if len(shared) < 2 or not distinctive:
                 continue
             overlap = len(shared) / max(1, len(tokens))
-            if overlap < 0.35:
+            if overlap < overlap_threshold:
                 continue
             confidence = round(min(0.9, 0.3 + overlap), 2)
             findings.append(
@@ -99,7 +102,7 @@ def _match_node(state: ClauseState) -> dict[str, Any]:
                     "rule_title": rule.get("title"),
                     "rule_version": f"v{rule.get('version', 1)}",
                     "clause_text": clause[:500],
-                    "rule_quote": (rule.get("source_quote") or obligation)[:300],
+                    "rule_quote": (rule.get("source_quote") or rule.get("obligation") or "")[:300],
                     "source_url": rule.get("source_url"),
                     "shared_terms": sorted(shared)[:8],
                     "confidence": confidence,
@@ -123,6 +126,33 @@ def _match_node(state: ClauseState) -> dict[str, Any]:
     return {"findings": findings}
 
 
+def _confidence_check_node(state: ClauseState) -> dict[str, Any]:
+    """Check if findings meet confidence threshold or need re-retrieval."""
+    return {}
+
+
+def _should_re_retrieve(state: ClauseState) -> str:
+    """Route to re_retrieve up to 2 times when confidence < 0.5."""
+    if not state.get("clauses"):
+        return "assemble"
+    if state.get("retrieval_attempts", 0) >= 2:
+        return "assemble"
+    findings = state.get("findings", [])
+    if not findings or max(item["confidence"] for item in findings) < 0.5:
+        return "re_retrieve"
+    return "assemble"
+
+
+def _re_retrieve_node(state: ClauseState) -> dict[str, Any]:
+    """Lower overlap threshold and increment retrieval attempt counter."""
+    attempts = state.get("retrieval_attempts", 0) + 1
+    next_threshold = 0.20 if attempts == 1 else 0.15
+    return {
+        "retrieval_attempts": attempts,
+        "overlap_threshold": next_threshold,
+    }
+
+
 def _assemble_node(state: ClauseState) -> dict[str, Any]:
     findings = sorted(
         state.get("findings", []),
@@ -135,10 +165,18 @@ def build_clause_graph():
     graph = StateGraph(ClauseState)
     graph.add_node("split_clauses", _split_node)
     graph.add_node("match_rules", _match_node)
+    graph.add_node("confidence_check", _confidence_check_node)
+    graph.add_node("re_retrieve", _re_retrieve_node)
     graph.add_node("assemble", _assemble_node)
     graph.add_edge(START, "split_clauses")
     graph.add_edge("split_clauses", "match_rules")
-    graph.add_edge("match_rules", "assemble")
+    graph.add_edge("match_rules", "confidence_check")
+    graph.add_conditional_edges(
+        "confidence_check",
+        _should_re_retrieve,
+        {"re_retrieve": "re_retrieve", "assemble": "assemble"},
+    )
+    graph.add_edge("re_retrieve", "match_rules")
     graph.add_edge("assemble", END)
     return graph.compile()
 
@@ -151,7 +189,14 @@ def analyse_clauses(text: str, rules: list[Any]) -> list[dict[str, Any]]:
     global _GRAPH
     if _GRAPH is None:
         _GRAPH = build_clause_graph()
-    result = _GRAPH.invoke({"text": text, "rules": [_as_dict(rule) for rule in rules]})
+    result = _GRAPH.invoke(
+        {
+            "text": text,
+            "rules": [_as_dict(rule) for rule in rules],
+            "retrieval_attempts": 0,
+            "overlap_threshold": 0.35,
+        }
+    )
     return result.get("findings", [])
 
 

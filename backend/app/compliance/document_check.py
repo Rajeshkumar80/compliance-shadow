@@ -556,6 +556,8 @@ def check_document(
         "uncertainty": uncertainty,
         "requires_human_review": True,
         "disclaimer": DISCLAIMER,
+        "analysis_mode": "deterministic",
+        "fallback_banner": "Offline: deterministic fallback",
     }
 
 
