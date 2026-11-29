@@ -156,3 +156,15 @@ backend\tests\test_store.py ......................                       [100%]
 27 passed, 1 skipped
 ```
 *(Live test `test_live_mongo_round_trip` SKIPPED: `MONGO_URI is unset`.)*
+
+---
+
+## Gate L2: Indian Regulatory Limits Extraction
+
+- **Status:** PARTIAL (39 valid limits extracted; target 500 — real shortfall documented in `rules/limits/SHORTFALL.md`, zero padding)
+- **Quote verification (`test_limits_quote_verification.py`):** `1 passed` (100% of stored limits verified verbatim against `rules/sources_cache/*.txt`)
+- **Batch 1 (`CERT-In`, `RBI`):** `37` valid limits (`spot-check 20/20 confirmed`)
+- **Batch 2 (`ESIC`, `DGFT`):** `2` valid limits (`spot-check 2/2 confirmed`)
+- **Combined spot-check:** `22/22 confirmed` (100%)
+- **MongoDB storage:** `mongomock (MONGO_URI unset; dev-only)` — `39` upserted into `regulatory_limits`; `rules/limits/batch_1.json` and `rules/limits/batch_2.json` written.
+- **Reports:** `rules/limits/REPORT.md` and `rules/limits/SHORTFALL.md` updated.

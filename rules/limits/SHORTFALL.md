@@ -1,7 +1,7 @@
 # Regulatory Limits Shortfall Analysis
 
-Total valid limits: 37 (target: 500)
-Shortfall: 463
+Total valid limits: 39 (target: 500)
+Shortfall: 461
 
 ## Root Cause
 - 39 of 56 official URLs in `rules/sources.yaml` failed to fetch (CBIC SSL certificate error, IndiaCode/MCA/MeitY/Labour/NPCI HTTP 403, SEBI/FSSAI/GST/TRAI HTTP 404, PFRDA/IRDAI disallowed by `robots.txt`).

@@ -1,24 +1,26 @@
 # Indian Regulatory Limits Extraction Report
 
-- **Total valid limits:** 37
-- **needs_review:** 37 (100.0%)
-- **Spot-check:** spot-check 20/20 confirmed
+- **Total valid limits:** 39
+- **needs_review:** 39 (100.0%)
+- **Spot-check:** spot-check 2/2 confirmed
 
 ## Per Authority
 - CERT-In: 4
+- DGFT: 1
+- ESIC: 1
 - RBI: 33
 
 ## Per Metric
-- deadline_days: 11
+- deadline_days: 12
 - deadline_hours: 3
-- filing_days: 2
+- filing_days: 3
 - rate_percent: 8
 - retention_days: 3
 - threshold_count: 8
 - threshold_inr: 2
 
 ## Per applies_to
-- all: 37
+- all: 39
 
 ## Failed Sources (41)
 - [CBIC] https://www.cbic.gov.in/resources//htdocs-cbec/gst/CGST-Act-updated-30092023.pdf -> Request error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)
