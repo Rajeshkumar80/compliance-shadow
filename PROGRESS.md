@@ -24,7 +24,7 @@
 | T18: Clause analyst agent (LangGraph) | DONE | T06, T07, T16, T17 | `pytest tests/test_clause_analyst.py` 4 passed; unrelated cafeteria clause not flagged after precision threshold |
 | T19: Deterministic threshold checker | DONE | T04 | `pytest tests/test_threshold_checker.py` 21 passed (all operators, boundaries, missing/non-numeric fields) |
 | T20: Remediation generator | DONE | T18 | `pytest tests/test_remediation.py` 4 passed (gateway cannot bypass human approval; no patch/PR side effects) |
-| T21: Review workflow | NOT_STARTED | T17 | |
+| T21: Review workflow | DONE | T17 | `pytest tests/test_review_workflow.py` 5 passed (approve/reject/amend status + ReviewDecision audit, 404/422 paths) |
 | T22: Code rule set | NOT_STARTED | T01 | |
 | T23: Repo clone and scan | NOT_STARTED | T22 | |
 | T24: Scanner runner | NOT_STARTED | T22, T23 | |
@@ -54,6 +54,7 @@
 - T18: `cd backend; python -m pytest tests/test_clause_analyst.py -q -p no:warnings` -> `....` 4 passed (unrelated clause not flagged; evidence + human review on every finding).
 - T19: `cd backend; python -m pytest tests/test_threshold_checker.py -q -p no:warnings` -> `.....................` 21 passed (>=, <=, >, <, ==, != boundaries; missing/non-numeric fields fail closed).
 - T20: `cd backend; python -m pytest tests/test_remediation.py -q -p no:warnings` -> `....` 4 passed (LLM output forced back to `requires_human_approval=True`; no commit/PR/patch action).
+- T21: `cd backend; python -m pytest tests/test_review_workflow.py -q -p no:warnings` -> `.....` 5 passed (approve/reject/amend persist status and a ReviewDecision audit row; unknown finding 404; invalid decision 422).
 - Full backend suite after T17: `python -m pytest tests -q` -> 163 passed, 1 skipped.
 
 ## Test disputes
