@@ -21,7 +21,7 @@
 | T15: Business profile model | DONE | T04 | `pytest tests/test_business_profile.py` 5 passed | 
 | T16: Applicability filter | DONE | T13, T15 | Same suite: `/api/v1/business-profile/applicable-rules` filters by size/sector/flags over 114 loaded rules |
 | T17: Document upload and analysis endpoint | DONE | T08, T16 | `pytest tests/test_document_analysis_api.py` 5 passed (TXT/PDF/DOCX upload -> persisted findings) |
-| T18: Clause analyst agent (LangGraph) | NOT_STARTED | T06, T07, T16, T17 | |
+| T18: Clause analyst agent (LangGraph) | DONE | T06, T07, T16, T17 | `pytest tests/test_clause_analyst.py` 4 passed; unrelated cafeteria clause not flagged after precision threshold |
 | T19: Deterministic threshold checker | NOT_STARTED | T04 | |
 | T20: Remediation generator | NOT_STARTED | T18 | |
 | T21: Review workflow | NOT_STARTED | T17 | |
@@ -51,6 +51,7 @@
 - T12: `python scripts/check_rule_counts.py` -> `Total valid rules: 114`, exit 1; `SHORTFALL.md` records 186 short and why (LLM down, 34/45 official sources failed to fetch, DGFT JS shell).
 - T15/T16: `cd backend; python -m pytest tests/test_business_profile.py -q` -> `.....` 5 passed.
 - T17: `python -m pytest tests/test_document_analysis_api.py -q` -> `.....` 5 passed.
+- T18: `cd backend; python -m pytest tests/test_clause_analyst.py -q -p no:warnings` -> `....` 4 passed (unrelated clause not flagged; evidence + human review on every finding).
 - Full backend suite after T17: `python -m pytest tests -q` -> 163 passed, 1 skipped.
 
 ## Test disputes
