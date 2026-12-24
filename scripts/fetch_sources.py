@@ -98,9 +98,34 @@ def _fetch_one(client: httpx.Client, url: str, authority: str) -> tuple[bool, st
                     return False, "PDF extraction yielded no text", content_type
                 return True, text, "pdf"
             else:
-                # HTML or plain text
+                # HTML or plain text (also resolve embedded PDF iframe wrappers e.g. SEBI)
                 text = resp.text
                 if "html" in content_type or "<html" in text[:500].lower():
+                    import re
+                    from urllib.parse import parse_qs, urljoin, urlparse
+
+                    iframes = re.findall(r"<iframe[^>]+src=[\"']([^\"']+)[\"']", text, re.I)
+                    pdf_target = None
+                    for src in iframes:
+                        full_src = urljoin(url, src)
+                        qs = parse_qs(urlparse(full_src).query)
+                        if "file" in qs and qs["file"]:
+                            cand = urljoin(url, qs["file"][0])
+                            if cand.lower().endswith(".pdf"):
+                                pdf_target = cand
+                                break
+                        elif full_src.lower().endswith(".pdf"):
+                            pdf_target = full_src
+                            break
+                    if pdf_target:
+                        try:
+                            pdf_resp = client.get(pdf_target, follow_redirects=True)
+                            if pdf_resp.status_code == 200 and pdf_resp.content.lstrip()[:4] == b"%PDF":
+                                pdf_text = _extract_text_from_pdf(pdf_resp.content)
+                                if pdf_text.strip():
+                                    return True, pdf_text, "pdf (iframe)"
+                        except Exception:  # noqa: BLE001
+                            pass
                     try:
                         from bs4 import BeautifulSoup
 

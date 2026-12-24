@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11244&Mode=0
-FETCHED_AT: 2026-12-23T16:31:01.877053+00:00
+FETCHED_AT: 2026-12-24T16:51:48.567395+00:00
 AUTHORITY: RBI
 ---
 Notifications | Official Website of Reserve Bank of India
@@ -102,8 +102,9 @@ FAQs of RBI Reporting Portals
 Home
 Notifications
 Notifications
+Withdrawn with effect from November 16, 2021, February 18, 2022, May 02, 2022, May 13, 2022,  May 21, 2024, July 12, 2024 & October 01, 2024
 (
-202 kb
+799 kb
 )
 Storage of Payment System Data
 RBI/2017-18/153
@@ -635,7 +636,7 @@ December
 Top
 Back to previous page
 More
-Links
+Links :
 Bank Holidays
 Banking Glossary
 Citizen's Charter
@@ -655,7 +656,7 @@ RBI
 RBI Clarifications
 RBI Kehta Hai
 RBI’s Vision and Values
-(652 kb)
+(652 KB)
 Right to Information Act
 Tenders
 Follow
@@ -671,7 +672,7 @@ Sitemap
 |
 Disclaimer and Website Policies
 Website owned and managed by Reserve Bank of India. Contact us on helpdoc[at]rbi[dot]org[dot]in
-Website last updated date: Dec 23, 2026
+Website last updated date: Dec 24, 2026
 Web Information Manager
 Accessibility Statement
 (133 KB)

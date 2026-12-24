@@ -1,24 +1,26 @@
 {
-  "total_valid": 200,
+  "total_valid": 450,
   "chunks_processed": 0,
-  "extracted_raw": 200,
-  "schema_valid": 200,
+  "extracted_raw": 450,
+  "schema_valid": 450,
   "schema_retried": 0,
   "json_parse_failures": 0,
   "schema_failures": 0,
   "quote_check_failures": 0,
   "quote_check_pass_rate": "100.0%",
-  "duplicates_removed": 0,
+  "duplicates_removed": 3,
   "extraction_mode": "deterministic",
   "per_authority": {
     "CERT-In": 4,
     "MeitY": 28,
-    "RBI": 168
+    "RBI": 168,
+    "SEBI": 250
   },
   "per_category": {
     "data_protection": 7,
     "cyber": 25,
-    "financial": 168
+    "financial": 168,
+    "corporate": 250
   },
-  "needs_review_count": 200
+  "needs_review_count": 450
 }
