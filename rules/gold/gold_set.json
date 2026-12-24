@@ -15,22 +15,22 @@
     {
       "case_id": "GOLD-003",
       "clause": "In case of any incident, the above-referred entities must furnish the details as called for by CERT-In.",
-      "expected_rule_ids": ["IN-CERTIN-0003"]
+      "expected_rule_ids": ["IN-CERTIN-0004"]
     },
     {
       "case_id": "GOLD-004",
       "clause": "Lenders, including overseas branches of Indian banks, shall not undertake the securitisation activities described below.",
-      "expected_rule_ids": ["IN-RBI-0001"]
+      "expected_rule_ids": ["IN-RBI-0002"]
     },
     {
       "case_id": "GOLD-005",
       "clause": "The originator shall not exercise control, directly or indirectly, over the SPE and the trustees.",
-      "expected_rule_ids": ["IN-RBI-0002"]
+      "expected_rule_ids": ["IN-RBI-0004"]
     },
     {
       "case_id": "GOLD-006",
       "clause": "The originator must disclose to investors all necessary information at the transaction level.",
-      "expected_rule_ids": ["IN-RBI-0005"]
+      "expected_rule_ids": ["IN-RBI-0007"]
     }
   ]
 }

@@ -8,6 +8,7 @@ from app.api import (
     document_checks,
     findings,
     impact,
+    ml,
     organisations,
     regulatory,
     repo_scans,
@@ -25,6 +26,7 @@ api_router.include_router(rules.router)
 api_router.include_router(business_profile.router)
 api_router.include_router(document_checks.router)
 api_router.include_router(impact.router)
+api_router.include_router(ml.router)
 api_router.include_router(findings.router)
 api_router.include_router(repo_scans.router)
 api_router.include_router(reports.router)
