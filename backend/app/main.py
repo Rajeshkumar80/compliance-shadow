@@ -6,7 +6,12 @@ from typing import Any, AsyncGenerator
 from fastapi import FastAPI
 
 from app.config import get_settings
-from app.core.errors import RequestIdMiddleware, add_cors_middleware, add_exception_handlers
+from app.core.errors import (
+    RequestIdMiddleware,
+    SecurityHeadersMiddleware,
+    add_cors_middleware,
+    add_exception_handlers,
+)
 from app.db.local_store import init_db
 
 
@@ -28,6 +33,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(RequestIdMiddleware)
     add_cors_middleware(app, settings.allowed_origins_list)
     add_exception_handlers(app)

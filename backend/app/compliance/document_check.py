@@ -20,6 +20,7 @@ import re
 import uuid
 from typing import Any, Optional
 
+from app.agents.prompt_guard import sanitize_untrusted_text
 from app.db import local_store
 from app.db.models import RuleEvidence
 from app.repository.repository import Repository
@@ -314,6 +315,13 @@ def check_document(
     uncertainty: Optional[str] = None,
 ) -> dict[str, Any]:
     """Screen ``text`` and return findings as plain dicts for the API schema."""
+    text, injection_hits = sanitize_untrusted_text(text)
+    if injection_hits:
+        notice = (
+            f"Untrusted-input guard neutralized prompt-injection pattern(s): "
+            f"{', '.join(injection_hits)}. Requires human review."
+        )
+        uncertainty = f"{uncertainty}; {notice}" if uncertainty else notice
     rules = _latest_rules(repository, organisation_id, jurisdiction)
     rag_rule_ids = _related_by_rag(text, repository, organisation_id)
     evidence_map = _get_evidence_map(organisation_id)

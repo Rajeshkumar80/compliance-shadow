@@ -12,11 +12,12 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
 
 from app.compliance.document_check import check_document
-from app.core.auth import get_current_org
+from app.core.auth import AuthUser, get_current_org, require_role
 from app.repository.factory import get_repository
 from app.repository.repository import Repository
 from app.ingestion.upload_extract import (
     FileTooLarge,
+    UnsafeUploadContent,
     UnsupportedFileType,
     extract_upload,
 )
@@ -29,9 +30,10 @@ router = APIRouter(prefix="/document-checks", tags=["document-checks"])
 async def screen_document(
     file: UploadFile = File(...),
     jurisdiction: Optional[str] = Form(None),
-    organisation_id: str = Depends(get_current_org),
+    user: AuthUser = Depends(require_role("analyst", "reviewer", "admin")),
     repository: Repository = Depends(get_repository),
 ) -> DocumentCheckResponse:
+    organisation_id = user.org_id
     """Extract text from an upload and screen it against the rule library.
 
     Supported: PDF, DOCX, TXT, MD, CSV. Every finding requires human review.
@@ -44,7 +46,7 @@ async def screen_document(
         extraction = extract_upload(filename, content)
     except FileTooLarge as exc:
         raise HTTPException(status_code=413, detail=str(exc)) from exc
-    except UnsupportedFileType as exc:
+    except (UnsupportedFileType, UnsafeUploadContent) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -86,6 +88,21 @@ async def screen_document(
             "version_label": "v1",
             "retrieval_timestamp": datetime.utcnow(),
             "extraction_status": "complete",
+        },
+    )
+
+    repository.create_langsmith_run(
+        organisation_id,
+        {
+            "prompt_version": "doc-screen-v1",
+            "model_id": result.get("analysis_mode", "deterministic"),
+            "evaluation_scores": {
+                "filename": filename,
+                "rules_considered": result.get("rules_considered", 0),
+                "findings_count": len(result.get("findings", [])),
+                "security_scan": extraction.get("security_scan"),
+                "untrusted_guard_notice": result.get("uncertainty"),
+            },
         },
     )
 
@@ -133,17 +150,18 @@ async def screen_document(
 async def stream_document_check(
     file: UploadFile = File(...),
     jurisdiction: Optional[str] = Form(None),
-    organisation_id: str = Depends(get_current_org),
+    user: AuthUser = Depends(require_role("analyst", "reviewer", "admin")),
     repository: Repository = Depends(get_repository),
 ) -> StreamingResponse:
     """Stream pipeline stage events (retrieve -> rerank -> judge -> remediate -> review) via SSE."""
+    organisation_id = user.org_id
     content = await file.read()
     filename = PurePosixPath((file.filename or "upload").replace("\\", "/")).name
     try:
         extraction = extract_upload(filename, content)
     except FileTooLarge as exc:
         raise HTTPException(status_code=413, detail=str(exc)) from exc
-    except UnsupportedFileType as exc:
+    except (UnsupportedFileType, UnsafeUploadContent) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

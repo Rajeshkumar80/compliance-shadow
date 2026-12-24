@@ -6,7 +6,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 
 from app.api.serializers import repo_finding_to_schema
 from app.agents.code_analyst import analyse_scan
-from app.core.auth import get_current_org
+from app.core.auth import AuthUser, get_current_org, require_role
 from app.core.jobs import COMPLETED, FAILED, RUNNING, job_registry
 from app.repository.factory import get_repository
 from app.repository.repository import Repository
@@ -60,8 +60,9 @@ def _run_scan_job(job_id: str, organisation_id: str, payload: dict) -> None:
 def start_repo_scan(
     payload: RepoScanRequest,
     background_tasks: BackgroundTasks,
-    organisation_id: str = Depends(get_current_org),
+    user: AuthUser = Depends(require_role("analyst", "reviewer", "admin")),
 ) -> RepoScanJobResponse:
+    organisation_id = user.org_id
     """Validate the URL (SSRF allowlist) and queue a static scan."""
     try:
         validate_repo_url(payload.url)

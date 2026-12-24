@@ -34,9 +34,15 @@ class Settings(BaseSettings):
     mongo_db: str = "compliance_shadow"
     sqlite_path: str = "backend/.data/compliance.db"
 
-    # --- Auth ---------------------------------------------------------------
+    # --- Auth & Security ----------------------------------------------------
     auth_require_token: bool = False
     secret_key: str = "dev-default-secret-change-me-in-production"
+    auth_issuer: Optional[str] = None
+    auth_audience: Optional[str] = None
+    enforce_https: bool = False
+    upload_retention_days: int = 30
+    audit_retention_days: int = 365
+    backup_dir: str = "backend/.data/backups"
     debug: bool = False
     allowed_origins: str = "http://localhost:5173"
 

@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.api.serializers import repo_finding_to_schema
 from app.core.audit import record_review_decision
-from app.core.auth import get_current_org
+from app.core.auth import AuthUser, get_current_org, require_role
 from app.repository.factory import get_repository
 from app.repository.repository import Repository
 from app.schemas.common import FindingStatus, PaginatedResponse, Severity
@@ -77,9 +77,10 @@ def get_finding(
 def review_finding(
     finding_id: str,
     payload: FindingReviewRequest,
-    organisation_id: str = Depends(get_current_org),
+    user: AuthUser = Depends(require_role("reviewer", "admin")),
     repository: Repository = Depends(get_repository),
 ) -> FindingReviewResponse:
+    organisation_id = user.org_id
     row = repository.get_repository_finding(finding_id)
     if row is None or row.organisation_id != organisation_id:
         raise HTTPException(status_code=404, detail="finding not found")
@@ -94,6 +95,7 @@ def review_finding(
         finding_id=finding_id,
         decision=payload.decision,
         reviewer_note=payload.reviewer_note,
+        reviewer_id=user.subject,
     )
     return FindingReviewResponse(
         finding_id=finding_id,
