@@ -94,4 +94,148 @@ export interface ScanAnalysis {
   requires_human_review: boolean;
 }
 
-export type View = 'login' | 'rules' | 'analyse' | 'scan' | 'review';
+export type View =
+  | 'login'
+  | 'rules'
+  | 'analyse'
+  | 'sources'
+  | 'ml'
+  | 'scan'
+  | 'review'
+  | 'security';
+
+export interface SourceAuthorityConfig {
+  authority: string;
+  base_url?: string;
+  urls: string[];
+}
+
+export interface SourceFetchLogEntry {
+  fetched_at: string;
+  authority: string;
+  url: string;
+  status: string;
+  error?: string;
+  content_type?: string;
+  chars?: string;
+}
+
+export interface SourceCatalogResponse {
+  authorities: SourceAuthorityConfig[];
+  latest_fetch_log: SourceFetchLogEntry[];
+  cached_file_count: number;
+}
+
+export interface ScrapeUrlResponse {
+  source_id: string;
+  url: string;
+  resolved_pdf_url?: string | null;
+  title: string;
+  chars: number;
+  prompt_injection_hits: number;
+  preview: string;
+}
+
+export type ClauseLabel = 'obligation' | 'threshold' | 'definition' | 'procedure' | 'other';
+
+export interface MlDatasetStats {
+  total: number;
+  reviewed: number;
+  unreviewed: number;
+  label_distribution: Record<string, number>;
+}
+
+export interface GoldEvaluationSummary {
+  generated_at?: string;
+  rules_evaluated: number;
+  cases: number;
+  precision: number;
+  recall: number;
+  f1: number;
+  top1_accuracy: number;
+}
+
+export interface MlStatusResponse {
+  base_model: string;
+  reranker_model: string;
+  labels: ClauseLabel[];
+  default_mode: string;
+  safety_boundary: string;
+  gpu_available: boolean;
+  weights: { phase3a: boolean; phase3b: boolean };
+  datasets: { phase3a: MlDatasetStats; phase3b: MlDatasetStats };
+  verified_metrics: { phase3a: Record<string, unknown> | null; phase3b: Record<string, unknown> | null };
+  gold_evaluation: GoldEvaluationSummary | null;
+}
+
+export interface MlClassifyResponse {
+  label: ClauseLabel;
+  score: number;
+  mode: string;
+  routing_only: boolean;
+}
+
+export interface MlDraftItem {
+  index: number;
+  text: string;
+  label: ClauseLabel;
+  source_url: string;
+  labeller: string;
+  reviewed: boolean;
+}
+
+export interface MlDraftListResponse {
+  dataset: 'phase3a' | 'phase3b';
+  total_rows: number;
+  filtered_total: number;
+  reviewed_count: number;
+  unreviewed_count: number;
+  items: MlDraftItem[];
+}
+
+export interface AuditTrailResponse {
+  organisation_id: string;
+  model_runs: Array<{
+    run_id: string;
+    model_id: string;
+    prompt_version: string;
+    evaluation_scores: Record<string, unknown> | null;
+    created_at: string | null;
+  }>;
+  review_decisions: Array<{
+    decision_id: string;
+    finding_id: string;
+    decision: string;
+    reviewer_id: string;
+    created_at: string | null;
+  }>;
+  document_versions: Array<{
+    version_id: string;
+    document_id: string;
+    version_label: string;
+    extraction_status: string;
+    retrieval_timestamp: string | null;
+  }>;
+}
+
+export interface RetentionPolicy {
+  database: string;
+  upload_retention_days: number;
+  audit_retention_days: number;
+  immutable_records: string[];
+}
+
+export interface BackupVerifyResponse {
+  backup: {
+    backup_path: string;
+    sha256: string;
+    size_bytes: number;
+    created_at: string;
+  };
+  verification: {
+    ok: boolean;
+    integrity: string;
+    sha256: string;
+    tables: Record<string, number>;
+  };
+}

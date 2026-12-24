@@ -3,8 +3,11 @@ import type { View } from '../types';
 const ITEMS = [
   { id: 'rules', label: 'Rules', hint: 'Regulation library' },
   { id: 'analyse', label: 'Analyse document', hint: 'Policy screening' },
+  { id: 'sources', label: 'Sources', hint: 'Official web portals' },
+  { id: 'ml', label: 'ML Pipeline', hint: 'Clause model & annotation' },
   { id: 'scan', label: 'Scan repo', hint: 'Static code checks' },
   { id: 'review', label: 'Review', hint: 'Human decisions' },
+  { id: 'security', label: 'Security', hint: 'Audit logs & backups' },
 ] as const;
 
 interface SidebarProps {

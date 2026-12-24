@@ -1,10 +1,19 @@
 import type {
+  AuditTrailResponse,
+  BackupVerifyResponse,
+  ClauseLabel,
   DocumentCheckResult,
   Finding,
+  MlClassifyResponse,
+  MlDraftListResponse,
+  MlStatusResponse,
   OrgProfile,
   Paginated,
+  RetentionPolicy,
   Rule,
   ScanAnalysis,
+  ScrapeUrlResponse,
+  SourceCatalogResponse,
 } from './types';
 
 const BASE = '/api/v1';
@@ -149,4 +158,84 @@ export function getScanAnalysis(
   jobId: string,
 ): Promise<{ job_id: string; status: string; analysis: ScanAnalysis[] }> {
   return request(`/repo-scans/${jobId}/analysis`);
+}
+
+export function getSourcesCatalog(): Promise<SourceCatalogResponse> {
+  return request<SourceCatalogResponse>('/sources/catalog');
+}
+
+export function scrapeOfficialSourceUrl(
+  url: string,
+  authority: string,
+): Promise<ScrapeUrlResponse> {
+  return request<ScrapeUrlResponse>('/sources/scrape-url', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url, authority }),
+  });
+}
+
+export function getMlStatus(): Promise<MlStatusResponse> {
+  return request<MlStatusResponse>('/ml/status');
+}
+
+export function classifyClause(text: string): Promise<MlClassifyResponse> {
+  return request<MlClassifyResponse>('/ml/classify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+}
+
+export function listMlDrafts(params: {
+  dataset: 'phase3a' | 'phase3b';
+  reviewed?: boolean;
+  limit?: number;
+  offset?: number;
+}): Promise<MlDraftListResponse> {
+  const qs = new URLSearchParams({
+    dataset: params.dataset,
+    limit: String(params.limit ?? 20),
+    offset: String(params.offset ?? 0),
+  });
+  if (params.reviewed !== undefined) {
+    qs.set('reviewed', String(params.reviewed));
+  }
+  return request<MlDraftListResponse>(`/ml/drafts?${qs.toString()}`);
+}
+
+export function reviewMlDraft(
+  dataset: 'phase3a' | 'phase3b',
+  index: number,
+  label: ClauseLabel,
+): Promise<{ dataset: string; index: number; label: ClauseLabel; reviewed: boolean }> {
+  return request('/ml/drafts/review', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ dataset, index, label }),
+  });
+}
+
+export function triggerMlTraining(): Promise<{ status: string; reason?: string; reviewed_clauses?: number }> {
+  return request('/ml/train', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ dataset: 'phase3a' }),
+  });
+}
+
+export function getAuditTrail(): Promise<AuditTrailResponse> {
+  return request<AuditTrailResponse>('/admin/audit');
+}
+
+export function getRetentionPolicy(): Promise<RetentionPolicy> {
+  return request<RetentionPolicy>('/admin/retention');
+}
+
+export function purgeRetention(): Promise<Record<string, unknown>> {
+  return request('/admin/retention/purge', { method: 'POST' });
+}
+
+export function verifyBackup(): Promise<BackupVerifyResponse> {
+  return request<BackupVerifyResponse>('/admin/backup/verify', { method: 'POST' });
 }

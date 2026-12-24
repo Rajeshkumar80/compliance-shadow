@@ -2,9 +2,12 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { AnalysePage } from './pages/AnalysePage';
+import { MlPage } from './pages/MlPage';
 import { ReviewPage } from './pages/ReviewPage';
 import { RulesPage } from './pages/RulesPage';
 import { ScanPage } from './pages/ScanPage';
+import { SecurityPage } from './pages/SecurityPage';
+import { SourcesPage } from './pages/SourcesPage';
 import type { View } from './types';
 
 export default function App() {
@@ -33,8 +36,11 @@ export default function App() {
           >
             {view === 'rules' && <RulesPage />}
             {view === 'analyse' && <AnalysePage />}
+            {view === 'sources' && <SourcesPage />}
+            {view === 'ml' && <MlPage />}
             {view === 'scan' && <ScanPage />}
             {view === 'review' && <ReviewPage />}
+            {view === 'security' && <SecurityPage />}
           </motion.div>
         </main>
       </div>
