@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx
-FETCHED_AT: 2026-11-29T18:28:45.978351+00:00
+FETCHED_AT: 2026-12-23T16:31:02.673433+00:00
 AUTHORITY: RBI
 ---
 Foreign Exchange Management Act  | Official Website of Reserve Bank of India
@@ -105,6 +105,10 @@ FEMA
 FEMA New Notifications
 Foreign Exchange Management Act Notification
 Corrigendum
+Dec 08, 2026
+Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026
+No. FEMA.396(5)/2026-RB
+169 kb
 Nov 03, 2026
 Foreign Exchange Management (Export and Import of Goods and Services) (Second Amendment) Regulations, 2026
 Notification No. FEMA 23(R)
@@ -183,10 +187,6 @@ Jan 16, 2025
 Foreign Exchange Management (Foreign Currency Accounts by a person resident in India) (Fifth Amendment) Regulations, 2025
 Notification No. FEMA 10(R)(5)/2025-RB
 103 kb
-Jan 16, 2025
-Foreign Exchange Management (Mode of Payment and Reporting of Non-Debt Instruments) (Third Amendment) Regulations, 2025
-Notification No. FEMA 395(3)/2025-RB
-126 kb
 2026
 All Months
 January
@@ -569,7 +569,7 @@ December
 Top
 Back to previous page
 More
-Links :
+Links
 Bank Holidays
 Banking Glossary
 Citizen's Charter
@@ -589,7 +589,7 @@ RBI
 RBI Clarifications
 RBI Kehta Hai
 RBI’s Vision and Values
-(652 KB)
+(652 kb)
 Right to Information Act
 Tenders
 Follow
@@ -605,7 +605,7 @@ Sitemap
 |
 Disclaimer and Website Policies
 Website owned and managed by Reserve Bank of India. Contact us on helpdoc[at]rbi[dot]org[dot]in
-Website last updated date: Nov 28, 2026
+Website last updated date: Dec 23, 2026
 Web Information Manager
 Accessibility Statement
 (133 KB)

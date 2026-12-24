@@ -13,7 +13,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "esic"
     ],
     "product_types": [
       "all"
@@ -21,35 +21,8 @@
     "obligation_text": "Entity must comply with numeric limit (<= 15 days) as stated in the regulation.",
     "source_quote": "Collection of Contribution An employer is liable to pay his contribution in respect of every employee and deduct employees contribution from wages bill and shall pay these contributions at the above specified rates to the Corporation within 15 days of the last day of the Calendar month in which the contributions fall due.",
     "source_url": "https://www.esic.gov.in/contribution",
-    "fetched_at": "2026-11-29T17:11:30.848300+00:00",
-    "source_hash": "a4adfce323e9e774b466ad1371122088da30736ab955f1ee37d471049e0f9867",
-    "version": 1,
-    "needs_review": true
-  },
-  {
-    "limit_id": "IN-LIM-DGFT-0001",
-    "jurisdiction": "IN",
-    "authority": "DGFT",
-    "instrument": "CP-3f19d1c4",
-    "instrument_date": null,
-    "metric": "filing_days",
-    "comparator": "<=",
-    "value": 21.0,
-    "unit": "days",
-    "applies_to": [
-      "all"
-    ],
-    "sector_tags": [
-      "all"
-    ],
-    "product_types": [
-      "all"
-    ],
-    "obligation_text": "Entity must comply with numeric limit (<= 21 days) as stated in the regulation.",
-    "source_quote": "Interested agencies may submit their proposals within 21 days.",
-    "source_url": "https://www.dgft.gov.in/CP/?q=ftp-2023",
-    "fetched_at": "2026-11-29T17:10:49.039878+00:00",
-    "source_hash": "37fe9c1e669ce7be053e7fd6c4963d58fe834c6349be911213f540be15269304",
+    "fetched_at": "2026-12-23T16:31:32.505937+00:00",
+    "source_hash": "56e990887a752a05651b386467a0b5f2d030858ab4e7c5adc0cd66b98d5041f0",
     "version": 1,
     "needs_review": true
   }

@@ -1,0 +1,591 @@
+[
+  {
+    "id": "IN-MEITY-0001",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(2) The appropriate Government may, for the purposes of sub-section",
+    "obligation": "(2) The appropriate Government may, for the purposes of sub-section (1), by rules, prescribe— (a) the manner and format in which such electronic records shall be filed, created or issued",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(2) The appropriate Government may, for the purposes of sub-section (1), by rules, prescribe— (a) the manner and format in which such electronic records shall be filed, created or issued",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0002",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(4) The provisions of sub-section (2) shall apply notwithstanding that",
+    "obligation": "(4) The provisions of sub-section (2) shall apply notwithstanding that the place where the computer resource is located may be different from the place where the electronic record is deemed to have been received under sub-section (3)",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(4) The provisions of sub-section (2) shall apply notwithstanding that the place where the computer resource is located may be different from the place where the electronic record is deemed to have been received under sub-section (3)",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0003",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(e) specifying the conditions subject to which the Certifying Authorities",
+    "obligation": "(e) specifying the conditions subject to which the Certifying Authorities shall conduct their business",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(e) specifying the conditions subject to which the Certifying Authorities shall conduct their business",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0004",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(h) specifying the form and manner in which accounts shall",
+    "obligation": "(h) specifying the form and manner in which accounts shall be maintained by the Certifying Authorities",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(h) specifying the form and manner in which accounts shall be maintained by the Certifying Authorities",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0005",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(k) specifying the manner in which the Certifying Authorities shall",
+    "obligation": "(k) specifying the manner in which the Certifying Authorities shall conduct their dealings with the subscribers",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(k) specifying the manner in which the Certifying Authorities shall conduct their dealings with the subscribers",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0006",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(3) No Certifying Authority whose licence has been suspended shall",
+    "obligation": "(3) No Certifying Authority whose licence has been suspended shall issue any 1[electronic signature] Certificate during such suspension",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(3) No Certifying Authority whose licence has been suspended shall issue any 1[electronic signature] Certificate during such suspension",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0007",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "Notice of suspension or revocation of licence.—(1) Where the licence",
+    "obligation": "Notice of suspension or revocation of licence.—(1) Where the licence of the Certifying Authority is suspended or revoked, the Controller shall publish notice of such suspension or revocation, as the case may be, in the data base maintained by him",
+    "category": "data_protection",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "data_protection"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "Notice of suspension or revocation of licence.—(1) Where the licence of the Certifying Authority is suspended or revoked, the Controller shall publish notice of such suspension or revocation, as the case may be, in the data base maintained by him",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0008",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "Power to investigate contraventions.—(1) The Controller or any officer authorised",
+    "obligation": "Power to investigate contraventions.—(1) The Controller or any officer authorised by him in this behalf shall take up for investigation any contravention of the provisions of this Act, rules or regulations made thereunder",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "Power to investigate contraventions.—(1) The Controller or any officer authorised by him in this behalf shall take up for investigation any contravention of the provisions of this Act, rules or regulations made thereunder",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0009",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "Certifying Authority to ensure compliance of the Act, etc.—Every Certifying",
+    "obligation": "Certifying Authority to ensure compliance of the Act, etc.—Every Certifying Authority shall ensure that every person employed or otherwise engaged by it complies, in the course of his employment or engagement, with the provisions of this Act, rules, regulations and orders made thereunder",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "Certifying Authority to ensure compliance of the Act, etc.—Every Certifying Authority shall ensure that every person employed or otherwise engaged by it complies, in the course of his employment or engagement, with the provisions of this Act, rules, regulations and orders made thereunder",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0010",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "Display of licence.—Every Certifying Authority shall display its licence at",
+    "obligation": "Display of licence.—Every Certifying Authority shall display its licence at a conspicuous place of the premises in which it carries on its business",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "Display of licence.—Every Certifying Authority shall display its licence at a conspicuous place of the premises in which it carries on its business",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0011",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "Disclosure.–(1) Every Certifying Authority shall disclose in the manner specified",
+    "obligation": "Disclosure.–(1) Every Certifying Authority shall disclose in the manner specified by regulations— (a) its 1[electronic signature] Certificate 2***",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "Disclosure.–(1) Every Certifying Authority shall disclose in the manner specified by regulations— (a) its 1[electronic signature] Certificate 2***",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0012",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(3) On suspension of a Digital Signature Certificate under this",
+    "obligation": "(3) On suspension of a Digital Signature Certificate under this section, the Certifying Authority shall communicate the same to the subscriber",
+    "category": "data_protection",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(3) On suspension of a Digital Signature Certificate under this section, the Certifying Authority shall communicate the same to the subscriber",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0013",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(4) On revocation of a Digital Signature Certificate under this",
+    "obligation": "(4) On revocation of a Digital Signature Certificate under this section, the Certifying Authority shall communicate the same to the subscriber",
+    "category": "data_protection",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(4) On revocation of a Digital Signature Certificate under this section, the Certifying Authority shall communicate the same to the subscriber",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0014",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "18 (2) Where one or more repositories are specified, the",
+    "obligation": "18 (2) Where one or more repositories are specified, the Certifying Authority shall publish notices of such suspension or revocation, as the case may be, in all such repositories",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "18 (2) Where one or more repositories are specified, the Certifying Authority shall publish notices of such suspension or revocation, as the case may be, in all such repositories",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0015",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(2) If the private key corresponding to the public key",
+    "obligation": "(2) If the private key corresponding to the public key listed in the Digital Signature Certificate has been compromised, then, the subscriber shall communicate the same without any delay to the Certifying Authority in such manner as may be specified by the regulations",
+    "category": "data_protection",
+    "applies_to": [
+      "large"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(2) If the private key corresponding to the public key listed in the Digital Signature Certificate has been compromised, then, the subscriber shall communicate the same without any delay to the Certifying Authority in such manner as may be specified by the regulations",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0016",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(5) The 1[Appellate Tribunal] shall send a copy of every",
+    "obligation": "(5) The 1[Appellate Tribunal] shall send a copy of every order made by it to the parties to the appeal and to the concerned Controller or adjudicating officer",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(5) The 1[Appellate Tribunal] shall send a copy of every order made by it to the parties to the appeal and to the concerned Controller or adjudicating officer",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0017",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "Preservation and retention of information by intermediaries.–(1) Intermediary shall preserve",
+    "obligation": "Preservation and retention of information by intermediaries.–(1) Intermediary shall preserve and retain such information as may be specified for such duration and in such manner and format as the Central Government may prescribe",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "Preservation and retention of information by intermediaries.–(1) Intermediary shall preserve and retain such information as may be specified for such duration and in such manner and format as the Central Government may prescribe",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0018",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(2) The Central Government shall provide the agency referred to",
+    "obligation": "(2) The Central Government shall provide the agency referred to in sub-section (1) with a Director General and such other officers and employees as may be prescribed",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(2) The Central Government shall provide the agency referred to in sub-section (1) with a Director General and such other officers and employees as may be prescribed",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0019",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(8) No court shall take cognizance of any offence under",
+    "obligation": "(8) No court shall take cognizance of any offence under this section, except on a complaint made by an officer authorised in this behalf by the agency referred to in sub-section (1).] 71",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(8) No court shall take cognizance of any offence under this section, except on a complaint made by an officer authorised in this behalf by the agency referred to in sub-section (1).] 71",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0020",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "Act to apply for offence or contravention committed outside India.–(1)",
+    "obligation": "Act to apply for offence or contravention committed outside India.–(1) Subject to the provisions of sub-section (2), the provisions of this Act shall apply also to any offence or contravention committed outside India by any person irrespective of his nationality",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "Act to apply for offence or contravention committed outside India.–(1) Subject to the provisions of sub-section (2), the provisions of this Act shall apply also to any offence or contravention committed outside India by any person irrespective of his nationality",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0021",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "30 (2) The person accused of an offence under this",
+    "obligation": "30 (2) The person accused of an offence under this Act may file an application for compounding in the court in which offence is pending for trial and the provisions of sections 265B and 265C of the Code of Criminal Procedure, 1973 (2 of 1974) shall apply",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "30 (2) The person accused of an offence under this Act may file an application for compounding in the court in which offence is pending for trial and the provisions of sections 265B and 265C of the Code of Criminal Procedure, 1973 (2 of 1974) shall apply",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0022",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "Power to investigate offences.–Notwithstanding anything contained in the Code of",
+    "obligation": "Power to investigate offences.–Notwithstanding anything contained in the Code of Criminal Procedure, 1973 (2 of 1974), a police officer not below the rank of 1[Inspector] shall investigate any offence under this Act",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "Power to investigate offences.–Notwithstanding anything contained in the Code of Criminal Procedure, 1973 (2 of 1974), a police officer not below the rank of 1[Inspector] shall investigate any offence under this Act",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0023",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(2) The provisions of sub-section (1) shall apply if– (a)",
+    "obligation": "(2) The provisions of sub-section (1) shall apply if– (a) the function of the intermediary is limited to providing access to a communication system over which information made available by third parties is transmitted or temporarily stored or hosted",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(2) The provisions of sub-section (1) shall apply if– (a) the function of the intermediary is limited to providing access to a communication system over which information made available by third parties is transmitted or temporarily stored or hosted",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0024",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(3) The provisions of sub-section (1) shall not apply if–",
+    "obligation": "(3) The provisions of sub-section (1) shall not apply if– (a) the intermediary has conspired or abetted or aided or induced, whether by threats or promise or otherwise in the commission of the unlawful act",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(3) The provisions of sub-section (1) shall not apply if– (a) the intermediary has conspired or abetted or aided or induced, whether by threats or promise or otherwise in the commission of the unlawful act",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0025",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(c) the manner and format in which electronic records shall",
+    "obligation": "(c) the manner and format in which electronic records shall be filed, or issued and the method of payment under sub-section (2) of section 6",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "small_finance",
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(c) the manner and format in which electronic records shall be filed, or issued and the method of payment under sub-section (2) of section 6",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0026",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(e) the manner in which the Certifying Authority shall disclose",
+    "obligation": "(e) the manner in which the Certifying Authority shall disclose the matters specified in sub-section (1) of section 34",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(e) the manner in which the Certifying Authority shall disclose the matters specified in sub-section (1) of section 34",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0027",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "(g) the manner by which the subscriber shall communicate the",
+    "obligation": "(g) the manner by which the subscriber shall communicate the compromise of private key to the Certifying Authority under sub-section (2) of section 42",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "(g) the manner by which the subscriber shall communicate the compromise of private key to the Certifying Authority under sub-section (2) of section 42",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  },
+  {
+    "id": "IN-MEITY-0028",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "title": "36 1[THE FIRST SCHEDULE [See sub-section (4) of section 1]",
+    "obligation": "36 1[THE FIRST SCHEDULE [See sub-section (4) of section 1] DOCUMENTS OR TRANSACTIONS TO WHICH THE ACT SHALL NOT APPLY Sl",
+    "category": "cyber",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "threshold": null,
+    "effective_date": null,
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "source_quote": "36 1[THE FIRST SCHEDULE [See sub-section (4) of section 1] DOCUMENTS OR TRANSACTIONS TO WHICH THE ACT SHALL NOT APPLY Sl",
+    "version": 1,
+    "source_hash": "6fccd137a7e311826c5286fdf3efe987b8cd8e944a012b2ec1f74497400dbc12",
+    "needs_review": true
+  }
+]

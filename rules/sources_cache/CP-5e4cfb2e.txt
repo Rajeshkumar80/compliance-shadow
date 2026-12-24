@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.dgft.gov.in/CP/?q=notification
-FETCHED_AT: 2026-11-29T18:28:33.732483+00:00
+FETCHED_AT: 2026-12-23T16:30:49.353016+00:00
 AUTHORITY: DGFT
 ---
 Directorate General of Foreign Trade | Ministry of
@@ -141,13 +141,9 @@ Notification
 Public Notice
 Circulars
 Trade Notice
-Advertisement for Engagement of Young Professionals in RA Indore/ Bhopal, Directorate General of Foreign Trade, Ministry of Commerce
-Click Here to View Details
-DGFT invites proposals from NICSI-empanelled agencies/firms for the deployment of technical resources for the development of the BharatTradeNet (BTN) Pilot. Interested agencies may submit their proposals within 21 days.
+DGFT invites proposals from NICSI-empanelled agencies/firms for the deployment of technical resources for the development of the BharatTradeNet (BTN) Pilot. The deadline for submission of proposals has been extended to 24th December 2026.
 Click Here to View Details
 Advertisement for Engagment of Young Professionals on Contract Basis in the Office of Additional Director General of Foreign Trade, Hyderabad.
-Click Here to View Details
-Advertisement for Engagment of Young Professionals on Contract Basis in the Office of Joint Director General of Foreign Trade, Panipat.
 Click Here to View Details
 Members of Trade are hereby informed that IECs not modified/updated as per Notification No. 58/2015-2020 dated 12.02.2021 shall be deactivated shortly. For reactivation of IEC, IEC holder can submit the modification request.
 Export Promotion Mission

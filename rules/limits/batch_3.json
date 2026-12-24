@@ -1,0 +1,326 @@
+[
+  {
+    "limit_id": "IN-LIM-MEITY-0001",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "threshold_count",
+    "comparator": ">=",
+    "value": 10.0,
+    "unit": "count",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "meity"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 10 count) as stated in the regulation.",
+    "source_quote": "15 Provided that no licence shall be suspended for a period exceeding ten days unless the Certifying Authority has been given a reasonable opportunity of showing cause against the proposed suspension.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0002",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "threshold_count",
+    "comparator": ">=",
+    "value": 6.0,
+    "unit": "count",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "meity"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 6 count) as stated in the regulation.",
+    "source_quote": "(2) Where any Certifying Authority fails to surrender a licence under sub-section (1), the person in whose favour a licence is issued, shall be guilty of an offence and shall be punished with imprisonment which may extend up to six months or a fine which may extend up to ten thousand rupees or with both.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0003",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "threshold_count",
+    "comparator": ">=",
+    "value": 15.0,
+    "unit": "count",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "digital"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 15 count) as stated in the regulation.",
+    "source_quote": "(2) A Digital Signature Certificate shall not be suspended for a period exceeding fifteen days unless the subscriber has been given an opportunity of being heard in the matter.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0004",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "filing_days",
+    "comparator": "<=",
+    "value": 5.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "meity"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 5 days) as stated in the regulation.",
+    "source_quote": "(3) Every appeal under sub-section (1) shall be filed within a period of forty-five days from the date on which a copy of the order made by the Controller or the adjudicating officer is received by the person aggrieved and it",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0005",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "deadline_days",
+    "comparator": "<=",
+    "value": 5.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 5 days) as stated in the regulation.",
+    "source_quote": "such fee as may be prescribed: Provided that the 1[Appellate Tribunal] may entertain an appeal after the expiry of the said period of forty-five days if it is satisfied that there was sufficient cause for not filing it within that period.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0006",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "deadline_days",
+    "comparator": "<=",
+    "value": 180.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 180 days) as stated in the regulation.",
+    "source_quote": "(6) The appeal filed before the 1[Appellate Tribunal] under sub-section (1) shall be dealt with by it as expeditiously as possible and endeavour shall be made by it to dispose of the appeal finally within six months from the date of receipt of the appeal.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0007",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "filing_days",
+    "comparator": "<=",
+    "value": 60.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "meity"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 60 days) as stated in the regulation.",
+    "source_quote": "Appeal to High Court.\u2013Any person aggrieved by any decision or order of the 1[Appellate Tribunal] may file an appeal to the High Court within sixty days from the date of communication of the decision or order of the 1[Appellate Tribunal] to him on any question of fact or law arising out",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0008",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "deadline_days",
+    "comparator": "<=",
+    "value": 1095.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "meity"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 1095 days) as stated in the regulation.",
+    "source_quote": "(2) Nothing in sub-section (1) shall apply to a person who commits the same or similar contravention within a period of three years from the date on which the first contravention, committed by him, was compounded.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0009",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "retention_days",
+    "comparator": ">=",
+    "value": 1095.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 1095 days) as stated in the regulation.",
+    "source_quote": "when the computer source code is required to be kept or maintained by law for the time being in force, shall be punishable with imprisonment up to three years, or with fine which may extend up to two lakh rupees, or with both.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0010",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "deadline_days",
+    "comparator": "<=",
+    "value": 730.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "meity"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 730 days) as stated in the regulation.",
+    "source_quote": "1[(2) Any person who intentionally or knowingly fails to comply with any order under sub-section (1) shall be guilty of an offence and shall be liable on conviction to imprisonment for a term not exceeding two years or a fine not exceeding one lakh rupees or with both.] 2[69.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0011",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "threshold_count",
+    "comparator": ">=",
+    "value": 3.0,
+    "unit": "count",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "meity"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 3 count) as stated in the regulation.",
+    "source_quote": "of competent jurisdiction may compound offences, other than offences for which the punishment for life or imprisonment for a term exceeding three years has been provided, under this Act: Provided that the court shall not compound such offence where the accused is, by reason of his previous conviction,",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-MEITY-0012",
+    "jurisdiction": "IN",
+    "authority": "MeitY",
+    "instrument": "bitstream-123456789-13116-1-it_act_2000_updated.pdf-8c8a88f4",
+    "instrument_date": null,
+    "metric": "deadline_days",
+    "comparator": "<=",
+    "value": 30.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 30 days) as stated in the regulation.",
+    "source_quote": "sub-section (1) shall be laid, as soon as may be after it is made, before each House of Parliament, while it is in session, for a total period of thirty days which may be comprised in one session or in two or more successive sessions, and if, before the expiry of the session immediately following",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+    "fetched_at": "2026-11-29T18:29:10.050911+00:00",
+    "source_hash": "8043b2a0a878e5e9abcea94dfc71c38ca666fad3bd056b45896aa8d06511395b",
+    "version": 1,
+    "needs_review": true
+  }
+]

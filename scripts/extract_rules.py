@@ -378,6 +378,47 @@ def _sentences(text: str) -> list[str]:
     return [part.strip(" .;") for part in parts if part.strip(" .;")]
 
 
+def _infer_applies_to(text: str) -> list[SizeClass]:
+    """Infer MSME / enterprise size applicability from clause text."""
+    low = text.lower()
+    sizes: list[SizeClass] = []
+    if any(k in low for k in ("micro", "msme", "small scale", "startup", "start-up", "cottage")):
+        sizes.append(SizeClass.micro)
+    if any(k in low for k in ("small", "msme", "small finance", "startup", "start-up")):
+        sizes.append(SizeClass.small)
+    if any(k in low for k in ("medium", "msme")):
+        sizes.append(SizeClass.medium)
+    if any(k in low for k in ("large", "scheduled commercial bank", "listed", "systemically important")):
+        sizes.append(SizeClass.large)
+    return sizes or [SizeClass.all]
+
+
+def _infer_sector_tags(authority: str, category: Category, text: str) -> list[str]:
+    """Infer business/industry sector tags (small finance, software, startup, marketing, etc.)."""
+    low = text.lower()
+    tags: list[str] = []
+    if any(k in low for k in ("small finance", "microfinance", "nbfc", "digital lending", "lending", "credit", "payment", "kyc")):
+        tags.append("small_finance")
+    if any(k in low for k in ("msme", "micro", "small enterprise", "medium enterprise", "small scale")):
+        tags.append("msme")
+    if any(k in low for k in ("startup", "start-up", "innovation", "venture")):
+        tags.append("startup")
+    if any(k in low for k in ("software", "computer", "electronic", "digital", "cyber", "cloud", "intermediary", "information technology", "it service")):
+        tags.append("software")
+    if any(k in low for k in ("market", "advertis", "solicit", "e-commerce", "ecommerce", "consumer", "customer")):
+        tags.append("marketing")
+    if any(k in low for k in ("manufactur", "factory", "industrial", "export", "import")):
+        tags.append("industry")
+    if not tags:
+        tags = {
+            Category.data_protection: ["data_protection"],
+            Category.financial: ["fintech"],
+            Category.cyber: ["software"],
+            Category.trade: ["export"],
+        }.get(category, ["all"])
+    return tags
+
+
 def _deterministic_extract(source_file: Path) -> list[Rule]:
     """Extract quotable obligation sentences without an LLM.
 
@@ -414,12 +455,8 @@ def _deterministic_extract(source_file: Path) -> list[Rule]:
             continue
 
         category = _infer_category(authority, quote)
-        sector = {
-            Category.data_protection: ["data_protection"],
-            Category.financial: ["payments"],
-            Category.cyber: ["cloud"],
-            Category.trade: ["export"],
-        }.get(category, ["all"])
+        applies_to = _infer_applies_to(quote)
+        sector = _infer_sector_tags(authority, category, quote)
 
         auth_code = re.sub(r"[^A-Z]", "", authority.upper()) or "GEN"
         rules.append(
@@ -430,7 +467,7 @@ def _deterministic_extract(source_file: Path) -> list[Rule]:
                 title=title,
                 obligation=quote,
                 category=category,
-                applies_to=[SizeClass.all],
+                applies_to=applies_to,
                 sector_tags=sector,
                 threshold=_extract_threshold(quote),
                 effective_date=None,

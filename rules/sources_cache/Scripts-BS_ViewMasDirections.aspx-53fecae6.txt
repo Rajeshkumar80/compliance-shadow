@@ -1,7 +1,8 @@
 SOURCE_URL: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566
-FETCHED_AT: 2026-11-29T18:28:35.595261+00:00
+FETCHED_AT: 2026-12-23T16:30:51.262967+00:00
 AUTHORITY: RBI
 ---
+617
 Master Directions | Official Website of Reserve Bank of India
 Skip to main content
 Not Pressed
@@ -3377,7 +3378,7 @@ Sitemap
 |
 Disclaimer and Website Policies
 Website owned and managed by Reserve Bank of India. Contact us on helpdoc[at]rbi[dot]org[dot]in
-Website last updated date: Nov 28, 2026
+Website last updated date: Dec 23, 2026
 Web Information Manager
 Accessibility Statement
 (133 KB)

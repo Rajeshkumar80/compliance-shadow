@@ -13,15 +13,17 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "software"
     ],
     "product_types": [
-      "all"
+      "services",
+      "digital",
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (<= 6 hours) as stated in the regulation.",
     "source_quote": "(ii) Any service provider, intermediary, data centre, body corporate and Government organisation shall mandatorily report cyber incidents as mentioned in Annexure I to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents.",
     "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-    "fetched_at": "2026-11-29T17:11:10.469037+00:00",
+    "fetched_at": "2026-12-23T16:31:08.596171+00:00",
     "source_hash": "4c6bafc9a7cd65685946bdf9e65a408f2226f6c5a3b68c0b98b1b4dc83a8a452",
     "version": 1,
     "needs_review": true
@@ -40,15 +42,16 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "cert-in"
     ],
     "product_types": [
-      "all"
+      "services",
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (>= 180 days) as stated in the regulation.",
     "source_quote": "(iv) All service providers, intermediaries, data centres, body corporate and Government organisations shall mandatorily enable logs of all their ICT systems and maintain them securely for a rolling period of 180 days and the same shall be maintained within the Indian jurisdiction.",
     "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-    "fetched_at": "2026-11-29T17:11:10.469037+00:00",
+    "fetched_at": "2026-12-23T16:31:08.596171+00:00",
     "source_hash": "4c6bafc9a7cd65685946bdf9e65a408f2226f6c5a3b68c0b98b1b4dc83a8a452",
     "version": 1,
     "needs_review": true
@@ -67,15 +70,16 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "software"
     ],
     "product_types": [
-      "all"
+      "services",
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (>= 1825 days) as stated in the regulation.",
     "source_quote": "(v) Data Centres, Virtual Private Server (VPS) providers, Cloud Service providers and Virtual Private Network Service (VPN Service) providers, shall be required to register the following accurate information which must be maintained by them for a period of 5 years or longer duration as mandated by the law after any cancellation or withdrawal of the registration as the case may be: a.",
     "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-    "fetched_at": "2026-11-29T17:11:10.469037+00:00",
+    "fetched_at": "2026-12-23T16:31:08.596171+00:00",
     "source_hash": "4c6bafc9a7cd65685946bdf9e65a408f2226f6c5a3b68c0b98b1b4dc83a8a452",
     "version": 1,
     "needs_review": true
@@ -94,15 +98,19 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "software",
+      "marketing"
     ],
     "product_types": [
-      "all"
+      "services",
+      "digital",
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (<= 1825 days) as stated in the regulation.",
     "source_quote": "shall mandatorily maintain all information obtained as part of Know Your Customer (KYC) and records of financial transactions for a period of five years so as to ensure cyber security in the area of payments and financial markets for citizens while protecting their data, fundamental rights and",
     "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-    "fetched_at": "2026-11-29T17:11:10.469037+00:00",
+    "fetched_at": "2026-12-23T16:31:08.596171+00:00",
     "source_hash": "4c6bafc9a7cd65685946bdf9e65a408f2226f6c5a3b68c0b98b1b4dc83a8a452",
     "version": 1,
     "needs_review": true
@@ -121,16 +129,16 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance"
     ],
     "product_types": [
-      "all"
+      "services"
     ],
     "obligation_text": "Entity must comply with numeric limit (>= 24 count) as stated in the regulation.",
     "source_quote": "Provided that loans with tenor up to 24 months extended to individuals for agricultural activities (as described in Chapter III of the Reserve Bank of India (Priority Sector Lending \u2013 Targets and Classification) Directions, 2020 ) where both interest and principal are due only on maturity and trade receivables with tenor up to 12 months discounted/purchased by lenders from their borrowers will be eligible for securitisation.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -148,7 +156,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -156,8 +164,8 @@
     "obligation_text": "Entity must comply with numeric limit (<= 90 days) as stated in the regulation.",
     "source_quote": "However, only those loans/receivables will be eligible for securitisation where a borrower (in case of agricultural loans) /a drawee of the bill (in case of trade receivables) has fully repaid the entire amount of last two loans/receivables (one loan, in case of agricultural loans with maturity extending beyond one year) within 90 days of the due date.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -175,7 +183,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -183,8 +191,8 @@
     "obligation_text": "Entity must comply with numeric limit (= 5 percent) as stated in the regulation.",
     "source_quote": "The originators should adhere to the MRR as detailed below while securitising loans leading to issuance of securitisation notes other than residential mortgage backed securities: For underlying loans with original maturity of 24 months or less, the MRR shall be 5% of the book value of the loans being securitised.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -202,16 +210,16 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance"
     ],
     "product_types": [
-      "all"
+      "services"
     ],
     "obligation_text": "Entity must comply with numeric limit (= 10 percent) as stated in the regulation.",
     "source_quote": "For underlying loans with original maturity of more than 24 months as well as loans with bullet repayments, as mentioned in proviso to Clause 6, the MRR shall be 10% of the book value of the loans being securitised.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -229,7 +237,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -237,8 +245,8 @@
     "obligation_text": "Entity must comply with numeric limit (>= 1e+07 INR) as stated in the regulation.",
     "source_quote": "The minimum ticket size for issuance of securitisation notes shall be Rs.1 crore.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -256,7 +264,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -264,8 +272,8 @@
     "obligation_text": "Entity must comply with numeric limit (>= 4 count) as stated in the regulation.",
     "source_quote": "The originator should not have more than one representative, without veto power, on the board of the SPE provided the board has at least four members and independent directors are in majority.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -283,7 +291,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -291,8 +299,8 @@
     "obligation_text": "Entity must comply with numeric limit (<= 120 days) as stated in the regulation.",
     "source_quote": "The exercise of a representation or warranty, requiring an originator to replace assets (or any parts of them) sold to a SPE, must be: undertaken within 120 days of the transfer of assets to the SPE;",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -310,7 +318,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -318,8 +326,8 @@
     "obligation_text": "Entity must comply with numeric limit (>= 30 count) as stated in the regulation.",
     "source_quote": "Further, there should not be gap of more than 30 days between transfer of the assets and the issuance of securitisation notes.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -337,7 +345,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -345,8 +353,8 @@
     "obligation_text": "Entity must comply with numeric limit (= 50 percent) as stated in the regulation.",
     "source_quote": "For all securitisations other than residential mortgage backed-securitisations, at the time of first reset, at least 50% of the total principal amount assigned at the time of initiation of the securitisation transaction must have been amortised.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -364,7 +372,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -372,8 +380,8 @@
     "obligation_text": "Entity must comply with numeric limit (<= 180 days) as stated in the regulation.",
     "source_quote": "However, a minimum gap of six months should be maintained between successive resets.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -391,7 +399,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -399,8 +407,8 @@
     "obligation_text": "Entity must comply with numeric limit (= 25 percent) as stated in the regulation.",
     "source_quote": "For residential mortgage-backed securitisations, at the time of first reset, at least 25% of the total principal amount assigned at the time of initiation of the securitisation transaction must have been amortised.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -418,7 +426,8 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "software"
     ],
     "product_types": [
       "all"
@@ -426,8 +435,8 @@
     "obligation_text": "Entity must comply with numeric limit (= 60 percent) as stated in the regulation.",
     "source_quote": "A maximum of 60% of the credit enhancement in excess of that required to retain the credit rating of all the tranches as referred to in sub-clause (b) of Clause 48 assigned to them can be considered for release, at any point of time subject to fulfilling the reserve floor indicated at (a) above.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -445,7 +454,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "software"
     ],
     "product_types": [
       "all"
@@ -453,8 +462,8 @@
     "obligation_text": "Entity must comply with numeric limit (>= 90 count) as stated in the regulation.",
     "source_quote": "If the drawings under the facility are outstanding for more than 90 days it should be classified as NPA and fully provided for.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -472,7 +481,8 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "software"
     ],
     "product_types": [
       "all"
@@ -480,8 +490,8 @@
     "obligation_text": "Entity must comply with numeric limit (>= 6 count) as stated in the regulation.",
     "source_quote": "Further, the external credit assessment provided by the eligible CRAs should not be more than six months old.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -499,7 +509,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -507,8 +517,8 @@
     "obligation_text": "Entity must comply with numeric limit (= 15 percent) as stated in the regulation.",
     "source_quote": "ERBA risk weights for long-term ratings Rating Senior tranche Non-senior (thin) tranche Tranche maturity (M T ) Tranche maturity (M T ) 1 year 5 years 1 year 5 years AAA 15% 20% 15% 70% AA+ 15% 30% 15% 90% AA 25% 40% 30% 120% AA- 30% 45% 40% 140% A+ 40% 50% 60% 160% A 50% 65% 80% 180%",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -526,7 +536,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -534,8 +544,8 @@
     "obligation_text": "Entity must comply with numeric limit (<= 2555 days) as stated in the regulation.",
     "source_quote": "This performance history must be no shorter than a period of seven years for non-retail exposures.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -553,7 +563,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -561,8 +571,8 @@
     "obligation_text": "Entity must comply with numeric limit (<= 1825 days) as stated in the regulation.",
     "source_quote": "For retail exposures, the minimum performance history is five years.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -580,7 +590,8 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "software"
     ],
     "product_types": [
       "all"
@@ -588,8 +599,8 @@
     "obligation_text": "Entity must comply with numeric limit (= 2 percent) as stated in the regulation.",
     "source_quote": "Provided that the applicable maximum concentration threshold could be increased to 2% if the originator retains subordinated tranche(s) that form credit enhancements that are loss absorbing, and which cover at least the first 10% of losses.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -607,7 +618,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -615,8 +626,8 @@
     "obligation_text": "Entity must comply with numeric limit (>= 2 count) as stated in the regulation.",
     "source_quote": "1 Amended vide amendment dated December 05, 2022 2 The transferor can transfer loans only after a minimum holding period (MHP), as prescribed below, which is counted from the date of registration of the underlying security interest: Three months in case of loans with tenor of up to 2 years;",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12165",
-    "fetched_at": "2026-11-29T17:10:55.126396+00:00",
-    "source_hash": "e4d2faf1a6e78e4acd40d23eadd79f5ff135e6288f3fabca2868add19ea5208d",
+    "fetched_at": "2026-12-23T16:30:53.564580+00:00",
+    "source_hash": "82cf1df06162ec58be9fefd0e36b509b22f69021f1d5ff42777c9662abcd247b",
     "version": 1,
     "needs_review": true
   },
@@ -634,16 +645,16 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
-      "all"
+      "services"
     ],
     "obligation_text": "Entity must comply with numeric limit (<= 30 days) as stated in the regulation.",
     "source_quote": "If any complaint lodged by the borrower against RE or the LSP engaged by the RE is not resolved by the RE within the stipulated period (currently 30 days), he/she can lodge a complaint over the Complaint Management System (CMS) 4 portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS) 5 .",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12382",
-    "fetched_at": "2026-11-29T17:11:00.346062+00:00",
-    "source_hash": "6e5351eef405400ccf4c30a8a940da045a93dbe2cda9d8cb9a91ba1e6d66f032",
+    "fetched_at": "2026-12-23T16:30:59.269207+00:00",
+    "source_hash": "fb5bc036361cb7655e18a2eb676ad2cc9ba8fb6c7e143abe57500470a622c383",
     "version": 1,
     "needs_review": true
   },
@@ -661,7 +672,8 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "software",
+      "marketing"
     ],
     "product_types": [
       "all"
@@ -669,8 +681,8 @@
     "obligation_text": "Entity must comply with numeric limit (<= 90 days) as stated in the regulation.",
     "source_quote": "the customer shall submit OVD with current address within a period of three months of submitting the documents specified at \u2018b\u2019 above d.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -688,16 +700,17 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "software"
     ],
     "product_types": [
-      "all"
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (>= 1 count) as stated in the regulation.",
     "source_quote": "60 Accounts, both deposit and borrowal, opened using OTP based e-KYC shall not be allowed for more than one year unless identification as per paragraph 16 or as per paragraph 18 (V-CIP) is carried out.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -712,19 +725,20 @@
     "value": 730.0,
     "unit": "days",
     "applies_to": [
-      "all"
+      "medium"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "marketing"
     ],
     "product_types": [
-      "all"
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (<= 730 days) as stated in the regulation.",
     "source_quote": "However, periodic updation shall be carried out at least once in every two years for high-risk customers, once in every eight years for medium risk customers and once in every ten years for low-risk customers from the date of opening of the account / last KYC updation.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -742,16 +756,17 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "marketing"
     ],
     "product_types": [
-      "all"
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (<= 365 days) as stated in the regulation.",
     "source_quote": "113 Notwithstanding the provisions given above, in respect of an individual customer who is categorized as low risk, the RE shall allow all transactions and ensure the updation of KYC within one year of its falling due for KYC or upto June 30, 2026, whichever is later.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -769,16 +784,16 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
-      "all"
+      "services"
     ],
     "obligation_text": "Entity must comply with numeric limit (<= 60 days) as stated in the regulation.",
     "source_quote": "banking / internet banking, mobile application of RE), letter, etc., and the declared address shall be verified through positive confirmation within two months, by means such as address verification letter, contact point verification, deliverables, etc.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -796,16 +811,16 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "marketing"
     ],
     "product_types": [
-      "all"
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (>= 1825 days) as stated in the regulation.",
     "source_quote": "REs shall also maintain such registration records for a period of five years after the business relationship between the customer and the RE has ended or the account has been closed, whichever is later.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -823,16 +838,17 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "marketing"
     ],
     "product_types": [
-      "all"
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (<= 10 days) as stated in the regulation.",
     "source_quote": "(b) In terms of provision of Rule 9(1A) of the PML Rules, the REs shall capture customer\u2019s KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -850,16 +866,17 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "small_finance",
+      "marketing"
     ],
     "product_types": [
-      "all"
+      "data"
     ],
     "obligation_text": "Entity must comply with numeric limit (<= 7 days) as stated in the regulation.",
     "source_quote": "148 Also, whenever the RE obtains additional or updated information from any customer as per clause (j) below in this paragraph or Rule 9 (1C) of the PML Rules, the RE shall within seven days or within such period as may be notified by the Central Government, furnish the updated information to CKYCR, which shall update the KYC records of the existing customer in CKYCR.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -877,7 +894,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "software"
     ],
     "product_types": [
       "all"
@@ -885,8 +902,8 @@
     "obligation_text": "Entity must comply with numeric limit (<= 24 hours) as stated in the regulation.",
     "source_quote": "This verification shall be completed without delay and shall be conveyed within 24 hours of the verification, if it matches with the particulars of the designated individual/entity to the Central [designated] Nodal Officer for the UAPA at the given Fax, telephone numbers and also on the email id.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
@@ -904,7 +921,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -912,13 +929,861 @@
     "obligation_text": "Entity must comply with numeric limit (<= 48 hours) as stated in the regulation.",
     "source_quote": "the MEA of the intention to authorize, where appropriate, access to such funds, assets or resources and in the absence of a negative decision within 48 hours of such notification;",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-    "fetched_at": "2026-11-29T17:10:53.043767+00:00",
-    "source_hash": "14ff6fe71fdff825ca40694ce66da352ecd50e0a0c0fb5e84ea6325a015b40d4",
+    "fetched_at": "2026-12-23T16:30:51.262967+00:00",
+    "source_hash": "a2afb41e74154678cd601559acef5226612843b63db6801888aad0aaf77e52e9",
     "version": 1,
     "needs_review": true
   },
   {
     "limit_id": "IN-LIM-RBI-0031",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "rate_percent",
+    "comparator": "=",
+    "value": 40.0,
+    "unit": "percent",
+    "applies_to": [
+      "small"
+    ],
+    "sector_tags": [
+      "small_finance"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (= 40 percent) as stated in the regulation.",
+    "source_quote": "RRBs & SFBs) & foreign banks with 20 branches and above Foreign banks with less than 20 branches Regional Rural Banks Small Finance Banks Total Priority Sector 40 per cent of ANBC as computed in para 6 below or CEOBE whichever is higher 40 per cent of ANBC as computed in para 6 below or CEOBE whichever is higher;",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0032",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "rate_percent",
+    "comparator": "=",
+    "value": 32.0,
+    "unit": "percent",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "small_finance",
+      "industry"
+    ],
+    "product_types": [
+      "goods",
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (= 32 percent) as stated in the regulation.",
+    "source_quote": "out of which up to 32% can be in the form of lending to Exports and not less than 8% can be to any other priority sector 75 per cent of ANBC as computed in para 6 below or CEOBE whichever is higher;",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0033",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "rate_percent",
+    "comparator": "=",
+    "value": 75.0,
+    "unit": "percent",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (= 75 percent) as stated in the regulation.",
+    "source_quote": "75 per cent of ANBC as computed in para 6 below or CEOBE whichever is higher.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0034",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "rate_percent",
+    "comparator": "=",
+    "value": 18.0,
+    "unit": "percent",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (= 18 percent) as stated in the regulation.",
+    "source_quote": "Agriculture 18 per cent of ANBC or CEOBE, whichever is higher;",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0035",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "rate_percent",
+    "comparator": "=",
+    "value": 7.5,
+    "unit": "percent",
+    "applies_to": [
+      "micro"
+    ],
+    "sector_tags": [
+      "msme"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (= 7.5 percent) as stated in the regulation.",
+    "source_quote": "SMFs Micro Enterprises 7.5 per cent of ANBC or CEOBE, whichever is higher Not applicable 7.5 per cent of ANBC or CEOBE, whichever is higher 7.5 per cent of ANBC or CEOBE, whichever is higher Advances to Weaker Sections 12 percent # of ANBC or CEOBE, whichever is higher Not applicable 15 per cent",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0036",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "rate_percent",
+    "comparator": "=",
+    "value": 12.0,
+    "unit": "percent",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (= 12 percent) as stated in the regulation.",
+    "source_quote": "per cent of ANBC or CEOBE, whichever is higher Advances to Weaker Sections 12 percent # of ANBC or CEOBE, whichever is higher Not applicable 15 per cent of ANBC or CEOBE, whichever is higher 12 percent # of ANBC or CEOBE, whichever is higher # Revised targets for SMFs and Weaker Section will",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0037",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "deadline_days",
+    "comparator": "<=",
+    "value": 360.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 360 days) as stated in the regulation.",
+    "source_quote": "Loans against pledge/hypothecation of agricultural produce (including warehouse receipts) for a period not exceeding 12 months subject to a limit up to \u20b975 lakh against NWRs/eNWRs and up to \u20b950 lakh against warehouse receipts other than NWRs/eNWRs.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0038",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 20000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "small_finance",
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 2e+07 INR) as stated in the regulation.",
+    "source_quote": "8.2 Farm Credit - Corporate farmers, Farmer Producer Organisations (FPOs)/(FPC) Companies of Individual Farmers, Partnership firms and Co-operatives of farmers engaged in Agriculture and Allied Activities (a) Loans for the following activities will be subject to an aggregate limit of \u20b92 crore per borrowing entity: Crop loans to farmers which will include traditional/non-traditional plantations and horticulture and loans for allied activities.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0039",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 50000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "marketing"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 5e+07 INR) as stated in the regulation.",
+    "source_quote": "(c) Loans up to \u20b95 crore per borrowing entity to FPOs/FPCs undertaking farming with assured marketing of their produce at a pre-determined price.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0040",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 1000000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 1e+09 INR) as stated in the regulation.",
+    "source_quote": "8.3 Agriculture Infrastructure Loans for agriculture infrastructure will be subject to an aggregate sanctioned limit of \u20b9100 crore per borrower from the banking system.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0041",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 200000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 200000 INR) as stated in the regulation.",
+    "source_quote": "Loans up to \u20b92 lakh to individuals solely engaged in Allied activities without any accompanying land holding criteria.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0042",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 1000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "small_finance",
+      "software"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 1e+06 INR) as stated in the regulation.",
+    "source_quote": "Bank credit to registered NBFCs (other than MFIs) towards on-lending for \u2018Term lending\u2019 component under agriculture will be allowed up to \u20b9 10 lakh per borrower subject to conditions specified in para 22 and 24 (not applicable to RRBs, UCBs, SFBs and LABs).",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0043",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 500000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "micro",
+      "small",
+      "medium"
+    ],
+    "sector_tags": [
+      "msme",
+      "startup"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 5e+08 INR) as stated in the regulation.",
+    "source_quote": "9.3 Other Finance to MSMEs Loans up to \u20b950 crore to Start-ups, as per definition of Ministry of Commerce and Industry, Govt.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0044",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 2000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 2e+06 INR) as stated in the regulation.",
+    "source_quote": "Education Loans to individuals for educational purposes, including vocational courses, not exceeding \u20b9 20 lakh will be considered as eligible for priority sector classification.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0045",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 3500000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 3.5e+06 INR) as stated in the regulation.",
+    "source_quote": "Housing 12.1 Bank loans to Housing sector as per limits prescribed below are eligible for priority sector classification: Loans to individuals up to \u20b935 lakh in metropolitan centres (with population of ten lakh and above) and up to \u20b925 lakh in other centres for purchase/construction of a dwelling",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0046",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 4500000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 4.5e+06 INR) as stated in the regulation.",
+    "source_quote": "of a dwelling unit per family provided the overall cost of the dwelling unit in the metropolitan centre and at other centres does not exceed \u20b945 lakh and \u20b930 lakh respectively.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0047",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 100000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 1e+08 INR) as stated in the regulation.",
+    "source_quote": "and loans up to a limit of \u20b910 crore per borrower for building health care facilities including under \u2018Ayushman Bharat\u2019 in Tier II to Tier VI centres.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0048",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 300000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "micro"
+    ],
+    "sector_tags": [
+      "msme",
+      "software"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 3e+08 INR) as stated in the regulation.",
+    "source_quote": "Renewable Energy Bank loans up to a limit of \u20b930 crore to borrowers for purposes like solar based power generators, biomass-based power generators, wind mills, micro-hydel plants and for non-conventional energy based public utilities, viz., street lighting systems and remote village electrification etc., will be eligible for Priority Sector classification.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0049",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 1000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 1e+06 INR) as stated in the regulation.",
+    "source_quote": "For individual households, the loan limit will be \u20b910 lakh per borrower.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0050",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 100000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 100000 INR) as stated in the regulation.",
+    "source_quote": "Loans to distressed persons [other than distressed farmers indebted to non-institutional lenders] not exceeding \u20b91.00 lakh per borrower to prepay their debt to non-institutional lenders.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0051",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 100000.0,
+    "unit": "INR",
+    "applies_to": [
+      "small"
+    ],
+    "sector_tags": [
+      "small_finance",
+      "software"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 100000 INR) as stated in the regulation.",
+    "source_quote": "Sections category: (i) Small and Marginal Farmers (ii) Artisans, village and cottage industries where individual credit limits do not exceed \u20b91 lakh (iii) Beneficiaries under Government Sponsored Schemes such as National Rural Livelihood Mission (NRLM), National Urban Livelihood Mission (NULM)",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0052",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 5000000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "small_finance",
+      "software"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 5e+09 INR) as stated in the regulation.",
+    "source_quote": "21.2 With effect from May 5, 2021 , SFBs are allowed to extend fresh credit to registered NBFC-MFIs and other MFIs (Societies, Trusts, etc.) which are members of RBI recognised \u2018Self-Regulatory Organisation\u2019 of the sector, and which have a \u2018gross loan portfolio\u2019 (GLP) of up to \u20b9500 crore as on March 31 of the previous year , for the purpose of on-lending to individuals.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0053",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 500000000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 5e+11 INR) as stated in the regulation.",
+    "source_quote": "In terms of press release: 2021-2022/177 dated May 7, 2021 , an on-tap liquidity window of \u20b950,000 crore with tenors of up to three years at the repo rate till March 31, 2022 has been opened to boost provision of immediate liquidity for ramping up COVID-related healthcare infrastructure and services in the country.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0054",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 150000000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "all"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 1.5e+11 INR) as stated in the regulation.",
+    "source_quote": "In terms of press release: 2021-2022/323 dated June 4, 2021 , a separate liquidity window of \u20b915,000 crore with tenors of up to three years at the repo rate till March 31, 2022 has been opened for certain contact-intensive sectors i.e., hotels and restaurants;",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0055",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "filing_days",
+    "comparator": "<=",
+    "value": 15.0,
+    "unit": "days",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "services",
+      "data"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 15 days) as stated in the regulation.",
+    "source_quote": "The data on priority sector advances shall be furnished by banks to FIDD, Central Office at quarterly and annual intervals as per the reporting format ( quarterly and annual ) , within fifteen days and one month, respectively from the date of ending of each quarter and financial year in terms of circular FIDD.CO.Plan.CO.BC.No.17/04.09.001/2016-17 dated October 6, 2016 .",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0056",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "cap_inr",
+    "comparator": "<=",
+    "value": 25000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (<= 25000 INR) as stated in the regulation.",
+    "source_quote": "Service charges: No loan related and ad hoc service charges/inspection charges should be levied on priority sector loans up to \u20b925,000.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0057",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 20630000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 2.063e+10 INR) as stated in the regulation.",
+    "source_quote": "-765 -4010 Total 1280695 1288885 981 9171 Average 320174 322221 245 2293 In the example given in Table - 1 , the bank has overall shortfall of \u20b92063 crore at the end of the financial year.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0058",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 22930000000.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "rbi"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 2.293e+10 INR) as stated in the regulation.",
+    "source_quote": "In Table \u2013 2 , the bank has overall excess of \u20b92293 crore at the end of the financial year.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0059",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 25.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "small_finance"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 25 INR) as stated in the regulation.",
+    "source_quote": "FIDD.CO.Plan.BC.07/04.09.01/2018-19 July 12, 2018 Priority Sector Lending \u2013 Targets and Classification: Lending to non-corporate farmers \u2013 System wide average of last three years 25.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0060",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 29.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "small_finance"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 29 INR) as stated in the regulation.",
+    "source_quote": "FIDD.CO.Plan.BC.16/04.09.01/2017-18 September 21, 2017 Priority Sector Lending \u2013 Targets and Classification: Lending to non-corporate farmers \u2013 System wide average of last three years 29.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0061",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "instrument": "Scripts-BS_ViewMasDirections.aspx-819cb65b",
+    "instrument_date": null,
+    "metric": "threshold_inr",
+    "comparator": ">=",
+    "value": 34.0,
+    "unit": "INR",
+    "applies_to": [
+      "all"
+    ],
+    "sector_tags": [
+      "small_finance"
+    ],
+    "product_types": [
+      "services"
+    ],
+    "obligation_text": "Entity must comply with numeric limit (>= 34 INR) as stated in the regulation.",
+    "source_quote": "FIDD.CO.Plan.BC.No.14/04.09.001/2016-17 September 1, 2016 Priority Sector Lending-Targets and Classifications: Lending to Non-corporate Farmers \u2013 System Wide Average of last three years 34.",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11959",
+    "fetched_at": "2026-12-23T16:31:00.679246+00:00",
+    "source_hash": "fd5daac9210b6e311c3e73f5d75673646f760dc0cde51c3b27ef78220492e371",
+    "version": 1,
+    "needs_review": true
+  },
+  {
+    "limit_id": "IN-LIM-RBI-0062",
     "jurisdiction": "IN",
     "authority": "RBI",
     "instrument": "Scripts-BS_ViewMasDirections.aspx-e44d050f",
@@ -931,21 +1796,21 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
-      "all"
+      "services"
     ],
     "obligation_text": "Entity must comply with numeric limit (>= 10 count) as stated in the regulation.",
     "source_quote": "2.1.3 No bank guarantee should normally have a maturity of more than 10 years.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12276",
-    "fetched_at": "2026-11-29T17:10:56.239867+00:00",
-    "source_hash": "7e93ea44c47c2edd3c777be266a59f2bb58065f38eb3c8d5f0c8615ed13052a6",
+    "fetched_at": "2026-12-23T16:30:54.704373+00:00",
+    "source_hash": "65cf4b00420836e8da1ee7cb92579c396c0520e0a79d8ef8218178aaa96a3362",
     "version": 1,
     "needs_review": true
   },
   {
-    "limit_id": "IN-LIM-RBI-0032",
+    "limit_id": "IN-LIM-RBI-0063",
     "jurisdiction": "IN",
     "authority": "RBI",
     "instrument": "Scripts-BS_ViewMasDirections.aspx-e44d050f",
@@ -958,21 +1823,21 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "software"
     ],
     "product_types": [
-      "all"
+      "services"
     ],
     "obligation_text": "Entity must comply with numeric limit (= 20 percent) as stated in the regulation.",
     "source_quote": "2.2 Guidelines relating to conduct of guarantee business 2.2.1 Norms for unsecured advances & guarantees 2.2.1.1 Until June 17, 2004, banks were required to limit their commitments by way of unsecured guarantees in such a manner that 20 percent of a bank\u2019s outstanding unsecured guarantees plus the total of its outstanding unsecured advances should not exceed 15 percent of its total outstanding advances.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12276",
-    "fetched_at": "2026-11-29T17:10:56.239867+00:00",
-    "source_hash": "7e93ea44c47c2edd3c777be266a59f2bb58065f38eb3c8d5f0c8615ed13052a6",
+    "fetched_at": "2026-12-23T16:30:54.704373+00:00",
+    "source_hash": "65cf4b00420836e8da1ee7cb92579c396c0520e0a79d8ef8218178aaa96a3362",
     "version": 1,
     "needs_review": true
   },
   {
-    "limit_id": "IN-LIM-RBI-0033",
+    "limit_id": "IN-LIM-RBI-0064",
     "jurisdiction": "IN",
     "authority": "RBI",
     "instrument": "Scripts-BS_ViewMasDirections.aspx-e44d050f",
@@ -985,7 +1850,7 @@
       "all"
     ],
     "sector_tags": [
-      "all"
+      "rbi"
     ],
     "product_types": [
       "all"
@@ -993,8 +1858,8 @@
     "obligation_text": "Entity must comply with numeric limit (>= 10 INR) as stated in the regulation.",
     "source_quote": "DBOD.No.BP.BC.127/21.04.009/2008-09 22.04.2009 Extension of Guarantee - Maturity Beyond Ten Years 10.",
     "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12276",
-    "fetched_at": "2026-11-29T17:10:56.239867+00:00",
-    "source_hash": "7e93ea44c47c2edd3c777be266a59f2bb58065f38eb3c8d5f0c8615ed13052a6",
+    "fetched_at": "2026-12-23T16:30:54.704373+00:00",
+    "source_hash": "65cf4b00420836e8da1ee7cb92579c396c0520e0a79d8ef8218178aaa96a3362",
     "version": 1,
     "needs_review": true
   }

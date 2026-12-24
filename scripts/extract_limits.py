@@ -185,6 +185,52 @@ def _deterministic_extract_sentence(sentence: str) -> Optional[dict[str, Any]]:
     return None
 
 
+def _infer_applies_to(text: str) -> list[SizeClass]:
+    low = text.lower()
+    sizes: list[SizeClass] = []
+    if any(k in low for k in ("micro", "msme", "small scale", "startup", "start-up")):
+        sizes.append(SizeClass.micro)
+    if any(k in low for k in ("small", "msme", "small finance", "startup", "start-up")):
+        sizes.append(SizeClass.small)
+    if any(k in low for k in ("medium", "msme")):
+        sizes.append(SizeClass.medium)
+    if any(k in low for k in ("large", "scheduled commercial", "listed")):
+        sizes.append(SizeClass.large)
+    return sizes or [SizeClass.all]
+
+
+def _infer_sector_tags(authority: str, text: str) -> list[str]:
+    low = text.lower()
+    tags: list[str] = []
+    if any(k in low for k in ("small finance", "microfinance", "nbfc", "lending", "credit", "payment", "kyc")):
+        tags.append("small_finance")
+    if any(k in low for k in ("msme", "micro", "small enterprise", "medium enterprise", "small scale")):
+        tags.append("msme")
+    if any(k in low for k in ("startup", "start-up")):
+        tags.append("startup")
+    if any(k in low for k in ("software", "computer", "electronic", "digital", "cyber", "cloud", "intermediary", "it ")):
+        tags.append("software")
+    if any(k in low for k in ("market", "advertis", "e-commerce", "consumer", "customer")):
+        tags.append("marketing")
+    if any(k in low for k in ("manufactur", "industrial", "export", "import")):
+        tags.append("industry")
+    return tags or [authority.lower()]
+
+
+def _infer_product_types(text: str) -> list[ProductType]:
+    low = text.lower()
+    pts: list[ProductType] = []
+    if any(k in low for k in ("goods", "manufactur", "export", "import", "product")):
+        pts.append(ProductType.goods)
+    if any(k in low for k in ("service", "lending", "bank", "payment", "insurance")):
+        pts.append(ProductType.services)
+    if any(k in low for k in ("software", "digital", "electronic", "cyber", "online")):
+        pts.append(ProductType.digital)
+    if any(k in low for k in ("data", "record", "log", "kyc", "personal")):
+        pts.append(ProductType.data)
+    return pts or [ProductType.all]
+
+
 def extract_from_file(
     src_file: Path,
     stats: dict[str, Any],
@@ -266,9 +312,9 @@ def extract_from_file(
                 comparator=LimitComparator(item["comparator"]),
                 value=float(item["value"]),
                 unit=str(item["unit"])[:40],
-                applies_to=[SizeClass.all],
-                sector_tags=["all"],
-                product_types=[ProductType.all],
+                applies_to=_infer_applies_to(quote),
+                sector_tags=_infer_sector_tags(authority, quote),
+                product_types=_infer_product_types(quote),
                 obligation_text=str(item.get("obligation_text") or quote)[:300],
                 source_quote=quote[:500],
                 source_url=source_url,

@@ -1,5 +1,5 @@
 SOURCE_URL: https://www.sebi.gov.in/legal/regulations/jan-2026/securities-and-exchange-board-of-india-stock-brokers-regulations-2026_98974.html
-FETCHED_AT: 2026-11-29T18:28:48.681982+00:00
+FETCHED_AT: 2026-12-23T16:31:05.339014+00:00
 AUTHORITY: SEBI
 ---
 SEBI | Securities and Exchange Board of India (Stock Brokers) Regulations, 2026
